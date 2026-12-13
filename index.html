@@ -336,7 +336,6 @@ html[lang=zh-CN] .ld-mark span:first-child{font:500 clamp(40px,7vw,90px)/1.1 inh
 /* while the blocks fly, the words wait; they fade up once the colour has landed */
 .d-intro p,.d-skills li,.d-skills li::before{transition:color .9s var(--e),opacity .9s var(--e),transform 1s var(--e)}
 .d-intro.pre p,.d-intro.pre .d-skills li,.d-intro.pre .d-skills li::before{color:transparent}
-.d-intro.pre p{transform:translateY(6px)}
 .d-intro.hide .d-skills li{background:transparent}
 .d-intro.pre p,.d-intro.pre .d-skills li,.d-intro.pre .d-skills li::before{transition:none}
 .d-intro p.d-tagline{transition-delay:.12s}.d-skills li{transition-delay:calc(.2s + var(--k,0)*40ms)}
@@ -510,6 +509,17 @@ html[lang=zh-CN] .ov-t small{letter-spacing:.04em;font-size:12px}
 @media(max-width:900px){.ov-g{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .gg{margin-top:28px}.gg figure{margin:0!important}
 .gt{margin-top:28px}
+.cut{margin-top:28px}
+.cut-in{background:color-mix(in srgb,var(--h) 55%,#fff);padding:6% 9% 0;display:flex;justify-content:center}
+.cut-in img{width:100%;height:auto;display:block;filter:drop-shadow(0 18px 18px rgba(40,40,60,.16));transform:translateY(5%)}
+.cut{overflow:visible}
+.shelf{margin-top:28px}
+.shelf-sc{overflow-x:auto;scrollbar-width:none}.shelf-sc::-webkit-scrollbar{display:none}
+.shelf-in{display:flex;align-items:flex-end;gap:3%;padding:44px 4% 0;background:linear-gradient(transparent calc(100% - 46px),color-mix(in srgb,var(--h) 55%,#fff) 0);min-width:620px}
+.sh-i{display:flex;flex-direction:column;align-items:center;min-width:0}
+.sh-i img{width:100%;height:auto;display:block;transition:transform .5s var(--e);filter:drop-shadow(0 12px 10px rgba(40,40,60,.14))}
+.sh-i span{display:block;height:46px;line-height:46px;font-size:13px;color:var(--ink)}
+@media(hover:hover){.sh-i:hover img{transform:translateY(-10px) rotate(-1.5deg)}}
 .ao-sec .ba-in{aspect-ratio:16/9}
 .ao-end{max-width:var(--w);margin:14vh auto 0;padding:0 clamp(16px,4vw,40px)}
 @media(max-width:900px){.ao-body{grid-template-columns:1fr}.ao-toc{display:none}.ao-meta{grid-template-columns:repeat(2,minmax(0,1fr))}.ao-hero{grid-template-columns:1fr}.ao-key{justify-self:start;max-height:50vh}.hs-t{grid-template-columns:1fr 1fr}.g6{grid-template-columns:repeat(3,minmax(0,1fr))}}
@@ -800,8 +810,8 @@ const P=[
  {t:"And Then We Go Party At The Shore",tz:"海边终幕旅行",gz:"叙事冒险 · UI/UX",dz:"在一座手工搭建的剧场里，靠猜拳换头，借别人的身份走完四幕故事。我参与了游戏设计、UI/UX、叙事和视觉设计。",g:"Narrative adventure · UI/UX",k:"Team",ch:"case",plat:"Steam",d:"A first-person adventure where winning rock-paper-scissors lets you swap heads and unlock new conversations.",u:"party-at-the-shore",link:"https://store.steampowered.com/app/4461390/",img:"img/party/cover.jpg",web:0,cs:"party"},
  {t:"Circus Mania",tz:"马戏团大师",gz:"轻策略",dz:"把动物排上舞台，让它们接力传球。这是八人团队用两个月做出的策略游戏，我负责交互和演出 HUD。",g:"Light strategy",k:"Team",ch:"case",plat:"itch.io",d:"A ball-passing strategy game. I designed lineup setup, onboarding and feedback during the show.",u:"circus-mania",link:"https://emexo.itch.io/circus-mania-mss-page",img:"img/circus/cover.jpg",web:1,cs:"circus"},
  {t:"Feather Land",tz:"鸟语森林",gz:"治愈放置",dz:"一款可以在工作或学习时挂在桌面上的放置游戏。我负责 UX，也调整了部分 UI。",g:"Cozy idle",k:"Team",ch:"case",plat:"Steam",d:"A desktop bird-collecting game with focus tools. I worked on its navigation, timer, shop and bird information.",u:"feather-land",link:"https://store.steampowered.com/app/3661430/",img:"img/feather/cover.jpg",web:0,cs:"feather"},
- {t:"Riso Aquarium",tz:"Riso Aquarium",gz:"AI 智能体",dz:"和 AI 印刷师聊聊你想要的鱼缸，它会印出一张会动的 Riso 版画。你还可以喂鱼。",g:"AI agent",k:"Solo",ch:"code",plat:"Web",pz:"网页",d:"A browser-based print shop that turns a short brief into a customizable Risograph-style aquarium.",u:"riso-aquarium",link:"https://riso-aquarium.vercel.app/",img:"img/riso/cover.jpg",web:1,cs:"riso"},
- {t:"Feelograph",tz:"Feelograph",gz:"无障碍产品设计",dz:"为盲人和低视力用户设计的相机。拍下的照片可以摸，也可以听。",g:"Accessibility · Hardware",k:"Solo",ch:"product",plat:"Physical prototype",pz:"实体原型",d:"An accessible camera prototype that produces a tactile print and a spoken description of the scene.",u:"feelograph",link:"",img:"img/feelo/cover.jpg",web:0,cs:"feelo"}
+ {t:"Riso Aquarium",tz:"Riso Aquarium",gz:"AI 智能体",dz:"和 AI 印刷师聊聊你想要的鱼缸，它会印出一张会动的 Riso 版画。你还可以喂鱼。",g:"AI agent",k:"Solo",ch:"side",plat:"Web",pz:"网页",d:"A browser-based print shop that turns a short brief into a customizable Risograph-style aquarium.",u:"riso-aquarium",link:"https://riso-aquarium.vercel.app/",img:"img/riso/cover.jpg",web:1,cs:"riso"},
+ {t:"Feelograph",tz:"Feelograph",gz:"无障碍产品设计",dz:"为盲人和低视力用户设计的相机。拍下的照片可以摸，也可以听。",g:"Accessibility · Hardware",k:"Solo",ch:"side",plat:"Physical prototype",pz:"实体原型",d:"An accessible camera prototype that produces a tactile print and a spoken description of the scene.",u:"feelograph",link:"",img:"img/feelo/cover.jpg",web:0,cs:"feelo"}
 ];
 const L=[["itch.io","https://xinyueren.itch.io/"],["LinkedIn","https://www.linkedin.com/in/xinyue-ren-18325a271/"],["Cosplay","https://rexidnyu.wixsite.com/cosplay-rxy"],["Rexidnyu@gmail.com","mailto:Rexidnyu@gmail.com"]];
 const T=p=>ZH&&p.tz||p.t,G=p=>ZH&&p.gz||p.g,K=p=>ZH?(p.k==="Team"?"团队":"个人"):p.k;
@@ -816,7 +826,7 @@ function art(p){
 /* ---- render D: table of contents + live preview ---- */
 const HL=Array.from({length:16},(_,i)=>`var(--c${i%8})`);
 const toc=document.querySelector(".toc"),card=document.querySelector(".card"),cnt=document.querySelector(".cnt");
-const ch=ZH?[["精选","UI/UX 案例","case"],["实验","创意编程","code"],["实物","产品设计","product"]]:[["Featured","UI/UX case studies","case"],["Experiments","Creative coding","code"],["Objects","Product design","product"]];
+const ch=ZH?[["精选","UI/UX 案例","case"],["游戏之外","创意编程与产品设计","side"]]:[["Featured","UI/UX case studies","case"],["Beyond games","Creative coding and product design","side"]];
 let tstyle="cards";try{tstyle=localStorage.getItem("toc")||"cards"}catch(e){}
 if(!["list","cards","chapters"].includes(tstyle))tstyle="cards";
 const TOCS=[["cards","Cards","卡片"],["list","Contents","目录"],["chapters","Sections","分类"]];
@@ -901,7 +911,7 @@ sw.querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>{
 const swl=document.querySelector(".d-intro p");
 (function wrapLetters(n){[...n.childNodes].forEach(c=>{if(c.nodeType===3){const fr=document.createDocumentFragment();[...c.textContent].forEach(ch=>{const sp=document.createElement("span");sp.textContent=ch;if(/\w/.test(ch))sp.className="l";fr.appendChild(sp)});c.replaceWith(fr)}else wrapLetters(c)})})(swl);
 const letters=[...swl.querySelectorAll(".l")];
-setInterval(()=>{if(document.body.className!=="v-marker"||still)return;const l=letters[Math.random()*letters.length|0];l.classList.add("it");setTimeout(()=>l.classList.remove("it"),1200)},300);
+setInterval(()=>{if(document.body.className!=="v-marker"||still||!ld.classList.contains("done"))return; /* letters keep their width while the loader blocks are landing */const l=letters[Math.random()*letters.length|0];l.classList.add("it");setTimeout(()=>l.classList.remove("it"),1200)},300);
 /* Instant-photo opener and alternate loader studies */
 const ld=document.querySelector(".ld"),ldFr=ld.querySelector(".fr"),ldB=ld.querySelector(".cap b"),ldN=ld.querySelector(".cap .n"),ldFb=ld.querySelector(".fb");
 ld.querySelector(".bits").innerHTML=Array.from({length:15},(_,i)=>`<i style="--h:${HL[(i*3)%8]};--d:${(Math.random()*180|0)}ms;--x:${(Math.random()*160-80|0)}px;--r:${(Math.random()*120-60|0)}deg"></i>`).join("");
@@ -912,6 +922,7 @@ function ldMorph(){
  const di=document.querySelector(".d-intro"),bl=[...ld.querySelectorAll(".ld-stack .blk")],tg=ldOrder,MV=720,ST=480;
  if(document.body.className!=="v-marker"||!di||bl.length!==tg.length)return false;
  ldTm.forEach(clearTimeout);ld.classList.add("drop","morph");
+ di.querySelectorAll(".l.it").forEach(l=>l.classList.remove("it"));
  bl.forEach((b,i)=>{b.getAnimations().forEach(a=>a.cancel());b.style.transform="none";
   const a=b.getBoundingClientRect(),r=tg[i].getClientRects()[0]||tg[i].getBoundingClientRect();
   /* step 1: the block, still square, settles at the left end of its word (up/down leads, sideways follows, so neighbours never cross);
@@ -1194,7 +1205,7 @@ function AOT_ZH(p,i,n){
  ${sec("visual","视觉方向","视觉方向")}
   <p class="rv">原版的扁平界面还看不出麻将游戏的特色。我从水墨山水、宣纸纹理和晕染色彩入手做了情绪板，团队最后把水墨定为整套界面的视觉方向。</p>
   <div class="rv">${fig("moodboard","水墨山水、纸张质感与渐变的情绪板","情绪板：渐变、纸张质感与山水研究。")}</div>
-  <div class="g2 rv" style="margin-top:14px">${fig("bg-normal","青绿色关卡背景","普通关卡使用沉静的青绿色牌桌。")}${fig("bg-boss","赭红色 Boss 背景","Boss 关切换为赭红色，玩家只看牌桌颜色就能分辨。")}</div>
+  <div class="g2 rv" style="margin-top:14px">${fig("final-hud","青绿色关卡背景","普通关卡使用沉静的青绿色牌桌。")}${fig("bg-boss","赭红色 Boss 背景","Boss 关切换为赭红色，玩家只看牌桌颜色就能分辨。")}</div>
  </section>
  ${sec("wireframes","线框方案","线框：两种布局方案")}
   <p class="rv">在线框阶段，我先试按钮和信息放在哪里。两版都把需要点击的按钮和只需要看的信息分开，也都把出牌操作挪近了手牌。</p>
@@ -1231,8 +1242,8 @@ function AOT_ZH(p,i,n){
  </section>
  ${sec("collections","收藏系统","收藏：三个入口合为一个")}
   <p class="rv">番型、牌组和道具原先各有一个入口。想看完自己收集了什么，就得退出一个，再打开下一个。</p>
-  <div class="flow rv"><div class="lab"><span>改版前 · 三个独立界面</span></div><div class="row" style="grid-template-columns:repeat(3,minmax(0,1fr))">${[1,2,3].map(k=>`<img src="${A}coll-old-${k}.jpg" alt="原版收藏界面" loading="lazy">`).join("")}</div>
-  <div class="lab"><span>改版后 · 一个中心，左侧分栏</span></div><div class="row" style="grid-template-columns:repeat(3,minmax(0,1fr))">${[1,2,3].map(k=>`<img src="${A}coll-new-${k}.jpg" alt="改版后的收藏中心" loading="lazy">`).join("")}</div></div>
+  <div class="flow rv"><div class="lab"><span>改版前 · 三个独立界面</span></div><div class="row" style="grid-template-columns:repeat(3,minmax(0,1fr))">${[3,2,1].map(k=>`<img src="${A}coll-old-${k}.jpg" alt="原版收藏界面" loading="lazy">`).join("")}</div>
+  <div class="lab"><span>改版后 · 一个中心，左侧分栏</span></div><div class="row" style="grid-template-columns:repeat(3,minmax(0,1fr))">${[1,3,2].map(k=>`<img src="${A}coll-new-${k}.jpg" alt="改版后的收藏中心" loading="lazy">`).join("")}</div></div>
   <ul class="rv" style="margin-top:22px"><li><b>一个入口，分类清晰。</b>切换迅速，无需返回再重新进入。</li><li><b>统一的视觉系统。</b>三类收藏都用同一套布局，切过去就知道往哪看。</li><li><b>可扩展。</b>新增一个类别，只需在左侧加一个标签页，框架无需改动。</li></ul>
  </section>
  <section class="ao-sec" id="s-shipped" data-s="shipped"><p class="k rv">上线截图</p><h2 class="rv">Steam 正式版</h2>
@@ -1304,7 +1315,7 @@ function AOT(p,i,n){
  ${sec("visual","Visual direction","Visual direction")}
   <p class="rv">I built a visual reference board around Chinese ink-wash landscapes, paper textures and soft color transitions. The team chose ink wash as the basis for the redesigned UI.</p>
   <div class="rv">${fig("moodboard","Moodboard of ink-wash landscapes, paper textures and gradients","Moodboard: gradient, paper texture and landscape studies.")}</div>
-  <div class="g2 rv" style="margin-top:14px">${fig("bg-normal","Teal stage background","Teal table for regular stages.")}${fig("bg-boss","Ochre-red boss background","Boss stages use an ochre-red table.")}</div>
+  <div class="g2 rv" style="margin-top:14px">${fig("final-hud","Teal stage background","Teal table for regular stages.")}${fig("bg-boss","Ochre-red boss background","Boss stages use an ochre-red table.")}</div>
  </section>
  ${sec("wireframes","Wireframes","Low-fidelity wireframes")}
   <p class="rv">I drew two layouts to compare where players would find the main actions and status information. Both kept actions close to the hand and gave read-only information a separate area.</p>
@@ -1341,8 +1352,8 @@ function AOT(p,i,n){
  </section>
  ${sec("collections","Collections","Collections hub")}
   <p class="rv">Scoring patterns, tile sets and items originally had separate entry points and different layouts. I grouped them under one Collections menu, with a shared layout and tabs on the left.</p>
-  <div class="flow rv"><div class="lab"><span>Before · three separate screens</span></div><div class="row" style="grid-template-columns:repeat(3,minmax(0,1fr))">${[1,2,3].map(k=>`<img src="${A}coll-old-${k}.jpg" alt="Original collection screen" loading="lazy">`).join("")}</div>
-  <div class="lab"><span>After · one hub, tabs on the left</span></div><div class="row" style="grid-template-columns:repeat(3,minmax(0,1fr))">${[1,2,3].map(k=>`<img src="${A}coll-new-${k}.jpg" alt="Redesigned Collections hub" loading="lazy">`).join("")}</div></div>
+  <div class="flow rv"><div class="lab"><span>Before · three separate screens</span></div><div class="row" style="grid-template-columns:repeat(3,minmax(0,1fr))">${[3,2,1].map(k=>`<img src="${A}coll-old-${k}.jpg" alt="Original collection screen" loading="lazy">`).join("")}</div>
+  <div class="lab"><span>After · one hub, tabs on the left</span></div><div class="row" style="grid-template-columns:repeat(3,minmax(0,1fr))">${[1,3,2].map(k=>`<img src="${A}coll-new-${k}.jpg" alt="Redesigned Collections hub" loading="lazy">`).join("")}</div></div>
   <p class="rv" style="margin-top:22px">Players can switch categories from the same screen. New categories can use the existing layout and occupy another tab.</p>
  </section>
  <section class="ao-sec" id="s-shipped" data-s="shipped"><p class="k rv">Shipped</p><h2 class="rv">Release</h2>
@@ -1386,6 +1397,9 @@ const gImg=(d,f,alt,cap)=>`<figure class="rv"><img src="${gSrc(d,f)}" alt="${alt
 const gGrid=(d,items,cols=2)=>`<div class="g${cols} gg rv">${items.map(([f,cap])=>`<figure><img src="${gSrc(d,f)}" alt="${cap}" loading="lazy"><figcaption class="cap">${cap}</figcaption></figure>`).join("")}</div>`;
 const gBA=(d,a,b,la,lb,cap)=>`<figure class="rv"><div class="ba-in"><img src="${gSrc(d,b)}" alt="${lb}"><img class="old" src="${gSrc(d,a)}" alt="${la}"><input type="range" min="0" max="100" value="50" aria-label="${tr(`Compare ${la} and ${lb}`,`对比${la}和${lb}`)}"><span class="ln"></span><span class="ba-l a">${la}</span><span class="ba-l b">${lb}</span></div><figcaption class="cap">${cap}</figcaption></figure>`;
 const gTabs=(d,items)=>`<div class="gt rv"><div class="tabs" role="tablist">${items.map(([l,f,c],j)=>`<button role="tab" data-src="${gSrc(d,f)}" data-cap="${c.replace(/"/g,"&quot;")}"${j?"":` class="on" aria-selected="true"`}>${l}</button>`).join("")}</div><div class="tabv"><img src="${gSrc(d,items[0][1])}" alt="${items[0][0]}" loading="lazy"><p class="cap">${items[0][2]}</p></div></div>`;
+/* cut-out objects: one on a colour block, or several standing on one shelf (flex grow = source width, so sizes stay relative) */
+const gCut=(d,f,alt,cap)=>`<figure class="rv cut"><div class="cut-in"><img src="img/${d}/cut-${f}.webp" alt="${alt}" loading="lazy"></div>${cap?`<figcaption class="cap">${cap}</figcaption>`:""}</figure>`;
+const gShelf=(d,items,cap)=>`<figure class="rv shelf"><div class="shelf-sc"><div class="shelf-in">${items.map(([l,f,w])=>`<div class="sh-i" style="flex:${w} 1 0"><img src="img/${d}/cut-${f}.webp" alt="${l}" loading="lazy"><span>${l}</span></div>`).join("")}</div></div>${cap?`<figcaption class="cap">${cap}</figcaption>`:""}</figure>`;
 const gCards=a=>`<div class="cards">${a.map(([h,t])=>`<div class="rv"><h4>${h}</h4><p>${t}</p></div>`).join("")}</div>`;
 const gOpts=(d,a,cols=2)=>`<div class="g${cols} opt">${a.map(([f,h,t])=>`<div class="rv"><img src="${gSrc(d,f)}" alt="${h}" loading="lazy"><h4>${h}</h4><p>${t}</p></div>`).join("")}</div>`;
 const gNote=t=>`<div class="note rv">${t}</div>`;
@@ -1650,7 +1664,7 @@ CASES.feather=(p,i,n)=>GCASE(p,n,{d:B_,cta:"Open on Steam",endH:"Feather Land on
   gTabs(B_,[["Scene objects","layout-v1","Early layout: cuckoo clock, map on the ground and backpack in the scene."],["Branch, A","design-1","Signs gathered on one branch on the right."],["Branch, B","design-2","The same branch, with the collection as a book on the ground."],["Final","final-scene","Signs hang in a column on the right; the coin balance sits top-right."]])],
  ["hatch","Hatching","Feedback","A small reveal for a new bird",
   gP("The player may hatch an egg while working on something else. I kept the reveal in a small bubble over the scene. It shows the new bird, its name and its rarity.")+
-  gGrid(B_,[["hatch-1","The egg appears in a bubble."],["hatch-2","The bird, with its name and rarity."],["hatch-3","The shell breaks away."]],3)],
+  gGrid(B_,[["hatch-1","The egg appears in a bubble."],["hatch-3","The shell breaks away."],["hatch-2","The bird, with its name and rarity."]],3)],
  ["shop","Shop","Panels","Shop",
   gP("Eggs, decorations and tools share one shop panel. The cards use the same layout for image, name, description and price. Eggs are grouped by rarity, and the tools tab marks the currently equipped item.")+
   gTabs(B_,[["Eggs","shop-eggs","Eggs, chosen by rarity."],["Decoration","shop-decor","Decorations as cards: picture, name, description, price."],["Tools","shop-tools","Food and cursors, with the equipped item marked."]])],
@@ -1692,7 +1706,7 @@ CASES_ZH.feather=(p,i,n)=>GCASE(p,n,{d:B_,cta:"在 Steam 上打开",endH:"在 St
   gTabs(B_,[["场景物件","layout-v1","早期布局：咕咕钟、地上的地图和背包都在场景里。"],["树枝 A","design-1","木牌集中挂在右侧的一根树枝上。"],["树枝 B","design-2","同一根树枝，图鉴变成地上的一本书。"],["终版","final-scene","木牌在右侧竖向排列，金币余额在右上角。"]])],
  ["hatch","孵化","关键时刻","孵出来的小鸟，从气泡里亮相",
   gP("孵蛋时，玩家可能还在做手上的事。我让动画在场景上方的小气泡里播放，只显示孵出了哪只鸟、叫什么、有多稀有。")+
-  gGrid(B_,[["hatch-1","鸟蛋出现在气泡中。"],["hatch-2","小鸟出现，附名字与稀有度。"],["hatch-3","蛋壳碎开。"]],3)],
+  gGrid(B_,[["hatch-1","鸟蛋出现在气泡中。"],["hatch-3","蛋壳碎开。"],["hatch-2","小鸟出现，附名字与稀有度。"]],3)],
  ["shop","商店","面板","一个商店，三个标签页",
   gP("所有可以购买的东西都在一个面板里，分为三个标签页：鸟蛋、装饰和道具。每个物品都使用同一种卡片：图片、名称、简短描述和价格。鸟蛋按稀有度选择；道具包括喂鸟的食物和自定义鼠标指针，已装备的物品会被标出。")+
   gTabs(B_,[["鸟蛋","shop-eggs","按稀有度选择鸟蛋。"],["装饰","shop-decor","装饰卡片：图片、名称、描述、价格。"],["道具","shop-tools","食物与鼠标指针，标出已装备项。"]])],
@@ -1728,11 +1742,11 @@ CASES.party=(p,i,n)=>GCASE(p,n,{d:PT_,cta:"View on Steam",endH:"And Then We Go P
   gImg(PT_,"ss6","Dialogue with Lady Velvet in the diner","In the game: speech bubble, the player's portrait and line, and the current role's name tag.")],
  ["rps","Rock-paper-scissors","UI/UX","Swapping roles",
   gP("A swap is decided in one round of rock-paper-scissors. The three clay hand icons sit along the bottom. The selected icon grows and gets an outline before the player confirms.")+
-  gGrid(PT_,[["rps","Choosing a hand."],["rps-sel","The selected hand grows and gets a ring."]])+
+  gImg(PT_,"rps","Three clay hand icons below the character","Choosing a hand.")+
   gImg(PT_,"ui-rps","Clay hand icons for rock, paper and scissors","The team sculpted and photographed the three hand gestures. Default states are on top, selected states below.")],
  ["riddle","Sphinx riddle","UI/UX","Answering the riddle",
   gP("The Sphinx presents the possible answers as portraits of characters the player has met. An answer appears once the player has found the relevant clue. Hovering reveals the label.")+
-  gGrid(PT_,[["riddle","The Sphinx asks the riddle."],["riddle-ans","Hovering an answer shows its label."]])],
+  gGrid(PT_,[["rps-sel","The Sphinx asks the riddle."],["riddle","Hovering an answer shows its label."]])],
  ["kit","UI kit","Visual design","A handmade UI kit",
   gP("The UI uses photographed felt, clay, fabric and paper to match the physical sets. In play, prompts sit next to the object or character and show the key for the available action.")+
   gImg(PT_,"ui-hints","Interaction hints and on-screen buttons","Hints: inspect (E), talk (E), play music (Q). The script and instrument buttons, each with a pressed state.")+
@@ -1783,14 +1797,14 @@ CASES.riso=(p,i,n)=>GCASE(p,n,{d:RS_,cta:"Open the live site",endH:"Print your o
  ["context","Overview","Overview","An aquarium print shop in the browser",
   gP("The app takes a brief through chat and generates a print preview with live 3D fish. The rendering uses up to three inks, halftone dots and slight offsets between color layers to approximate the look of a Risograph print.")+
   gP("Visitors can choose from seven tank shapes, rotate the aquarium, zoom and click the water to feed the fish. They can revise a proof or export it as a PNG.")+
-  gImg(RS_,"rect","A rectangular riso aquarium in pink, aqua and blue","A sample print: three inks, halftone dots, misregistration.")],
+  gCut(RS_,"rect","A rectangular riso aquarium in pink, aqua and blue","A sample print: three inks, halftone dots, misregistration.")],
  ["system","How it works","System design","From a brief to a printable scene",
   gP("The model turns the conversation into a JSON scene description. I used application code to check that description and render the print so the same production rules apply to every request.")+
   gPh([["Conversation","The model proposes a tank, title, inks and creatures."],["Validation","The app checks the tank shape, limits inks to three and checks creatures against the catalog. Corrections are logged."],["Rendering","The app builds a three.js scene, calculates per-ink coverage and offsets each halftone layer."]])+
   gNote("I put hard limits in the validator because a chat instruction alone could not guarantee a printable scene.")],
  ["edits","Direct edits","Iteration","Changing the proof without another prompt",
   gP("In the first version, every revision went through chat. A request like ‘make it a fishbowl’ could trigger follow-up questions about the brief. I added tank and ink controls so visitors could edit the current proof immediately. The next chat message includes that updated proof.")+
-  gTabs(RS_,[["Rectangle","rect","Rectangle."],["Cylinder","cylinder","Cylinder."],["Hexagon","hexagon","Hexagon."],["Fishbowl","fishbowl","Fishbowl."],["Tall","tall","Tall."]])],
+  gShelf(RS_,[["Rectangle","rect",1596],["Cylinder","cylinder",1107],["Hexagon","hexagon",1188],["Fishbowl","fishbowl",874],["Tall","tall",823]],"Five of the seven tank shapes, as the app renders them.")],
  ["evals","Testing","Evaluation","What changed after testing",
   gP("I wrote ten scripted conversations with pass conditions. They included open briefs, like ‘a calm tank for my desk,’ and requests outside the rules, like six inks or creatures missing from the catalog. I changed one thing at a time and reran the set.")+
   gCards([["Response time","The first models sometimes stalled or took over 90 seconds. After switching to Claude Haiku 5.5 via OpenRouter, responses in these tests took 2–7 seconds."],["Tank changes","The fishbowl request exposed a problem with editing an existing proof. Direct controls made the change immediate, and a new chat rule clarified how to handle the same request in conversation."],["Dots in empty areas","The renderer was placing halftone dots in areas with almost no ink. I set coverage under 3% to print no dots."]])]
@@ -1815,11 +1829,11 @@ CASES_ZH.party=(p,i,n)=>GCASE(p,n,{d:PT_,cta:"查看 Steam 商店页",endH:"《�
   gImg(PT_,"ss6","在餐馆与 Lady Velvet 对话","实机里的气泡、玩家头像和台词，以及当前身份的名牌。")],
  ["rps","猜拳","UI/UX","用黏土手势做猜拳按钮",
   gP("猜拳一轮定胜负。三个黏土手势排在画面下方，选中的手势会放大，并加一圈描边，让玩家在确认前看清自己出了什么。")+
-  gGrid(PT_,[["rps","选择要出的手势。"],["rps-sel","选中的手势会放大，外侧加一圈描边。"]])+
+  gImg(PT_,"rps","角色下方的三个黏土手势","选择要出的手势。")+
   gImg(PT_,"ui-rps","用黏土做的石头、剪刀和布","手势先用黏土捏出来，再拍照做成按钮。上排是默认状态，下排是选中状态。")],
  ["riddle","斯芬克斯的谜题","UI/UX","用见过的人物头像作答",
   gP("每一幕的最后，斯芬克斯都会出一道题。玩家从见过的人物头像里选答案。只有找到对应的线索，头像才会出现在选项里。")+
-  gGrid(PT_,[["riddle","斯芬克斯出题。"],["riddle-ans","鼠标移到头像上，可以看到选项说明。"]])],
+  gGrid(PT_,[["rps-sel","斯芬克斯出题。"],["riddle","鼠标移到头像上，可以看到选项说明。"]])],
  ["kit","手工界面","视觉设计","让界面也像舞台上的道具",
   gP("按钮、边框和提示都是用毛毡、黏土、布料或纸做出来的，拍照后再抠图放进游戏。靠近可以互动的物件时，按键提示会直接出现在它上方。")+
   gImg(PT_,"ui-hints","场景内的按键提示与屏幕按钮","查看和对话用 E，演奏用 Q。剧本和乐器按钮都做了按下状态。")+
@@ -1871,14 +1885,14 @@ CASES_ZH.riso=(p,i,n)=>GCASE(p,n,{d:RS_,cta:"打开网页",endH:"印一张自己
  ["context","项目介绍","项目介绍","请 AI 印刷师做一个鱼缸",
   gP("打开 Riso Aquarium，你是来印东西的客人，AI 是印刷师。它会问你想要什么样的鱼缸、打算送给谁，然后出一张打样：有游动的鱼、网点和一点套色偏移，最多用三种油墨。")+
   gP("鱼缸有七种形状，可以旋转和缩放，点一下水面就能喂鱼。你也可以继续打样，改到满意后导出 PNG。")+
-  gImg(RS_,"rect","用粉色、青色和蓝色印出的长方形鱼缸","一张用三种油墨做的样张，能看到网点和微微错开的色层。")],
+  gCut(RS_,"rect","用粉色、青色和蓝色印出的长方形鱼缸","一张用三种油墨做的样张，能看到网点和微微错开的色层。")],
  ["system","工作原理","系统设计","模型写出鱼缸配方，程序负责印",
   gP("模型和客人聊天，把鱼缸的样子写成一份 JSON 配方。油墨能用几种、有哪些鱼能选，以及颜色最后怎么印，都交给程序。")+
   gPh([["AI 印刷师","和客人聊天","写下油墨、生物、缸型和标题。"],["校验程序","检查配方","确保最多三种油墨，生物在素材库里，缸型可用，并记下修正。"],["印刷程序","生成画面","根据 three.js 场景算各色油墨的覆盖率，再生成网点和套色偏移。"]])+
   gNote("三色上限之类的规则由程序执行。印刷记录留在程序里，模型收到的是接下来对话需要的配方。")],
  ["edits","手动修改","迭代","想换成圆鱼缸，点一下就行",
   gP("第一版什么都要靠聊天改。用户说「换个圆鱼缸」，模型不知道已经出过一张图，又从头问起。第二版把缸型和油墨做成按钮，点一下当场生效。下一次继续聊天时，模型也能收到改过的配方。")+
-  gTabs(RS_,[["长方缸","rect","长方缸。"],["圆柱缸","cylinder","圆柱缸。"],["六角缸","hexagon","六角缸。"],["圆鱼缸","fishbowl","圆鱼缸。"],["高缸","tall","高缸。"]])],
+  gShelf(RS_,[["长方缸","rect",1596],["圆柱缸","cylinder",1107],["六角缸","hexagon",1188],["圆鱼缸","fishbowl",874],["高缸","tall",823]],"七种鱼缸里的五种，都是网页实际渲染出来的样子。")],
  ["evals","测试","测试","用十组对话看问题有没有修好",
   gP("我写了十组带通过条件的对话。有的需求很模糊，比如「想在桌上放一个看着安静的鱼缸」，有的超出系统能力，比如「要六种颜色」或「加一条鲨鱼和一个美人鱼」。每次只改一个地方，然后把十组对话都跑一遍。")+
   gCards([["回复太慢","早期模型有时没有回复，有时要等 90 多秒。经 OpenRouter 换成 Claude Haiku 5.5 后，测试中的回复用时为 2–7 秒。"],["想换缸型却被反问","加上可直接修改的按钮，并补充了处理此类请求的规则。"],["留白处也出现网点","原先几乎没有油墨的地方仍会打网点。现在覆盖率低于 3% 就留白。"]])]
