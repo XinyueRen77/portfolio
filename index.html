@@ -333,6 +333,11 @@ html[lang=zh-CN] .ld-mark span:first-child{font:500 clamp(40px,7vw,90px)/1.1 inh
 .ld.morph .ld-x .lb{opacity:0}
 .ld.morph.land .ld-stack .blk{opacity:0;transition:opacity .35s var(--e) calc(var(--i)*30ms)}
 .d-intro.snap .hl{transition:none!important}
+/* while the blocks fly, the words wait; they fade up once the colour has landed */
+.d-intro p,.d-skills li,.d-skills li::before{transition:color .9s var(--e),opacity .9s var(--e),transform 1s var(--e)}
+.d-intro.pre p,.d-intro.pre .d-skills li,.d-intro.pre .d-skills li::before{color:transparent}
+.d-intro.pre p{transform:translateY(6px)}
+.d-intro p.d-tagline{transition-delay:.12s}.d-skills li{transition-delay:calc(.2s + var(--k,0)*40ms)}
 @media(max-width:560px){.ld-stack .row{gap:5px}.ld-stack .blk{width:28px;height:28px}.ld-stack .blk::before,.ld-stack .blk::after{top:10px;width:3px;height:5px}.ld-stack .blk::before{left:7px}.ld-stack .blk::after{right:7px}}
 /* temporary loader picker on the index */
 .ldpick{position:fixed;left:16px;top:50%;transform:translateY(-50%);z-index:61;display:flex;flex-direction:column;align-items:stretch;gap:2px;padding:4px;background:#fff;box-shadow:0 0 0 1px var(--line),0 8px 24px #0000000f;font-size:12px}
@@ -536,7 +541,7 @@ body{transition:opacity .3s}body.lsw{opacity:0}
 :root{--film-paper:#fffdfa;--film-lilac:#eeebf8;--film-ink:#362a54;--film-edge:#e2dce9;--film-tape:#f7df9b}
 body.v-case{--bg:#fdfbf8;--line:var(--film-edge)}
 body.v-about{--bg:#fff;--line:var(--film-edge)}
-.top nav a[aria-current]{color:var(--ink)}
+.top nav a[aria-current]{color:var(--ink);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px}
 body.v-about{--acc:var(--c3);--mut:#615a6a}
 body.v-about .sw{display:none}
 .film-top{gap:12px;border-bottom:1px solid var(--film-edge)}
@@ -566,7 +571,9 @@ html[lang=zh-CN] .ab h1{line-height:1.35;letter-spacing:-.01em}
 .ab-list li:hover::before{transform:none}
 .ab-list .lg{display:grid;place-items:center;width:40px;height:40px;background:#fff;box-shadow:0 0 0 1px var(--film-edge);overflow:hidden;font:600 12px/1 Geist,system-ui,sans-serif;letter-spacing:-.02em;color:var(--ink);transition:transform .35s var(--e)}
 .ab-list .lg img{width:72%;height:72%;object-fit:contain}
-.ab-list .lg.mono{background:var(--h);box-shadow:none}
+.ab-list .lg.full img{width:100%;height:100%;object-fit:cover}
+.ab-list .lg.full{box-shadow:none}
+.ab-list .lg.wide img{width:84%}
 .ab-list li:hover .lg{transform:rotate(-6deg) scale(1.06)}
 .ab-list p small{display:block;margin-top:2px;font-size:13px;color:var(--mut)}
 .ab-list li:last-child{border-bottom:1px solid var(--film-edge)}
@@ -576,7 +583,8 @@ html[lang=zh-CN] .ab h1{line-height:1.35;letter-spacing:-.01em}
 .ab-kit{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:10px}
 .ab-kit li{display:flex;align-items:center;gap:10px;padding:6px 14px 6px 6px;background:#fff;box-shadow:0 0 0 1px var(--film-edge);font-size:14px;color:var(--ink);transition:transform .25s var(--e)}
 .ab-kit li:hover{transform:translateY(-3px)}
-.ab-kit b{display:grid;place-items:center;width:30px;height:30px;background:var(--h);font:italic 16px/1 "Instrument Serif",Georgia,serif}
+.ab-kit b{position:relative;display:block;width:30px;height:30px;background:var(--h)}
+.ab-kit b::after{content:"";position:absolute;inset:7px;background:var(--ink);-webkit-mask:var(--i) center/contain no-repeat;mask:var(--i) center/contain no-repeat}
 .ab-bento{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:minmax(150px,auto);gap:12px}
 .ab-bento>*{position:relative;display:flex;flex-direction:column;justify-content:space-between;gap:10px;margin:0;padding:18px;color:var(--ink);overflow:hidden}
 .ab-bento small{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#6b6b6b}
@@ -629,6 +637,7 @@ html[lang=zh-CN] .ab h1{line-height:1.35;letter-spacing:-.01em}
     <header class="top">
       <a class="dotname" href="#marker"><i aria-hidden="true"></i><span data-zh="任歆玥">Xinyue Ren</span></a>
       <nav class="d-top" aria-label="Main navigation" data-zh-label="主导航">
+        <a href="#marker" aria-current="page" data-zh="首页">Home</a>
         <a href="#about" data-zh="关于我">About me</a>
         <a class="d-ct crayon" style="--h:var(--c3)" href="mailto:Rexidnyu@gmail.com" data-zh="联系我">Contact</a>
       </nav>
@@ -638,11 +647,11 @@ html[lang=zh-CN] .ab h1{line-height:1.35;letter-spacing:-.01em}
         <p data-zh="你好，我是&lt;span class=&quot;hl&quot; style=&quot;--h:var(--c0)&quot;&gt;任歆玥&lt;/span&gt;，做&lt;span class=&quot;hl&quot; style=&quot;--h:var(--c1)&quot;&gt;游戏&lt;/span&gt;和 &lt;span class=&quot;hl&quot; style=&quot;--h:var(--c2)&quot;&gt;UX&lt;/span&gt; 设计。本科在&lt;span class=&quot;hl&quot; style=&quot;--h:var(--c4)&quot;&gt;纽约大学&lt;/span&gt;学游戏设计，现在在&lt;span class=&quot;hl&quot; style=&quot;--h:var(--c3)&quot;&gt;加州大学伯克利分校&lt;/span&gt;读设计硕士。">I&#39;m <span class="hl" style="--h:var(--c0)">Xinyue Ren</span>, a <span class="hl" style="--h:var(--c1)">game</span> &amp; <span class="hl" style="--h:var(--c2)">UX</span> designer. I studied game design at <span class="hl" style="--h:var(--c4)">NYU</span> and am now pursuing a Master of Design at <span class="hl" style="--h:var(--c3)">UC Berkeley</span>.</p>
         <p class="d-tagline" data-zh="我做游戏。有时候做着做着，也会做出点别的。">I make games. Sometimes I end up making other things, too.</p>
         <ul class="d-skills" aria-label="Skills" data-zh-label="技能">
-          <li style="--h:var(--c0)">UI/UX</li>
-          <li style="--h:var(--c5)" data-zh="动效设计">Motion</li>
-          <li style="--h:var(--c1)" data-zh="游戏设计">Game Design</li>
-          <li style="--h:var(--c4)" data-zh="视觉设计">Visual Design</li>
-          <li style="--h:var(--c3)" data-zh="创意编程">Creative Coding</li>
+          <li style="--h:var(--c0);--k:0">UI/UX</li>
+          <li style="--h:var(--c5);--k:1" data-zh="动效设计">Motion</li>
+          <li style="--h:var(--c1);--k:2" data-zh="游戏设计">Game Design</li>
+          <li style="--h:var(--c4);--k:3" data-zh="视觉设计">Visual Design</li>
+          <li style="--h:var(--c3);--k:4" data-zh="创意编程">Creative Coding</li>
         </ul>
       </div>
       <nav class="toc"></nav>
@@ -664,6 +673,7 @@ html[lang=zh-CN] .ab h1{line-height:1.35;letter-spacing:-.01em}
     <header class="top">
       <a class="dotname" href="#marker"><i aria-hidden="true"></i><span data-zh="任歆玥">Xinyue Ren</span></a>
       <nav class="d-top" aria-label="Main navigation" data-zh-label="主导航">
+        <a href="#marker" data-zh="首页">Home</a>
         <a href="#about" aria-current="page" data-zh="关于我">About me</a>
         <a class="d-ct crayon" style="--h:var(--c3)" href="mailto:Rexidnyu@gmail.com" data-zh="联系我">Contact</a>
       </nav>
@@ -683,16 +693,16 @@ html[lang=zh-CN] .ab h1{line-height:1.35;letter-spacing:-.01em}
         <div>
           <h2 class="ab-k" data-zh="经历">Experience</h2>
           <ol class="ab-list">
-            <li style="--h:var(--c3)"><span>2026</span><b class="lg mono" aria-hidden="true">CL</b><p><span data-zh="平面设计师">Graphic Designer</span><small data-zh="NYU CREATE Lab">NYU CREATE Lab</small></p></li>
-            <li style="--h:var(--c0)"><span>2025</span><b class="lg mono" aria-hidden="true">NE</b><p><span data-zh="UX 设计实习生，《界外狂潮》">UX Design Intern, FragPunk</span><small data-zh="网易游戏">NetEase Games</small></p></li>
-            <li style="--h:var(--c2)"><span>2024</span><b class="lg mono" aria-hidden="true">R</b><p><span data-zh="市场活动实习生，《无畏契约》">Marketing Intern, VALORANT</span><small data-zh="拳头游戏">Riot Games</small></p></li>
+            <li style="--h:var(--c3)"><span>2026</span><b class="lg" aria-hidden="true"><img src="img/about/logo-create.png" alt="" width="40" height="40" loading="lazy"></b><p><span data-zh="平面设计师">Graphic Designer</span><small data-zh="NYU CREATE Lab">NYU CREATE Lab</small></p></li>
+            <li style="--h:var(--c0)"><span>2025</span><b class="lg wide" aria-hidden="true"><img src="img/about/logo-netease.png" alt="" width="40" height="40" loading="lazy"></b><p><span data-zh="UX 设计实习生，《界外狂潮》">UX Design Intern, FragPunk</span><small data-zh="网易游戏">NetEase Games</small></p></li>
+            <li style="--h:var(--c2)"><span>2024</span><b class="lg full" aria-hidden="true"><img src="img/about/logo-riot.png" alt="" width="40" height="40" loading="lazy"></b><p><span data-zh="市场活动实习生，《无畏契约》">Marketing Intern, VALORANT</span><small data-zh="拳头游戏">Riot Games</small></p></li>
           </ol>
         </div>
         <div>
           <h2 class="ab-k" data-zh="学习">Education</h2>
           <ol class="ab-list">
-            <li style="--h:var(--c4)"><span data-zh="2027 届">2027</span><b class="lg mono" aria-hidden="true">Cal</b><p><span data-zh="设计硕士（在读）">Master of Design (in progress)</span><small data-zh="加州大学伯克利分校">UC Berkeley</small></p></li>
-            <li style="--h:var(--c5)"><span>2026</span><b class="lg mono" aria-hidden="true">NYU</b><p><span data-zh="游戏设计本科">BFA, Game Design</span><small data-zh="纽约大学 Tisch 艺术学院">NYU Tisch School of the Arts</small></p></li>
+            <li style="--h:var(--c4)"><span data-zh="2027 届">2027</span><b class="lg full" aria-hidden="true"><img src="img/about/logo-berkeley.png" alt="" width="40" height="40" loading="lazy"></b><p><span data-zh="设计硕士（在读）">Master of Design (in progress)</span><small data-zh="加州大学伯克利分校">UC Berkeley</small></p></li>
+            <li style="--h:var(--c5)"><span>2026</span><b class="lg full" aria-hidden="true"><img src="img/about/logo-nyu.png" alt="" width="40" height="40" loading="lazy"></b><p><span data-zh="游戏设计本科">BFA, Game Design</span><small data-zh="纽约大学 Tisch 艺术学院">NYU Tisch School of the Arts</small></p></li>
           </ol>
         </div>
       </section>
@@ -863,14 +873,15 @@ function ldTargets(){return [...document.querySelectorAll(".d-intro p .hl,.d-ski
 function ldMorph(){
  const di=document.querySelector(".d-intro"),bl=[...ld.querySelectorAll(".ld-stack .blk")],tg=ldTargets();
  if(document.body.className!=="v-marker"||!di||bl.length!==tg.length)return false;
- ldTm.forEach(clearTimeout);ld.classList.add("drop","morph");
+ ldTm.forEach(clearTimeout);di.classList.add("pre");ld.classList.add("drop","morph");
  bl.forEach((b,i)=>{b.getAnimations().forEach(a=>a.cancel());b.style.transform="none";
   const a=b.getBoundingClientRect(),r=tg[i].getClientRects()[0]||tg[i].getBoundingClientRect();
   b.style.transform=`translate(${r.left-a.left}px,${r.top-a.top}px) scale(${r.width/a.width},${r.height/a.height})`});
  const land=850+bl.length*45;
  ldTm=[setTimeout(()=>{di.classList.add("snap","go");ld.classList.add("land")},land),
-  setTimeout(()=>{ld.classList.add("done")},land+350),
-  setTimeout(()=>di.classList.remove("snap"),land+400)];
+  setTimeout(()=>di.classList.remove("pre"),land+120),
+  setTimeout(()=>{ld.classList.add("done")},land+400),
+  setTimeout(()=>di.classList.remove("snap"),land+450)];
  return true;
 }
 function ldEnd(){
@@ -999,7 +1010,7 @@ function ldX(mode){
  if(mode==="stack"){
   const tg=ldTargets(),n=tg.length;x.innerHTML=`<div class="row">${tg.map((t,i)=>`<i class="blk" style="--h:${t.style.getPropertyValue("--h")};--i:${i}"></i>`).join("")}</div><span class="lb"></span>`;
   const bl=[...x.querySelectorAll(".blk")],lb=x.querySelector(".lb");
-  bl.forEach((b,i)=>ldTm.push(setTimeout(()=>{b.classList.add("in");lb.textContent=`${i+1} / ${n}`},150+i*170)));
+  bl.forEach((b,i)=>ldTm.push(setTimeout(()=>b.classList.add("in"),150+i*170)));
   ldTm.push(setTimeout(()=>{bl.forEach(b=>b.classList.remove("in"));bl.forEach(b=>{b.style.opacity=1;b.style.transform="none"});x.classList.add("hop");lb.textContent=tr("All here!","都到齐啦！")},150+n*170+450));
   return 150+n*170+450+1100;
  }
@@ -1860,7 +1871,7 @@ try{if(!still&&window.Lenis){lenis=new Lenis({duration:1.15,smoothWheel:true});c
 document.querySelectorAll("[data-to]").forEach(b=>b.addEventListener("click",()=>{const t=document.querySelector(b.dataset.to);lenis?lenis.scrollTo(t,{offset:-20}):t.scrollIntoView({behavior:"smooth"})}));
 
 /* ---- About: toolkit chips and Toro tile ---- */
-document.querySelector(".ab-kit").innerHTML=[["Figma","Fi"],["Unity","Un"],["Unreal","Ue"],["Blender","Bl"],["Illustrator","Ai"],["After Effects","Ae"],["C#","C#"],["Python","Py"]].map(([n,g],i)=>`<li><b style="--h:var(--c${i%8})" aria-hidden="true">${g}</b>${n}</li>`).join("");
+document.querySelector(".ab-kit").innerHTML=[["Figma","figma"],["Unity","unity"],["Unreal Engine","unrealengine"],["Blender","blender"],["Illustrator","adobeillustrator"],["After Effects","adobeaftereffects"],["C#","csharp"],["Python","python"]].map(([n,g],i)=>`<li><b style="--h:var(--c${i%8});--i:url(img/tools/${g}.svg)" aria-hidden="true"></b>${n}</li>`).join("");
 const bToro=document.querySelector(".b-toro"),bPop=bToro.querySelector(".b-pop");let bPets=0;
 bToro.addEventListener("click",()=>{bPop.textContent=["purr","mrrp","♡","mew"][bPets++%4];bToro.classList.remove("hop");void bToro.offsetWidth;bToro.classList.add("hop")});
 
