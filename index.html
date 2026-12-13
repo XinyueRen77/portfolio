@@ -1922,7 +1922,7 @@ try{if(!still&&window.Lenis){lenis=new Lenis({duration:1.15,smoothWheel:true});c
 document.querySelectorAll("[data-to]").forEach(b=>b.addEventListener("click",()=>{const t=document.querySelector(b.dataset.to);lenis?lenis.scrollTo(t,{offset:-20}):t.scrollIntoView({behavior:"smooth"})}));
 
 /* ---- About: toolkit chips and Toro tile ---- */
-document.querySelector(".ab-kit").innerHTML=[["Figma","figma"],["Unity","unity"],["Unreal Engine","unrealengine"],["Blender","blender"],["Illustrator","adobeillustrator"],["After Effects","adobeaftereffects"],["C#","csharp"],["Python","python"]].map(([n,g],i)=>`<li><b style="--h:var(--c${i%8});--i:url(img/tools/${g}.svg)" aria-hidden="true"></b>${n}</li>`).join("");
+document.querySelector(".ab-kit").innerHTML=[["Figma","figma"],["Adobe XD","adobexd"],["Photoshop","adobephotoshop"],["Illustrator","adobeillustrator"],["After Effects","adobeaftereffects"],["Unity","unity"],["Unreal Engine","unrealengine"],["Blender","blender"],["Maya","autodeskmaya"],["C#","csharp"],["Python","python"]].map(([n,g],i)=>`<li><b style="--h:var(--c${i%8});--i:url(img/tools/${g}.svg)" aria-hidden="true"></b>${n}</li>`).join("");
 const bToro=document.querySelector(".b-toro"),bPop=bToro.querySelector(".b-pop");let bPets=0;
 if(!still&&matchMedia("(hover:hover)").matches){
  bToro.addEventListener("pointermove",e=>{const r=bToro.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;bToro.style.setProperty("--ry",(x*14).toFixed(1)+"deg");bToro.style.setProperty("--rx",(-y*10).toFixed(1)+"deg")});
