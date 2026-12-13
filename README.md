@@ -21,7 +21,7 @@ Live preview (private to the owner): Claude artifact `5466a915-25a9-4df1-b23d-cc
 - Morandi highlight colours only: CSS vars `--c0`…`--c7` (line ~141).
 - **No texture, grain or noise.**
 - Clicking a project opens its case study page.
-- English copy should sound like a working UX designer, plain and direct. Avoid AI-sounding titles such as "One shop, three tabs". The Chinese copy currently reads like machine translation; the owner said to leave it for now.
+- English copy should sound like a working UX designer, plain and direct. Avoid AI-sounding titles such as "One shop, three tabs". Write Chinese copy in natural, direct language and use concrete examples of how the game or interface works.
 - Use sharp, real images. Don't use crops of presentation slides. **Don't invent facts** (roles, numbers, results). If something isn't known, ask.
 - Don't use "Chapter one / 第一章" wording for categories.
 
@@ -38,12 +38,12 @@ Everything lives in one file: CSS at the top, markup, then one big `<script>`.
 | Index layouts | `const TOCS=` — `cards` (default), `list` ("Contents"), `chapters` (shown as "Sections") |
 | Index builder | `function buildTOC` |
 | Scroll "fly-in" intro (thumbnails on a curved strip fly into the card grid; inspired by joshuabaker.com) | `function flyBuild`, `function flyTick` |
-| Loader (flipbook of all project covers, slowing down, featured last; then breaks into Morandi tiles that fall; click or any key skips) | `function loader`, `ldEnd` |
-| Routing | hash: `#marker` = index, `#w-<slug>` = a case page (slug = `u` field) |
+| Loader (illustrated instant camera and three-ink print by default; use `?intro=flipbook`, `?intro=sheet` or `?intro=doors` to preview the other variants) | `function loader`, `ldEnd` |
+| Routing | hash: `#marker` = index, `#about` = About, `#w-<slug>` = a case page (slug = `u` field) |
 | Aotenjo case (custom code) | `function AOT`, `AOT_ZH`, `wireAOT` |
 | Fragpunk case (custom code) | `const CL`, `STEPS`, etc. |
 | Generic case template | `function GCASE(p, n, o)` and helpers `gP gH gUL gImg gGrid gBA gTabs gCards gOpts gNote gLoop gPh` |
-| Case registry | `const CASES={…}` (circus, frag, …) then `CASES.feather=`, `CASES.party=`, `CASES.feelo=`, `CASES.riso=`; Chinese versions in `CASES_ZH` (party/feelo/riso currently reuse the English) |
+| Case registry | `const CASES={…}` (circus, frag, …) then `CASES.feather=`, `CASES.party=`, `CASES.feelo=`, `CASES.riso=`; Chinese versions in `CASES_ZH` |
 | Case accent colour | in the router: `({circus:"var(--c5)",frag:"var(--c1)",…})[p.cs]` |
 
 ### Project object (`P`) fields
@@ -52,7 +52,7 @@ Everything lives in one file: CSS at the top, markup, then one big `<script>`.
 
 ### `GCASE` options object
 
-`d` image folder under `img/`, `cta` button text (empty = no button), `endH` end heading, `tag`, `sub`, `meta` [[label,value]], `glance` [[big,small]], `secs` = list of `[id, navLabel, kicker, h2, bodyHTML]`.
+`d` image folder under `img/`, `cta` button text (empty = no button), `endH` end heading, `tag`, `sub`, `meta` [[label,value]], `secs` = list of `[id, navLabel, kicker, h2, bodyHTML]`.
 Images: `gImg(dir, file, alt, caption)` → `img/<dir>/<file>.jpg`. Each case also needs `img/<dir>/cover.jpg`.
 
 ## Current project order
@@ -77,8 +77,6 @@ Games · Solo and Games · Team: the older game projects.
 
 ## Open to-dos
 
-1. The Chinese body text for the party, Feelograph and Riso cases (they show English in 中文 mode).
-2. Check all case pages at phone width.
-3. Confirm the party page's "Team: Capstone team · Margo" line with the owner.
-4. Optional: rewrite the Chinese copy so it doesn't read like machine translation.
-5. Optional: decide whether to keep the "Games · Solo / Team" sections.
+1. Check all case pages at phone width.
+2. Confirm the party page's "Team: Capstone team · Margo" line with the owner.
+3. Optional: decide whether to keep the "Games · Solo / Team" sections.
