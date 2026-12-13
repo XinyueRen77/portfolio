@@ -177,15 +177,26 @@ body.v-marker,body.v-case{--acc:var(--c3);--bg:#ffffff}
 .pvn div{display:flex;gap:6px}
 .pvn button{width:44px;height:44px;border-radius:0;border:1px solid var(--line);transition:background .3s}
 .pvn button:hover{background:#f0f0f0}
-.ld{position:fixed;inset:0;z-index:60;background:#fff;display:grid;place-items:center;align-content:center;gap:18px;pointer-events:none;transition:opacity .6s var(--e)}
-.ld.done{opacity:0}
-.ld .rw{display:flex;gap:10px;transition:gap .6s var(--e)}
-.ld i{width:12px;height:12px;border-radius:50%;background:var(--h);transform:scale(0);transition:transform .5s cubic-bezier(.34,1.56,.64,1) calc(var(--i)*80ms),width .6s var(--e),height .6s var(--e),border-radius .6s var(--e)}
-.ld.pop i{transform:scale(1)}
-.ld.merge .rw{gap:0}
-.ld.merge i{width:clamp(24px,5vw,48px);height:8px;border-radius:0;transition-delay:0s}
-.ld.merge i:first-child{border-radius:4px 0 0 4px}.ld.merge i:last-child{border-radius:0 4px 4px 0}
-.ld small{font-size:13px;color:var(--mut);font-variant-numeric:tabular-nums}
+.ld{position:fixed;inset:0;z-index:60;background:#fff;display:grid;place-items:center;align-content:center;pointer-events:auto;transition:opacity .5s var(--e);overflow:hidden}
+.ld.done{opacity:0;pointer-events:none}
+.ld .bx{--w:clamp(190px,22vw,270px);width:var(--w);opacity:0;transform:translateY(12px);transition:opacity .4s var(--e),transform .6s var(--e)}
+.ld.on .bx{opacity:1;transform:none}
+.ld .tp,.ld .cap{display:flex;justify-content:space-between;gap:12px;font-size:12px;color:var(--mut);font-variant-numeric:tabular-nums;transition:opacity .25s}
+.ld .tp{margin-bottom:10px}.ld .cap{margin-top:16px}
+.ld .cap b{font-weight:400;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ld .cap b em{font-size:15px}
+.ld .fb{position:relative;aspect-ratio:4/3;transform:perspective(700px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .5s var(--e)}
+.ld .fb::before{content:"";position:absolute;inset:0;transform:translate(10px,10px);background:var(--h,#eee);transition:opacity .2s}
+.ld .fr{position:absolute;inset:0;overflow:hidden;background:#f3f3f3}
+.ld .fr>*{width:100%;height:100%;display:block;object-fit:cover}
+.ld .fr.bump>*{animation:ldb .22s var(--e)}
+@keyframes ldb{from{transform:scale(1.06)}}
+.ld .bits{position:absolute;inset:0;display:grid;grid-template-columns:repeat(5,1fr);visibility:hidden}
+.ld .bits i{background:var(--h);transition:transform .8s cubic-bezier(.5,0,.75,0) var(--d)}
+.ld.drop .fr,.ld.drop .fb::before{opacity:0}
+.ld.drop .tp,.ld.drop .cap{opacity:0;transition-delay:.25s}
+.ld.drop .bits{visibility:visible}
+.ld.drop .bits i{transform:translate(var(--x),75vh) rotate(var(--r))}
 @media(max-width:760px){.d-main{grid-template-columns:1fr;grid-template-areas:"in" "pv" "toc";padding-top:8vh}.pvw{position:static;margin-top:36px}.toc{margin-top:20px}}
 /* ===== case study ===== */
 body.v-case .sw{opacity:0;pointer-events:none}
@@ -460,7 +471,7 @@ body{transition:opacity .3s}body.lsw{opacity:0}
 
 <!-- ============ D · MARKER ============ -->
 <main class="view" id="v-marker">
-  <div class="ld"><div class="rw"></div><small data-zh="正在打开目录">Opening the index</small></div>
+  <div class="ld" aria-hidden="true"><div class="bx"><div class="tp"><span data-zh="任欣悦">Xinyue Ren</span><span data-zh="作品集">Portfolio</span></div><div class="fb"><div class="fr"></div><div class="bits"></div></div><div class="cap"><b></b><span class="n"></span></div></div></div>
   <div class="wrap">
     <div class="top"><span class="dotname"><i></i>Xinyue Ren</span><nav class="d-top"><a class="d-ct crayon" style="--h:var(--c3)" href="mailto:Rexidnyu@gmail.com" data-c="Write" data-zh="联系我">Contact</a></nav></div>
     <section class="d-main">
@@ -633,15 +644,36 @@ const swl=document.querySelector(".d-intro p");
 (function wrapLetters(n){[...n.childNodes].forEach(c=>{if(c.nodeType===3){const fr=document.createDocumentFragment();[...c.textContent].forEach(ch=>{const sp=document.createElement("span");sp.textContent=ch;if(/\w/.test(ch))sp.className="l";fr.appendChild(sp)});c.replaceWith(fr)}else wrapLetters(c)})})(swl);
 const letters=[...swl.querySelectorAll(".l")];
 setInterval(()=>{if(document.body.className!=="v-marker"||still)return;const l=letters[Math.random()*letters.length|0];l.classList.add("it");setTimeout(()=>l.classList.remove("it"),1200)},300);
-/* loader: one dot per project pops in, then they join into a striped bar */
-const ld=document.querySelector(".ld");
-ld.querySelector(".rw").innerHTML=P.map((p,i)=>`<i style="--h:${HL[i]};--i:${i}"></i>`).join("");
+/* loader: a flipbook of every project, slowing down; the last page breaks into colour tiles that fall away */
+const ld=document.querySelector(".ld"),ldFr=ld.querySelector(".fr"),ldB=ld.querySelector(".cap b"),ldN=ld.querySelector(".cap .n"),ldFb=ld.querySelector(".fb");
+ld.querySelector(".bits").innerHTML=Array.from({length:15},(_,i)=>`<i style="--h:${HL[(i*3)%8]};--d:${(Math.random()*180|0)}ms;--x:${(Math.random()*160-80|0)}px;--r:${(Math.random()*120-60|0)}deg"></i>`).join("");
+let ldT=0,ldTm=[];
+function ldEnd(){
+ if(ld.classList.contains("drop"))return;
+ ldTm.forEach(clearTimeout);ld.classList.add("drop");
+ setTimeout(()=>document.querySelector(".d-intro")?.classList.add("go"),400);
+ setTimeout(()=>ld.classList.add("done"),520);
+}
 function loader(){
  if(still){ld.classList.add("done");return}
  ld.className="ld";
- requestAnimationFrame(()=>requestAnimationFrame(()=>ld.classList.add("pop")));
- setTimeout(()=>ld.classList.add("merge"),1000);
- setTimeout(()=>ld.classList.add("done"),1600);
+ const N=P.length,pg=i=>String(i).padStart(2,"0");
+ let t=180;
+ /* old projects flick past first; the featured covers come last, when it is slowest */
+ [...P].reverse().forEach((p,i)=>{
+  ldTm.push(setTimeout(()=>{
+   ldFr.innerHTML=art(p).replace(' loading="lazy"',"");ldFr.classList.remove("bump");void ldFr.offsetWidth;ldFr.classList.add("bump");
+   ldFb.style.setProperty("--h",HL[N-1-i]);ldB.textContent=T(p);ldN.textContent=`${pg(i+1)} / ${pg(N)}`;
+  },t));
+  t+=42+150*Math.pow(i/(N-1),2.6);
+ });
+ ldTm.push(setTimeout(()=>{ldB.innerHTML=ZH?"正在打开目录":"<em>Opening the index</em>"},t+60));
+ ldTm.push(setTimeout(ldEnd,t+520));
+ ldT=t+520+520;
+ requestAnimationFrame(()=>requestAnimationFrame(()=>ld.classList.add("on")));
+ ld.addEventListener("pointermove",e=>{ldFb.style.setProperty("--ry",((e.clientX/innerWidth-.5)*18).toFixed(1)+"deg");ldFb.style.setProperty("--rx",((.5-e.clientY/innerHeight)*14).toFixed(1)+"deg")});
+ ld.addEventListener("click",ldEnd);
+ addEventListener("keydown",ldEnd,{once:true});
 }
 /* ---- Aotenjo: full case study ---- */
 const A="img/aotenjo/";
@@ -1475,7 +1507,7 @@ function apply(v,ci){
  const root=document.getElementById("v-"+v);
  root.querySelectorAll(".rv").forEach(el=>{el.classList.remove("in");io.observe(el)});
  root.querySelectorAll(".sp").forEach(el=>{el.classList.remove("go");requestAnimationFrame(()=>requestAnimationFrame(()=>el.classList.add("go")))});
- if(v==="marker"){if(!loaded){loader();loaded=true}else ld.classList.add("done");const di=root.querySelector(".d-intro");di.classList.remove("go");setTimeout(()=>di.classList.add("go"),ld.classList.contains("done")?200:1700)}
+ if(v==="marker"){if(!loaded){loader();loaded=true}else ld.classList.add("done");const di=root.querySelector(".d-intro");di.classList.remove("go");setTimeout(()=>di.classList.add("go"),ld.classList.contains("done")?200:Math.max(200,ldT-300))}
  lenis&&lenis.resize();
 }
 let lsw=null;try{lsw=sessionStorage.getItem("lsw");sessionStorage.removeItem("lsw")}catch(e){}

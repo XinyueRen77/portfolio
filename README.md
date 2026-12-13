@@ -38,7 +38,7 @@ Everything lives in one file: CSS at the top, markup, then one big `<script>`.
 | Index layouts | `const TOCS=` — `cards` (default), `list` ("Contents"), `chapters` (shown as "Sections") |
 | Index builder | `function buildTOC` |
 | Scroll "fly-in" intro (thumbnails on a curved strip fly into the card grid; inspired by joshuabaker.com) | `function flyBuild`, `function flyTick` |
-| Loader | `function loader` |
+| Loader (flipbook of all project covers, slowing down, featured last; then breaks into Morandi tiles that fall; click or any key skips) | `function loader`, `ldEnd` |
 | Routing | hash: `#marker` = index, `#w-<slug>` = a case page (slug = `u` field) |
 | Aotenjo case (custom code) | `function AOT`, `AOT_ZH`, `wireAOT` |
 | Fragpunk case (custom code) | `const CL`, `STEPS`, etc. |
