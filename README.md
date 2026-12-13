@@ -80,6 +80,6 @@ Objects (product design): Feelograph.
 2. Confirm the party page's "Team: Capstone team · Margo" line with the owner.
 
 
-Block buddies loader (`stack`): one block per home highlight and skill tag, coloured to match. Blocks are lined up in the left-to-right order of their targets (`ldOrder`) so paths never cross; vertical travel (`translate`) leads, sideways travel (`left`) and growth (`scale`) follow. When it ends, `ldMorph()` flies each block onto its target, then the real highlights snap on and the blocks fade.
+Block buddies loader (`stack`): one block per home highlight and skill tag, coloured to match. Blocks are lined up in the left-to-right order of their targets (`ldOrder`) so paths never cross; two steps via the Web Animations API: (1) each block, still square, settles at the left end of its word (vertical leads, sideways follows); (2) it stretches right into the highlight. Home text and tag colours stay hidden (`.d-intro.pre` / `.hide`) from the start of this loader until the blocks land. When it ends, `ldMorph()` flies each block onto its target, then the real highlights snap on and the blocks fade.
 Toolkit chips use Simple Icons SVGs (CC0) in `img/tools/`, drawn as CSS masks in the ink colour on a Morandi square.
 Top bar on home and About: Home · About me · Contact. During the block loader handoff the home text stays transparent (`.d-intro.pre`) until the colours land, then fades up.

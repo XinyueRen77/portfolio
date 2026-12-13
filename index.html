@@ -328,7 +328,7 @@ html[lang=zh-CN] .ld-mark span:first-child{font:500 clamp(40px,7vw,90px)/1.1 inh
 @keyframes out{to{transform:translateY(-40px) scale(.6);opacity:0}}
 /* Block buddies hand off to the home page: each block flies onto the highlight or tag of its colour */
 .ld.morph{background:transparent;transition:background .55s var(--e) .1s,opacity .3s}
-.ld.morph .ld-stack .blk{animation:none;opacity:1;transform-origin:0 0;transition:translate .75s cubic-bezier(.3,0,.15,1),left .95s cubic-bezier(.75,0,.3,1),scale .95s cubic-bezier(.8,0,.3,1),opacity .3s}
+.ld.morph .ld-stack .blk{animation:none;opacity:1;transform-origin:0 0;transition:opacity .3s}
 .ld.morph .ld-stack .blk::before,.ld.morph .ld-stack .blk::after{opacity:0;transition:opacity .15s}
 .ld.morph .ld-x .lb{opacity:0}
 .ld.morph.land .ld-stack .blk{opacity:0;transition:opacity .4s var(--e)}
@@ -337,6 +337,8 @@ html[lang=zh-CN] .ld-mark span:first-child{font:500 clamp(40px,7vw,90px)/1.1 inh
 .d-intro p,.d-skills li,.d-skills li::before{transition:color .9s var(--e),opacity .9s var(--e),transform 1s var(--e)}
 .d-intro.pre p,.d-intro.pre .d-skills li,.d-intro.pre .d-skills li::before{color:transparent}
 .d-intro.pre p{transform:translateY(6px)}
+.d-intro.hide .d-skills li{background:transparent}
+.d-intro.pre p,.d-intro.pre .d-skills li,.d-intro.pre .d-skills li::before{transition:none}
 .d-intro p.d-tagline{transition-delay:.12s}.d-skills li{transition-delay:calc(.2s + var(--k,0)*40ms)}
 @media(max-width:560px){.ld-stack .row{gap:5px}.ld-stack .blk{width:28px;height:28px}.ld-stack .blk::before,.ld-stack .blk::after{top:10px;width:3px;height:5px}.ld-stack .blk::before{left:7px}.ld-stack .blk::after{right:7px}}
 /* temporary loader picker on the index */
@@ -873,15 +875,19 @@ let ldT=0,ldTm=[];
 let ldOrder=[];
 function ldTargets(){return [...document.querySelectorAll(".d-intro p .hl,.d-skills li")]}
 function ldMorph(){
- const di=document.querySelector(".d-intro"),bl=[...ld.querySelectorAll(".ld-stack .blk")],tg=ldOrder;
+ const di=document.querySelector(".d-intro"),bl=[...ld.querySelectorAll(".ld-stack .blk")],tg=ldOrder,MV=720,ST=480;
  if(document.body.className!=="v-marker"||!di||bl.length!==tg.length)return false;
- ldTm.forEach(clearTimeout);di.classList.add("pre");ld.classList.add("drop","morph");
+ ldTm.forEach(clearTimeout);ld.classList.add("drop","morph");
  bl.forEach((b,i)=>{b.getAnimations().forEach(a=>a.cancel());b.style.transform="none";
   const a=b.getBoundingClientRect(),r=tg[i].getClientRects()[0]||tg[i].getBoundingClientRect();
-  /* vertical travel leads, sideways travel and growth follow, so neighbours never cross */
-  b.style.translate=`0 ${r.top-a.top}px`;b.style.left=`${r.left-a.left}px`;b.style.scale=`${r.width/a.width} ${r.height/a.height}`});
- const land=980;
- ldTm=[setTimeout(()=>{di.classList.add("snap","go");ld.classList.add("land")},land),
+  /* step 1: the block, still square, settles at the left end of its word (up/down leads, sideways follows, so neighbours never cross);
+     step 2: it stretches to the right to become the highlight */
+  const q=Math.min(r.height,r.width)/a.height,sx=r.width/a.width,sy=r.height/a.height,o={duration:MV,fill:"forwards"};
+  b.animate({translate:["0 0",`0 ${r.top-a.top}px`]},{...o,duration:MV*.85,easing:"cubic-bezier(.3,0,.15,1)"});
+  b.animate({left:["0px",`${r.left-a.left}px`]},{...o,easing:"cubic-bezier(.7,0,.25,1)"});
+  b.animate([{scale:"1 1",easing:"cubic-bezier(.65,0,.35,1)"},{scale:`${q} ${q}`,offset:MV/(MV+ST),easing:"cubic-bezier(.7,0,.2,1)"},{scale:`${sx} ${sy}`}],{duration:MV+ST,fill:"forwards",easing:"linear"})});
+ const land=MV+ST+60;
+ ldTm=[setTimeout(()=>{di.classList.add("snap","go");di.classList.remove("hide");ld.classList.add("land")},land),
   setTimeout(()=>di.classList.remove("pre"),land+120),
   setTimeout(()=>{ld.classList.add("done")},land+400),
   setTimeout(()=>di.classList.remove("snap"),land+450)];
@@ -890,6 +896,7 @@ function ldMorph(){
 function ldEnd(){
  if(ld.classList.contains("drop"))return;
  if(ld.dataset.intro==="stack"&&ldMorph())return;
+ document.querySelector(".d-intro")?.classList.remove("pre","hide");
  ldTm.forEach(clearTimeout);ld.classList.add("drop");
  ldTm=[setTimeout(()=>document.querySelector(".d-intro")?.classList.add("go"),400),setTimeout(()=>ld.classList.add("done"),520)];
 }
@@ -1012,7 +1019,8 @@ function ldX(mode){
  }
  if(mode==="stack"){
   /* line the blocks up in the left-to-right order of where they will land, so no two paths cross */
-  const cx=t=>{const r=t.getClientRects()[0]||t.getBoundingClientRect();return r.left+r.width/2};
+  const cx=t=>(t.getClientRects()[0]||t.getBoundingClientRect()).left;
+  document.querySelector(".d-intro")?.classList.add("pre","hide");
   const tg=ldOrder=ldTargets().sort((a,b)=>cx(a)-cx(b)),n=tg.length;x.innerHTML=`<div class="row">${tg.map((t,i)=>`<i class="blk" style="--h:${t.style.getPropertyValue("--h")};--i:${i}"></i>`).join("")}</div><span class="lb"></span>`;
   const bl=[...x.querySelectorAll(".blk")],lb=x.querySelector(".lb");
   bl.forEach((b,i)=>ldTm.push(setTimeout(()=>b.classList.add("in"),150+i*170)));
@@ -1039,6 +1047,7 @@ function ldReplay(m){
  loader();if(m!=="stack")setTimeout(()=>di.classList.add("go"),Math.max(200,ldT-300));
 }
 function loader(){
+ document.querySelector(".d-intro")?.classList.remove("pre","hide");
  if(still){ld.classList.add("done");return}
  ld.className="ld";
  ld.addEventListener("click",ldEnd,{once:true});
