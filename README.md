@@ -85,3 +85,4 @@ Toolkit chips use Simple Icons SVGs (CC0) in `img/tools/`, drawn as CSS masks in
 Top bar on home and About: Home · About me · Contact. During the block loader handoff the home text stays transparent (`.d-intro.pre`) until the colours land, then fades up.
 Home <-> About switch: six Morandi columns (`.pw`) rise one after another, the view swaps under them in `show()`, then they lift away. Case pages keep their own single-colour wipe (`.cw`).
 Toro tile: 3D card (perspective tilt follows the pointer on desktop); the cutout sits at translateZ(60px) and is taller than the tile so its head steps out over the top edge, in front of a white inner frame.
+About headline is the user's base: from China, now based in Berkeley, CA. Education (user-confirmed): UC Berkeley Master of Design 2026–2027 · NYU Tisch undergraduate, Game Design 2023–2026 · Tufts University 2022 (no degree given, so none is shown).
