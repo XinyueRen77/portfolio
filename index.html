@@ -453,90 +453,53 @@ body.v-about .sw{display:none}
 .film-print figcaption{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;padding:6px 3px;color:var(--film-ink);font-size:14px}
 .ao-wide img{display:block;border:9px solid var(--film-paper);border-bottom-width:23px;box-shadow:0 0 0 1px var(--film-edge)}
 #v-about .wrap{max-width:1190px}
-/* About = a game pause menu: character on the left, tabs on the right */
-.pm{padding:clamp(28px,5vw,56px) 0 clamp(80px,10vw,130px)}
-.pm kbd{display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 5px;font:500 11px/1 Geist,system-ui,sans-serif;color:var(--film-ink);background:#fff;box-shadow:0 0 0 1px var(--film-edge),0 2px 0 var(--film-edge)}
-.pm-k{display:flex;justify-content:space-between;gap:16px;margin:0 0 clamp(18px,3vw,30px);font-size:13px;color:var(--mut)}
-.pm-keys{display:flex;align-items:center;gap:6px}
-@media(hover:none){.pm-keys{display:none}}
-.pm-grid{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(28px,5vw,72px);align-items:start}
-.pm h1{margin:0 0 22px;font:italic clamp(58px,8.4vw,118px)/.88 "Instrument Serif",Georgia,serif;letter-spacing:-.045em;color:var(--film-ink)}
-html[lang=zh-CN] .pm h1{font-family:inherit;font-style:normal;font-weight:500;font-size:clamp(46px,7vw,96px);letter-spacing:-.06em;line-height:1.05}
-.pm-stats{display:grid;margin:0 0 26px}
-.pm-stats div{display:grid;grid-template-columns:110px 1fr;gap:12px;padding:9px 0;border-top:1px solid var(--film-edge)}
-.pm-stats div:last-child{border-bottom:1px solid var(--film-edge)}
-.pm-stats dt{color:var(--mut);font-size:13px;padding-top:2px}
-.pm-stats dd{margin:0;color:var(--film-ink)}
-.pm-pet{margin:0;max-width:340px}
-.pm-slot{position:relative;aspect-ratio:1;background:var(--c3);box-shadow:6px 6px 0 #dcd2eb;overflow:hidden;cursor:pointer}
-.pm-slot::before{content:"";position:absolute;inset:10px;border:1px solid #ffffff99;pointer-events:none}
-.pm-slot img{position:absolute;inset:6% 6% 0;width:88%;height:94%;object-fit:contain;object-position:bottom;transform-origin:50% 100%;transition:transform .5s var(--e)}
-.pm-slot:hover img{transform:translateY(-2%) rotate(-1.5deg)}
-.pm-slot.hop img{animation:pmhop .55s cubic-bezier(.3,1.6,.5,1)}
-@keyframes pmhop{0%{transform:scale(1,1)}25%{transform:scale(1.06,.9)}55%{transform:translateY(-9%) scale(.96,1.05)}100%{transform:none}}
-.pm-pop{position:absolute;left:50%;top:18%;font:italic 26px/1 "Instrument Serif",Georgia,serif;color:var(--film-ink);opacity:0;pointer-events:none}
-.pm-slot.hop .pm-pop{animation:pmpop .9s var(--e)}
-@keyframes pmpop{0%{opacity:0;transform:translate(-50%,10px)}20%{opacity:1}100%{opacity:0;transform:translate(-50%,-46px)}}
-.pm-pet figcaption{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:16px}
-.pm-pet figcaption b{display:block;font-weight:500;color:var(--film-ink)}
-.pm-pet figcaption small{color:var(--mut);font-size:13px}
-.pm-petbtn{min-height:40px;padding:0 14px;background:var(--film-lilac);color:var(--film-ink);font-size:14px;font-variant-numeric:tabular-nums;transition:transform .2s var(--e)}
-.pm-petbtn:hover{transform:translateY(-2px)}.pm-petbtn:active{transform:translateY(1px)}
-.pm-n:empty{display:none}
-.pm-menu{background:#fff;box-shadow:0 0 0 1px var(--film-edge),8px 8px 0 #eee8f5;min-height:520px}
-.pm-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-bottom:1px solid var(--film-edge)}
-.pm-tabs button{position:relative;display:flex;align-items:center;gap:9px;min-height:56px;padding:0 14px;color:var(--mut);font-size:14px;text-align:left;transition:color .2s,background .25s}
-.pm-tabs button+button{border-left:1px solid var(--film-edge)}
-.pm-tabs button::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:4px;background:var(--t);transform:scaleX(0);transform-origin:left;transition:transform .35s var(--e)}
-.pm-tabs button:hover{color:var(--film-ink);background:#faf8fd}
-.pm-tabs button[aria-selected=true]{color:var(--film-ink)}
-.pm-tabs button[aria-selected=true]::after{transform:none}
-.pm-tabs button[aria-selected=true] kbd{background:var(--t)}
-.pm-p{padding:clamp(20px,3vw,32px)}
-.pm-p:focus-visible{outline:2px solid var(--film-ink);outline-offset:-2px}
-.pm-p.on>*{animation:pmin .45s var(--e)}
-@keyframes pmin{from{opacity:0;transform:translateX(14px)}}
-.pm h2{margin:0;font-size:19px;font-weight:500;letter-spacing:-.015em;color:var(--film-ink)}
-.pm-st{flex:none;padding:3px 8px;font-size:12px;color:var(--film-ink);background:var(--film-lilac)}
-.pm-q{list-style:none;margin:0;padding:0;display:grid;gap:12px}
-.pm-q li{padding:16px 18px;border-left:5px solid var(--t);background:#fcfbfe;box-shadow:0 0 0 1px var(--film-edge);transition:transform .3s var(--e)}
-.pm-q li:hover{transform:translateX(4px)}
-.pm-qh{display:flex;justify-content:space-between;align-items:center;gap:12px}
-.pm-q p{margin:6px 0 0;max-width:60ch;line-height:1.5}
-.pm-q .pm-m{margin-top:3px;font-size:14px;color:var(--mut)}
-.pm-q a{display:inline-flex;min-height:36px;align-items:center;margin-top:6px;color:var(--film-ink);text-decoration:underline;text-decoration-color:#a799c6;text-underline-offset:4px}
-.pm-sv{list-style:none;margin:8px 0 0;padding:0;position:relative}
-.pm-sv::before{content:"";position:absolute;left:9px;top:14px;bottom:14px;width:2px;background:var(--film-edge)}
-.pm-sv li{position:relative;display:grid;grid-template-columns:20px minmax(0,1fr) auto;gap:18px;align-items:start;padding:14px 0}
-.pm-dot{width:20px;height:20px;margin-top:2px;background:#fff;box-shadow:0 0 0 2px var(--film-ink)}
-.pm-sv li.now .pm-dot{background:var(--c4);animation:pmblink 1.6s steps(2) infinite}
-@keyframes pmblink{50%{background:#fff}}
-.pm-sv p{margin:3px 0 0;color:var(--mut)}
-.pm-inv{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
-.pm-inv button{position:relative;width:100%;aspect-ratio:1;display:grid;place-items:center;background:color-mix(in srgb,var(--t) 55%,#fff);box-shadow:0 0 0 1px var(--film-edge);font:italic clamp(24px,3vw,36px)/1 "Instrument Serif",Georgia,serif;color:var(--film-ink);transition:transform .25s var(--e),box-shadow .25s}
-.pm-inv button small{position:absolute;left:8px;bottom:6px;font:500 11px/1 Geist,system-ui,sans-serif;font-style:normal;color:#5d5470}
-.pm-inv button:hover,.pm-inv button[aria-pressed=true]{transform:translateY(-4px);box-shadow:0 0 0 2px var(--film-ink),4px 6px 0 var(--t)}
-.pm-item{display:flex;gap:12px;align-items:baseline;min-height:52px;margin-top:18px;padding:14px 16px;background:#fcfbfe;box-shadow:0 0 0 1px var(--film-edge)}
-.pm-item b{font-weight:500;color:var(--film-ink)}.pm-item span{color:var(--mut);font-size:14px}
-.pm-ft{list-style:none;margin:0;padding:0;display:grid;gap:10px}
-.pm-ft a{display:grid;grid-template-columns:120px minmax(0,1fr) 24px;gap:14px;align-items:center;min-height:58px;padding:0 16px;background:#fcfbfe;box-shadow:0 0 0 1px var(--film-edge);color:var(--film-ink);transition:background .25s,transform .25s var(--e)}
-.pm-ft b{font-weight:500}.pm-ft span{color:var(--mut);font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.pm-ft i{font-style:normal;text-align:right;transition:transform .25s var(--e)}
-.pm-ft a:hover{background:color-mix(in srgb,var(--t) 60%,#fff);transform:translateX(4px)}
-.pm-ft a:hover i{transform:translateX(4px)}
+/* About: one sentence with footnoted highlights, a side note that changes, then a plain index */
+.ab{padding:clamp(40px,7vw,90px) 0 clamp(80px,10vw,130px)}
+.ab-k{margin:0 0 clamp(20px,3vw,34px);font-size:13px;font-weight:400;color:var(--mut)}
+.ab-top{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:clamp(28px,5vw,72px);align-items:start}
+.ab-text{margin:0;font-size:clamp(28px,3.6vw,50px);line-height:1.22;letter-spacing:-.03em;color:var(--film-ink);text-wrap:pretty}
+html[lang=zh-CN] .ab-text{letter-spacing:-.02em;line-height:1.4}
+.ab-text em{letter-spacing:-.01em}
+.ab-hl{padding:0 .1em;cursor:pointer;background:linear-gradient(var(--h),var(--h)) 0 100%/100% .36em no-repeat;box-decoration-break:clone;-webkit-box-decoration-break:clone;transition:background-size .35s var(--e)}
+.ab-hl sup{font-size:.36em;font-weight:500;margin-left:.12em;vertical-align:.95em;color:var(--mut);font-variant-numeric:tabular-nums}
+.ab-hl:hover,.ab-hl:focus-visible,.ab-hl.on{background-size:100% 100%}
+.ab-hl:focus-visible{outline:2px solid var(--film-ink);outline-offset:2px}
+.ab-text.dim .ab-plain{color:#a49cb3}
+.ab-plain{transition:color .4s}
+.ab-note{position:sticky;top:100px;min-height:180px;padding:18px 20px 20px;border-top:4px solid var(--h,var(--film-edge));background:#fff;box-shadow:0 0 0 1px var(--film-edge);transition:border-color .3s}
+.ab-note>*{animation:abin .35s var(--e)}
+@keyframes abin{from{opacity:0;transform:translateY(6px)}}
+.ab-note .no{font-size:12px;color:var(--mut);font-variant-numeric:tabular-nums}
+.ab-note h3{margin:6px 0 2px;font-size:19px;font-weight:500;letter-spacing:-.015em;color:var(--film-ink)}
+.ab-note .mt{margin:0 0 10px;font-size:14px;color:var(--mut)}
+.ab-note p{margin:0;line-height:1.5}
+.ab-note a{display:inline-flex;align-items:center;min-height:36px;margin-top:8px;color:var(--film-ink);text-decoration:underline;text-decoration-color:#a799c6;text-underline-offset:4px}
+.ab-note .hint{color:var(--mut)}
+.ab-idx{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(30px,4vw,56px) clamp(28px,5vw,72px);margin-top:clamp(70px,10vw,130px);padding-top:28px;border-top:1px solid var(--film-edge)}
+.ab-idx h2{margin:0 0 10px;font-size:13px;font-weight:400;color:var(--mut)}
+.ab-rows{list-style:none;margin:0;padding:0}
+.ab-rows li{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;padding:12px 0;border-bottom:1px solid var(--film-edge)}
+.ab-rows li::before{content:"";position:absolute;left:0;top:-1px;height:2px;width:100%;background:var(--h);transform:scaleX(0);transform-origin:left;transition:transform .45s var(--e)}
+.ab-rows li:hover::before,.ab-rows li.on::before{transform:none}
+.ab-rows b{font-weight:500;color:var(--film-ink)}
+.ab-rows span{color:var(--mut);font-size:14px;font-variant-numeric:tabular-nums;text-align:right}
+.ab-rows small{grid-column:1/-1;color:var(--mut);font-size:14px}
+.ab-links a{display:contents;color:inherit}
+.ab-links li{cursor:pointer}
+.ab-tools{margin:0;padding:12px 0;border-bottom:1px solid var(--film-edge);line-height:1.6;color:var(--film-ink)}
+.ab-hi{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 18px;margin-top:clamp(60px,8vw,110px);font-size:clamp(28px,4.6vw,64px);letter-spacing:-.035em;color:var(--film-ink)}
+.ab-hi span{font:italic 1em/1 "Instrument Serif",Georgia,serif}
+html[lang=zh-CN] .ab-hi span{font-family:inherit;font-style:normal}
+.ab-hi b{font-weight:400;background:linear-gradient(var(--c3),var(--c3)) 0 100%/0 .32em no-repeat;transition:background-size .45s var(--e)}
+.ab-hi i{font-style:normal;transition:transform .35s var(--e)}
+.ab-hi:hover b{background-size:100% .32em}.ab-hi:hover i{transform:translateX(8px)}
 @media(max-width:860px){
- .pm-grid{grid-template-columns:1fr}
- .pm-menu{min-height:0}
- .pm-pet{max-width:300px}
+ .ab-top{grid-template-columns:1fr}
+ .ab-note{top:auto;bottom:12px;min-height:0;box-shadow:0 0 0 1px var(--film-edge),0 10px 30px #362a5418}
+ .ab-idx{grid-template-columns:1fr}
 }
 @media(max-width:560px){
- .pm-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}
- .pm-tabs button:nth-child(3){border-left:0}
- .pm-tabs button:nth-child(-n+2){border-bottom:1px solid var(--film-edge)}
- .pm-inv{grid-template-columns:repeat(3,minmax(0,1fr))}
- .pm-ft a{grid-template-columns:90px minmax(0,1fr) 20px}
- .pm-sv li{grid-template-columns:20px minmax(0,1fr)}.pm-sv .pm-st{grid-column:2;justify-self:start}
- .pm-stats div{grid-template-columns:96px 1fr}
+ .ab-hi b{font-size:.55em;word-break:break-all}
  body.v-about .lang{position:absolute;top:76px;bottom:auto;right:16px}
 }
 @media(max-width:420px){
@@ -596,77 +559,19 @@ html[lang=zh-CN] .pm h1{font-family:inherit;font-style:normal;font-weight:500;fo
       </nav>
     </header>
 
-    <section class="pm" aria-labelledby="about-title">
-      <p class="pm-k"><span data-zh="关于我 · 已暂停">About me · Paused</span><span class="pm-keys" aria-hidden="true"><kbd>1</kbd>–<kbd>4</kbd> <span data-zh="切换">switch</span> <kbd>P</kbd> <span data-zh="摸猫">pet Toro</span></span></p>
-      <div class="pm-grid">
-        <div class="pm-char">
-          <h1 id="about-title"><span data-zh="任歆玥">Xinyue Ren</span></h1>
-          <dl class="pm-stats">
-            <div><dt data-zh="职业">Class</dt><dd data-zh="游戏 & UX 设计师">Game &amp; UX designer</dd></div>
-            <div><dt data-zh="当前">Now</dt><dd data-zh="伯克利设计硕士">MDes, UC Berkeley</dd></div>
-            <div><dt data-zh="平时">Off the clock</dt><dd data-zh="拍照、打游戏、cosplay">Photos, games, cosplay</dd></div>
-          </dl>
-          <figure class="pm-pet">
-            <div class="pm-slot"><img src="img/about/toro-cutout.png" width="768" height="768" alt="Toro, my silver-beige cat, looking up at the camera" data-zh-alt="我家猫咪 Toro 抬头看着镜头"><span class="pm-pop" aria-hidden="true"></span></div>
-            <figcaption>
-              <span><b data-zh="同伴 · Toro">Companion · Toro</b><small data-zh="一只猫">Cat</small></span>
-              <button class="pm-petbtn" type="button"><span data-zh="摸摸">Pet</span> <span class="pm-n" aria-live="polite"></span></button>
-            </figcaption>
-          </figure>
-        </div>
-
-        <div class="pm-menu">
-          <div class="pm-tabs" role="tablist" aria-label="About sections" data-zh-label="关于我的分区">
-            <button role="tab" id="pt-1" aria-controls="pp-1" aria-selected="true" style="--t:var(--c3)"><kbd aria-hidden="true">1</kbd><span data-zh="任务记录">Quest log</span></button>
-            <button role="tab" id="pt-2" aria-controls="pp-2" aria-selected="false" tabindex="-1" style="--t:var(--c4)"><kbd aria-hidden="true">2</kbd><span data-zh="存档点">Save points</span></button>
-            <button role="tab" id="pt-3" aria-controls="pp-3" aria-selected="false" tabindex="-1" style="--t:var(--c1)"><kbd aria-hidden="true">3</kbd><span data-zh="背包">Inventory</span></button>
-            <button role="tab" id="pt-4" aria-controls="pp-4" aria-selected="false" tabindex="-1" style="--t:var(--c5)"><kbd aria-hidden="true">4</kbd><span data-zh="快速传送">Fast travel</span></button>
-          </div>
-
-          <section class="pm-p on" role="tabpanel" id="pp-1" aria-labelledby="pt-1" tabindex="0">
-            <ol class="pm-q">
-              <li style="--t:var(--c3)">
-                <div class="pm-qh"><h2>NYU CREATE Lab</h2><span class="pm-st" data-zh="已完成">Completed</span></div>
-                <p class="pm-m"><span data-zh="平面设计师">Graphic Designer</span> · <span data-zh="2026 年 1–5 月">Jan–May 2026</span></p>
-                <p data-zh="给一个用 WebXR 做的 STEM 学习平台设计头像界面和组件，让学生能在里面做实验、回顾过程。">Designed avatar UI and interface components for a WebXR platform where students run STEM experiments and reflect on what they tried.</p>
-              </li>
-              <li style="--t:var(--c1)">
-                <div class="pm-qh"><h2 data-zh="网易游戏">NetEase Games</h2><span class="pm-st" data-zh="已完成">Completed</span></div>
-                <p class="pm-m"><span data-zh="《界外狂潮》UX 设计实习生">FragPunk · UX Design Intern</span> · <span data-zh="2025 年 5–8 月">May–Aug 2025</span></p>
-                <p data-zh="做了反作弊巡查、卡牌装饰、战斗 HUD 和运营活动的交互设计，从 Figma 原型做到 UE4 里的界面。">Designed interactions for anti-cheat review, card customization, the combat HUD, and live events, from Figma prototypes through implementation in UE4.</p>
-                <a href="#w-fragpunk" data-zh="查看《界外狂潮》案例 ↗">Read the FragPunk case study ↗</a>
-              </li>
-              <li style="--t:var(--c5)">
-                <div class="pm-qh"><h2 data-zh="拳头游戏">Riot Games</h2><span class="pm-st" data-zh="已完成">Completed</span></div>
-                <p class="pm-m"><span data-zh="《无畏契约》市场活动实习生">VALORANT · Marketing Intern</span> · <span data-zh="2024 年 5–8 月">May–Aug 2024</span></p>
-                <p data-zh="参与《无畏契约》在中国的内容本地化、赛事推广和互动网页项目。">Helped adapt VALORANT content for players in China and worked on tournament campaigns and interactive web projects.</p>
-              </li>
-            </ol>
-          </section>
-
-          <section class="pm-p" role="tabpanel" id="pp-2" aria-labelledby="pt-2" tabindex="0" hidden>
-            <ol class="pm-sv">
-              <li class="now"><span class="pm-dot" aria-hidden="true"></span><div><h2 data-zh="加州大学伯克利分校">UC Berkeley</h2><p data-zh="设计硕士">Master of Design</p></div><span class="pm-st" data-zh="进行中 · 预计 2027">In progress · 2027</span></li>
-              <li><span class="pm-dot" aria-hidden="true"></span><div><h2 data-zh="纽约大学 Tisch 艺术学院">NYU Tisch</h2><p data-zh="游戏设计本科">BFA, Game Design</p></div><span class="pm-st" data-zh="已存档 · 2026">Saved · 2026</span></li>
-            </ol>
-          </section>
-
-          <section class="pm-p" role="tabpanel" id="pp-3" aria-labelledby="pt-3" tabindex="0" hidden>
-            <ul class="pm-inv"></ul>
-            <div class="pm-item" aria-live="polite"><b></b><span></span></div>
-          </section>
-
-          <section class="pm-p" role="tabpanel" id="pp-4" aria-labelledby="pt-4" tabindex="0" hidden>
-            <ul class="pm-ft">
-              <li style="--t:var(--c0)"><a href="mailto:Rexidnyu@gmail.com"><b data-zh="邮箱">Email</b><span>Rexidnyu@gmail.com</span><i aria-hidden="true">→</i></a></li>
-              <li style="--t:var(--c3)"><a href="https://www.linkedin.com/in/xinyue-ren-18325a271/"><b>LinkedIn</b><span data-zh="经历">Work history</span><i aria-hidden="true">↗</i></a></li>
-              <li style="--t:var(--c5)"><a href="https://xinyueren.itch.io/"><b>itch.io</b><span data-zh="可以玩的游戏">Games you can play</span><i aria-hidden="true">↗</i></a></li>
-              <li style="--t:var(--c1)"><a href="https://github.com/XinyueRen77"><b>GitHub</b><span data-zh="代码">Code</span><i aria-hidden="true">↗</i></a></li>
-              <li style="--t:var(--c4)"><a href="https://rexidnyu.wixsite.com/cosplay-rxy"><b>Cosplay</b><span data-zh="Cosplay 作品">Cosplay work</span><i aria-hidden="true">↗</i></a></li>
-            </ul>
-          </section>
-        </div>
+    <section class="ab" aria-labelledby="about-title">
+      <h1 id="about-title" class="ab-k" data-zh="关于我">About me</h1>
+      <div class="ab-top">
+        <p class="ab-text"></p>
+        <aside class="ab-note" aria-live="polite"></aside>
       </div>
+      <div class="ab-idx">
+        <section><h2 data-zh="经历">Experience</h2><ol class="ab-rows" data-rows="exp"></ol></section>
+        <section><h2 data-zh="学习">Education</h2><ol class="ab-rows" data-rows="edu"></ol></section>
+        <section><h2 data-zh="工具">Tools</h2><p class="ab-tools">Figma, Unity, Unreal, Blender, Illustrator, After Effects, C#, Python</p></section>
+        <section><h2 data-zh="其他地方">Elsewhere</h2><ul class="ab-rows ab-links" data-rows="links"></ul></section>
+      </div>
+      <a class="ab-hi" href="mailto:Rexidnyu@gmail.com"><span data-zh="打个招呼">Say hi</span><b>Rexidnyu@gmail.com</b><i aria-hidden="true">→</i></a>
     </section>
   </div>
 </main>
@@ -1726,37 +1631,48 @@ let lenis=null;
 try{if(!still&&window.Lenis){lenis=new Lenis({duration:1.15,smoothWheel:true});const raf=t=>{lenis.raf(t);requestAnimationFrame(raf)};requestAnimationFrame(raf)}}catch(e){lenis=null}
 document.querySelectorAll("[data-to]").forEach(b=>b.addEventListener("click",()=>{const t=document.querySelector(b.dataset.to);lenis?lenis.scrollTo(t,{offset:-20}):t.scrollIntoView({behavior:"smooth"})}));
 
-/* ---- About: pause-menu tabs, inventory, pet Toro ---- */
-const pmTabs=[...document.querySelectorAll(".pm-tabs [role=tab]")];
-function pmGo(i,focus){
- i=(i+pmTabs.length)%pmTabs.length;
- pmTabs.forEach((t,j)=>{const on=j===i,p=document.getElementById(t.getAttribute("aria-controls"));
-  t.setAttribute("aria-selected",on);t.tabIndex=on?0:-1;p.hidden=!on;p.classList.toggle("on",on)});
- if(focus)pmTabs[i].focus();
+/* ---- About: footnoted sentence + changing side note ---- */
+const AB_N=[
+ {h:"var(--c0)",t:tr("Game & UX designer","游戏 & UX 设计师"),m:tr("Tools","常用工具"),p:"Figma, Unity, Unreal, Blender, Illustrator, After Effects, C#, Python"},
+ {h:"var(--c2)",t:tr("Touch and play","好摸、好玩"),p:tr("Most of my work is interfaces for games: menus, HUDs, onboarding, feedback.","大部分作品是游戏里的界面：菜单、HUD、新手引导、反馈。"),a:["#marker",tr("See the work →","看作品 →")]},
+ {h:"var(--c4)",t:"UC Berkeley",m:tr("Master of Design · expected 2027","设计硕士 · 预计 2027 年毕业")},
+ {h:"var(--c6)",t:"NYU Tisch",m:tr("BFA, Game Design · 2026","游戏设计本科 · 2026 年毕业")},
+ {h:"var(--c1)",t:tr("NetEase Games","网易游戏"),m:tr("FragPunk · UX Design Intern · May–Aug 2025","《界外狂潮》UX 设计实习生 · 2025 年 5–8 月"),p:tr("Anti-cheat review, card customization, the combat HUD and live events, from Figma prototypes to UE4.","反作弊巡查、卡牌装饰、战斗 HUD 和运营活动的交互设计，从 Figma 原型做到 UE4。"),a:["#w-fragpunk",tr("Read the case study →","看案例 →")]},
+ {h:"var(--c5)",t:tr("Riot Games","拳头游戏"),m:tr("VALORANT · Marketing Intern · May–Aug 2024","《无畏契约》市场活动实习生 · 2024 年 5–8 月"),p:tr("Adapted VALORANT content for players in China, and worked on tournament campaigns and interactive web projects.","参与《无畏契约》在中国的内容本地化、赛事推广和互动网页项目。")},
+ {h:"var(--c3)",t:"NYU CREATE Lab",m:tr("Graphic Designer · Jan–May 2026","平面设计师 · 2026 年 1–5 月"),p:tr("Avatar UI and interface components for a WebXR platform where students run STEM experiments.","给一个 WebXR 的 STEM 学习平台设计头像界面和组件，学生在里面做实验。")},
+ {h:"var(--c7)",t:"Cosplay",p:tr("Costumes and shoots.","服装和拍摄作品。"),a:["https://rexidnyu.wixsite.com/cosplay-rxy",tr("See them ↗","去看看 ↗")]},
+ {h:"var(--c4)",t:"Toro",p:tr("A silver-beige cat.","一只银米色的猫。")}
+];
+const AB_S=ZH
+ ?["我是任歆玥，一名",0,"，喜欢做",1,"的界面。现在在读",2,"，本科在",3,"。在网易给《界外狂潮》做过",4,"，在拳头参与过",5,"，也给一个 WebXR 实验室做过",6,"。平时拍照、打游戏、玩",7,"，还有一只猫叫",8,"。"]
+ :["I’m Xinyue, a ",0," who likes making interfaces that are fun to ",1,". I’m doing a ",2,", after ",3,". I’ve designed ",4," at NetEase, worked on ",5," at Riot, and made ",6,". Off the clock: photos, games, ",7,", and my cat ",8,"."];
+const AB_W=ZH?["游戏 & UX 设计师","好摸、好玩","伯克利的设计硕士","NYU Tisch 学游戏设计","反作弊和 HUD 的交互","《无畏契约》在中国的市场活动","头像界面","cosplay","Toro"]
+ :["game & UX designer","touch and play","Master of Design at UC Berkeley","Game Design at NYU Tisch","anti-cheat and HUD flows for FragPunk","VALORANT campaigns for China","avatar UI for a WebXR lab","cosplay","Toro"];
+const abText=document.querySelector(".ab-text"),abNote=document.querySelector(".ab-note");
+abText.innerHTML=AB_S.map(x=>typeof x==="number"?`<span role="button" tabindex="0" class="ab-hl" data-n="${x}" style="--h:${AB_N[x].h}">${AB_W[x]}<sup>${x+1}</sup></span>`:`<span class="ab-plain">${x}</span>`).join("");
+const abHint=()=>{abNote.style.removeProperty("--h");abNote.innerHTML=`<p class="hint">${tr("Hover or tap a highlighted phrase for the details.","把鼠标移到高亮的词上，或者点一下，看看细节。")}</p>`};
+let abOn=-1;
+function abShow(i){
+ if(i===abOn)return;abOn=i;
+ abText.querySelectorAll(".ab-hl").forEach(b=>b.classList.toggle("on",+b.dataset.n===i));
+ abText.classList.toggle("dim",i>=0);
+ if(i<0)return abHint();
+ const n=AB_N[i];abNote.style.setProperty("--h",n.h);
+ abNote.innerHTML=`<span class="no">${String(i+1).padStart(2,"0")} / ${String(AB_N.length).padStart(2,"0")}</span><h3>${n.t}</h3>${n.m?`<p class="mt">${n.m}</p>`:""}${n.p?`<p>${n.p}</p>`:""}${n.a?`<a href="${n.a[0]}"${n.a[0][0]==="#"?"":` target="_blank" rel="noopener"`}>${n.a[1]}</a>`:""}`;
 }
-pmTabs.forEach((t,i)=>{t.addEventListener("click",()=>pmGo(i));t.addEventListener("keydown",e=>{
- if(e.key==="ArrowRight"||e.key==="ArrowLeft"){e.preventDefault();pmGo(i+(e.key==="ArrowRight"?1:-1),true)}})});
-const PM_TOOLS=[["Figma","Fi",tr("UI design and prototyping","界面设计与原型")],["Unity","Un",tr("Game engine · C#","游戏引擎 · C#")],["Unreal","Ue",tr("Game engine","游戏引擎")],["Blender","Bl",tr("3D","3D")],["Illustrator","Ai",tr("Illustration and graphics","插画与平面")],["After Effects","Ae",tr("Motion","动效")],["C#","C#",tr("Code","代码")],["Python","Py",tr("Code","代码")]];
-const pmInv=document.querySelector(".pm-inv"),pmItem=document.querySelector(".pm-item");
-pmInv.innerHTML=PM_TOOLS.map(([n,g],i)=>`<li><button type="button" aria-pressed="${i?"false":"true"}" style="--t:var(--c${i%8})" aria-label="${n}">${g}<small>×1</small></button></li>`).join("")+`<li><button type="button" disabled style="--t:#fff;opacity:.5" aria-label="${tr("Empty slot","空格子")}"></button></li>`.repeat(4);
-function pmPick(i){const [n,,d]=PM_TOOLS[i];pmItem.querySelector("b").textContent=n;pmItem.querySelector("span").textContent=d;
- pmInv.querySelectorAll("button").forEach((b,j)=>b.disabled||b.setAttribute("aria-pressed",j===i))}
-pmInv.querySelectorAll("button:not([disabled])").forEach((b,i)=>{b.addEventListener("click",()=>pmPick(i));b.addEventListener("mouseenter",()=>pmPick(i));b.addEventListener("focus",()=>pmPick(i))});
-pmPick(0);
-const pmSlot=document.querySelector(".pm-slot"),pmN=document.querySelector(".pm-n"),pmPop=document.querySelector(".pm-pop");
-let pets=0;try{pets=+localStorage.getItem("toroPets")||0}catch(e){}
-const pmShow=()=>{pmN.textContent=pets?`× ${pets}`:""};pmShow();
-function pmPet(){
- pets++;try{localStorage.setItem("toroPets",pets)}catch(e){}pmShow();
- pmPop.textContent=["purr","mrrp","+1","♡","mew"][pets%5];
- pmSlot.classList.remove("hop");void pmSlot.offsetWidth;pmSlot.classList.add("hop");
-}
-pmSlot.addEventListener("click",pmPet);document.querySelector(".pm-petbtn").addEventListener("click",pmPet);
-addEventListener("keydown",e=>{
- if(document.body.className!=="v-about"||e.metaKey||e.ctrlKey||e.altKey||/INPUT|TEXTAREA/.test(document.activeElement.tagName))return;
- if(/^[1-4]$/.test(e.key))pmGo(+e.key-1);
- else if(e.key==="p"||e.key==="P")pmPet();
-});
+abHint();
+abText.querySelectorAll(".ab-hl").forEach(b=>{const i=+b.dataset.n;
+ b.addEventListener("mouseenter",()=>abShow(i));b.addEventListener("focus",()=>abShow(i));b.addEventListener("click",()=>abShow(i));b.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();abShow(i)}})});
+abText.addEventListener("mouseleave",()=>{if(!abText.contains(document.activeElement))abShow(-1)});
+abText.addEventListener("focusout",e=>{if(!abText.contains(e.relatedTarget)&&!abText.matches(":hover"))abShow(-1)});
+/* the index below: rows light up their matching footnote colour */
+const abRows={
+ exp:[[4,tr("NetEase Games","网易游戏"),tr("2025","2025"),tr("FragPunk · UX Design Intern","《界外狂潮》UX 设计实习生")],[6,"NYU CREATE Lab","2026",tr("Graphic Designer","平面设计师")],[5,tr("Riot Games","拳头游戏"),"2024",tr("VALORANT · Marketing Intern","《无畏契约》市场活动实习生")]],
+ edu:[[2,"UC Berkeley",tr("2027","2027"),tr("Master of Design · in progress","设计硕士 · 在读")],[3,"NYU Tisch","2026",tr("BFA, Game Design","游戏设计本科")]],
+ links:[[0,"LinkedIn","↗","","https://www.linkedin.com/in/xinyue-ren-18325a271/"],[1,"itch.io","↗","","https://xinyueren.itch.io/"],[3,"GitHub","↗","","https://github.com/XinyueRen77"],[7,"Cosplay","↗","","https://rexidnyu.wixsite.com/cosplay-rxy"]]
+};
+abRows.exp.sort((a,b)=>b[2]-a[2]);
+document.querySelectorAll(".ab-rows").forEach(ol=>{ol.innerHTML=abRows[ol.dataset.rows].map(([i,b,y,s,u])=>`<li style="--h:${AB_N[i].h}">${u?`<a href="${u}" target="_blank" rel="noopener">`:""}<b>${b}</b><span>${y}</span>${s?`<small>${s}</small>`:""}${u?"</a>":""}</li>`).join("")});
 
 /* ---- reveal ---- */
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.12});
