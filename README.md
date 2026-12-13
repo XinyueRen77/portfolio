@@ -40,7 +40,7 @@ Everything lives in one file: CSS at the top, markup, then one big `<script>`.
 | Scroll "fly-in" intro (thumbnails on a curved strip fly into the card grid; inspired by joshuabaker.com) | `function flyBuild`, `function flyTick` |
 | Loader versions: `print` (default, instant camera), `sheet`, `doors`, `flip`, `type`, `count`, `mark`, and cute ones `toro` (cat walks the bar), `jelly` (squishy bar with a face), `stack` (blocks with eyes). Chosen by `?intro=` or `localStorage.intro`; a temporary picker (`.ldpick`) on the left of the index replays them. Remove the picker once one is chosen. | `function loader`, `ldEnd`, `loaderStudy`, `ldX`, `ldReplay`, `LD_MODES` |
 | Routing | hash: `#marker` = index, `#about` = About, `#w-<slug>` = a case page (slug = `u` field) |
-| About page (statement + portrait `img/about/me.jpg`, three focus areas linking to cases, one-line Experience/Education lists, Toolkit chips, "Outside of work" tiles with a tappable Toro, big closing line + Email button) | markup `class="ab"`, styles `.ab-*` `.b-*`, script builds `.ab-kit` chips and the Toro tap |
+| About page (statement + portrait `img/about/me.jpg`, Experience/Education rows with a logo tile each (Morandi monograms for now; drop a logo image inside `.lg` to replace) and a colour sweep on hover; same white background and top bar as the home page, Toolkit chips, "Outside of work" tiles with a tappable Toro, big closing line + Email button) | markup `class="ab"`, styles `.ab-*` `.b-*` `.ab-list .lg`, script builds `.ab-kit` chips and the Toro tap |
 | Aotenjo case (custom code) | `function AOT`, `AOT_ZH`, `wireAOT` |
 | Generic case template | `function GCASE(p, n, o)` and helpers `gP gH gUL gImg gGrid gBA gTabs gCards gOpts gNote gLoop gPh` |
 | Case registry | `const CASES={…}` (circus, frag, …) then `CASES.feather=`, `CASES.party=`, `CASES.feelo=`, `CASES.riso=`; Chinese versions in `CASES_ZH` |
@@ -78,3 +78,6 @@ Objects (product design): Feelograph.
 
 1. Check all case pages at phone width.
 2. Confirm the party page's "Team: Capstone team · Margo" line with the owner.
+
+
+Block buddies loader (`stack`): one block per home highlight and skill tag, coloured to match. When it ends, `ldMorph()` flies each block onto its target, then the real highlights snap on and the blocks fade.
