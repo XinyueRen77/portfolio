@@ -509,6 +509,21 @@ html[lang=zh-CN] .ov-t small{letter-spacing:.04em;font-size:12px}
 @media(max-width:900px){.ov-g{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .gg{margin-top:28px}.gg figure{margin:0!important}
 .gt{margin-top:28px}
+.mp{margin-top:18px}
+.mp ul{list-style:none;margin:0;padding:0}
+.mp-t{font-size:14px;line-height:1.3}
+.mp li{position:relative}
+.mp li li{padding-left:26px}
+.mp li li::before{content:"";position:absolute;left:9px;top:0;bottom:0;border-left:1px solid #cfcfcf}
+.mp li li:last-child::before{bottom:auto;height:19px}
+.mp li li::after{content:"";position:absolute;left:9px;top:19px;width:13px;border-top:1px solid #cfcfcf}
+.mp-n{display:inline-flex;align-items:center;gap:8px;margin:5px 0;padding:8px 12px;background:var(--h);color:var(--ink)}
+.mp ul.row{display:flex;flex-wrap:wrap;gap:0 8px;padding-left:26px;position:relative}
+.mp ul.row::before{content:"";position:absolute;left:9px;top:0;height:24px;border-left:1px solid #cfcfcf}.mp ul.row::after{content:"";position:absolute;left:9px;top:24px;width:13px;border-top:1px solid #cfcfcf}
+.mp ul.row>li{padding-left:0}.mp ul.row>li::before,.mp ul.row>li::after{display:none}
+.mp ul.row .mp-n{background:color-mix(in srgb,var(--h) 60%,#fff)}
+@media(max-width:560px){.mp-t{font-size:13px}.mp li li,.mp ul.row{padding-left:16px}.mp li li::before,.mp ul.row::before{left:5px}.mp li li::after,.mp ul.row::after{left:5px;width:8px}.mp-n{padding:6px 9px;margin:4px 0}.mp ul.row{gap:0 6px}}
+.mp-n small{font-size:11px;letter-spacing:.04em;padding:2px 6px;background:#fff;color:var(--ink)}
 .cut{margin-top:28px}
 .cut-in{background:color-mix(in srgb,var(--h) 55%,#fff);padding:6% 9% 0;display:flex;justify-content:center}
 .cut-in img{width:100%;height:auto;display:block;filter:drop-shadow(0 18px 18px rgba(40,40,60,.16));transform:translateY(5%)}
@@ -1129,6 +1144,16 @@ function loader(){
 }
 /* ---- Aotenjo: full case study ---- */
 const A="img/aotenjo/";
+/* screen map: a file-tree of the redesigned screens; [label, colour, tag, children] */
+const aoMap=z=>{const t=(e,c)=>z?c:e,N=(l,h,tag,kids)=>`<li><span class="mp-n" style="--h:var(${h})">${l}${tag?`<small>${tag}</small>`:""}</span>${kids?`<ul${kids.every(k=>!k.includes("<ul"))?' class="row"':""}>${kids.join("")}</ul>`:""}</li>`,
+ nw=t("new","新增"),mg=t("merged","合并");
+ return `<figure class="rv mp"><ul class="mp-t">${N(t("Main menu","主菜单"),"--c0","",[
+  N(t("New run","新游戏"),"--c6","",[N(t("Deck select","选择牌组"),"--c6","",[N(t("Round · the table","对局 · 牌桌"),"--c6",t("teal for regular stages, red for bosses","普通关青绿色，Boss 关赭红色"),[
+   N(t("Info hub, opens over the table","信息面板，盖在牌桌上打开"),"--c4","",[N(t("Level overview","关卡概览"),"--c4",nw),N(t("Patterns","番型"),"--c4"),N(t("Wall","牌山"),"--c4"),N(t("River","牌河"),"--c4",nw)]),
+   N(t("Between rounds · 7 screens → 5","局间流程 · 7 屏 → 5 屏"),"--c2","",[N(t("Settlement + rewards","结算 + 奖励"),"--c2",mg),N(t("Pattern pack","番型包"),"--c2"),N(t("Shop","商店"),"--c2"),N(t("Choose path","选择路线"),"--c2"),N(t("Path reward, then the next round","路线奖励，然后进入下一局"),"--c2")]),
+   N(t("Game over","游戏结束"),"--c5")])])]),
+  N(t("Collections · one hub, tabs on the left","收藏 · 一个入口，左侧标签切换"),"--c3",mg,[N(t("Patterns","番型"),"--c3"),N(t("Artifacts","遗物"),"--c3"),N(t("Gadgets","道具"),"--c3")]),
+  N(t("Settings","设置"),"--c1")])}</ul><figcaption class="cap">${t("Screen map after the redesign. Tags mark what was added or merged.","改版后的界面层级。标签标出新增和合并的部分。")}</figcaption></figure>`};
 const fig=(f,alt,cap)=>`<figure><img src="${A}${f}.jpg" alt="${alt}" loading="lazy"><figcaption class="cap">${cap}</figcaption></figure>`;
 const HS_E=[
  ["Stage and score","top-left",12,14,"The current stage and its target score stay visible while players build a hand."],
@@ -1175,6 +1200,8 @@ function AOT_ZH(p,i,n){
  ${sec("audit","现状梳理","梳理现有版本")}
   <p class="rv">改版前，我把菜单、收藏、牌桌和每一步局间流程都截下来对照。放在一起看，几乎每个画面都挤着同一条底栏，却又要打开不同窗口，才能看齐做决定需要的信息。</p>
   <figure class="rv"><div class="g6">${[0,1,2,3,4,7,8,9,10,11,12,13,14,15,17,18,19,22].map(k=>`<img src="${A}audit-${k}.jpg" alt="原版界面" loading="lazy">`).join("")}</div><figcaption class="cap">原版界面清单（部分）。</figcaption></figure>
+  <p class="rv" style="margin-top:28px">根据这份清单，我画出了界面层级，再用它决定哪些界面合并、新增的界面放在哪一层。</p>
+  ${aoMap(1)}
  </section>
  ${sec("problems","原版的问题","出牌前，玩家得在屏幕上找什么？")}
   <figure class="rv hs" id="old-hs"><img src="${A}old-hud.jpg" alt="原版局内界面" loading="lazy"><button style="left:88%;top:16%" aria-label="问题 1">1</button><button style="left:46%;top:92%" aria-label="问题 2">2</button></figure>
@@ -1285,6 +1312,8 @@ function AOT(p,i,n){
  ${sec("audit","Audit","UI audit of the existing build")}
   <p class="rv">I captured the menus, collection screens, table HUD and each step between rounds. Laying the screenshots side by side exposed two recurring patterns. The same crowded bottom bar appeared across screens, and information players needed together often lived in separate windows.</p>
   <figure class="rv"><div class="g6">${[0,1,2,3,4,7,8,9,10,11,12,13,14,15,17,18,19,22].map(k=>`<img src="${A}audit-${k}.jpg" alt="Original build screen" loading="lazy">`).join("")}</div><figcaption class="cap">Part of the screen inventory from the original build.</figcaption></figure>
+  <p class="rv" style="margin-top:28px">From the inventory I drew the screen hierarchy, then used it to decide what to merge and where new views should live.</p>
+  ${aoMap(0)}
  </section>
  ${sec("problems","Problems","Usability issues in the original HUD")}
   <figure class="rv hs" id="old-hs"><img src="${A}old-hud.jpg" alt="Original in-round screen" loading="lazy"><button style="left:88%;top:16%" aria-label="Problem 1">1</button><button style="left:46%;top:92%" aria-label="Problem 2">2</button></figure>

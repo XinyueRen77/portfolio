@@ -91,3 +91,4 @@ Image check (Dec 13): Aotenjo regular-stage table uses final-hud (teal; bg-norma
 Riso: `gCut` (one cut-out on a colour block) and `gShelf` (cut-outs side by side on one band) use img/riso/cut-*.webp, cut from the renders' flat background.
 Home: Riso and Feelograph share one section, `ch:"side"` ("Beyond games").
 Loader (Block buddies): the italic letter swap pauses until the loader is done and the intro text no longer drops 6px while hidden, so the blocks land exactly where the highlights end up.
+Aotenjo screen map: `aoMap(z)` draws the redesigned screen hierarchy as a tree under the audit (leaf groups sit in a row). Built only from screens shown in the case; tags mark new and merged views.
