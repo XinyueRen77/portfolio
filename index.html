@@ -277,6 +277,55 @@ body.v-marker,body.v-case{--acc:var(--c3);--bg:#ffffff}
 html[lang=zh-CN] .ld-mark span:first-child{font:500 clamp(40px,7vw,90px)/1.1 inherit;font-family:inherit}
 .ld-mark.go span{opacity:1;transform:none;background-size:100% 38%}
 .ld.drop .ld-mark span{background-position:100% 85%;background-size:0 38%;opacity:0;transition:background-size .35s var(--e),background-position 0s,opacity .3s .15s}
+
+/* cute loaders: toro, jelly, stack */
+.ld[data-intro=toro] .bx,.ld[data-intro=jelly] .bx,.ld[data-intro=stack] .bx{display:none}
+.ld-x .lb{position:absolute;left:50%;top:calc(50% + 40px);transform:translateX(-50%);font-size:13px;color:var(--mut);font-variant-numeric:tabular-nums;white-space:nowrap;transition:opacity .3s}
+.ld.drop .ld-x .lb{opacity:0}
+.ld-toro .trk{position:relative;width:min(420px,72vw);height:6px;background:#eeeaf3}
+.ld-toro .fill{position:absolute;inset:0 auto 0 0;width:calc(var(--p,0)*100%);background:var(--c3)}
+.ld-toro .cat{position:absolute;left:calc(var(--p,0)*100%);bottom:6px;width:64px;height:48px;margin-left:-52px;scale:1.7;transform-origin:80% 100%;transition:transform .55s cubic-bezier(.6,0,.9,.4),opacity .4s .2s}
+.cat i{position:absolute;display:block;background:#e9dcc8}
+.cat .bd{left:8px;top:18px;width:40px;height:20px}
+.cat .hd{left:38px;top:4px;width:24px;height:22px}
+.cat .hd::before,.cat .hd::after{content:"";position:absolute;top:-7px;width:9px;height:8px;background:#e9dcc8;clip-path:polygon(0 100%,50% 0,100% 100%)}
+.cat .hd::before{left:1px}.cat .hd::after{right:1px}
+.cat .ey{left:54px;top:12px;width:3px;height:4px;background:#362a54;animation:catblink 2.4s infinite}
+.cat .ey2{left:45px}
+.cat .ck{left:56px;top:18px;width:4px;height:2px;background:#f0b9b3}
+.cat .tl{left:0;top:12px;width:12px;height:4px;transform-origin:right center;animation:catwag .5s ease-in-out infinite alternate}
+.cat .lg{top:37px;width:5px;height:9px;animation:catstep .26s steps(2) infinite}
+.cat .l1{left:11px}.cat .l2{left:20px;animation-delay:-.13s}.cat .l3{left:34px}.cat .l4{left:43px;animation-delay:-.13s}
+.cat.sit .lg{animation:none}.cat.sit .bd{top:20px}
+@keyframes catblink{0%,92%,100%{transform:none}95%{transform:scaleY(.15)}}
+@keyframes catwag{from{transform:rotate(-30deg)}to{transform:rotate(-55deg)}}
+@keyframes catstep{0%{transform:translateY(0)}100%{transform:translateY(-3px)}}
+.cat .say{left:44px;top:-30px;padding:2px 7px;background:#fff;box-shadow:0 0 0 1px var(--film-edge);font:italic 15px/1.2 "Instrument Serif",Georgia,serif;color:#362a54;white-space:nowrap;opacity:0;transform:translateY(4px);transition:opacity .25s,transform .35s cubic-bezier(.34,1.56,.64,1)}
+.cat.sit .say{opacity:1;transform:none}
+.ld.drop .ld-toro .cat{transform:translateX(60vw)}
+.ld.drop .ld-toro .trk{opacity:0;transition:opacity .3s .15s}
+.ld-jelly .bar{position:relative;width:min(360px,72vw);height:60px;box-shadow:0 0 0 2px #362a54}
+.ld-jelly .fill{position:absolute;inset:4px auto 4px 4px;width:calc(var(--p,0)*(100% - 8px));min-width:60px;background:var(--h,var(--c3));transform-origin:left bottom;transition:width .35s cubic-bezier(.34,1.56,.64,1),background .3s}
+.ld-jelly .fill.boing{animation:boing .4s ease}
+@keyframes boing{30%{transform:scale(1.03,.82)}60%{transform:scale(.99,1.06)}}
+.ld-jelly .face{position:absolute;right:10px;top:50%;width:36px;height:22px;transform:translateY(-50%)}
+.ld-jelly .face i{position:absolute;top:0;width:7px;height:9px;background:#362a54;animation:catblink 1.8s infinite}
+.ld-jelly .face i:first-child{left:3px}.ld-jelly .face i:nth-child(2){right:3px}
+.ld-jelly .face b{position:absolute;left:12px;top:13px;width:12px;height:6px;border:2px solid #362a54;border-top:0}
+.ld-jelly.yay .face i{height:5px;width:10px;background:none;border:2px solid #362a54;border-bottom:0;animation:none;top:2px}
+.ld-jelly.yay .bar{animation:yay .5s cubic-bezier(.34,1.56,.64,1)}
+@keyframes yay{40%{transform:translateY(-14px) scale(1.02,.96)}}
+.ld.drop .ld-jelly .bar{transform:scale(0,1);transform-origin:right;transition:transform .45s cubic-bezier(.6,0,.4,1)}
+.ld-stack .row{display:flex;gap:8px}
+.ld-stack .blk{position:relative;width:40px;height:40px;background:var(--h);opacity:0;transform:translateY(-60vh)}
+.ld-stack .blk.in{opacity:1;animation:drop .6s cubic-bezier(.3,0,.5,1) forwards}
+@keyframes drop{0%{transform:translateY(-60vh)}60%{transform:translateY(0) scale(1)}72%{transform:translateY(0) scale(1.18,.72)}86%{transform:translateY(-6px) scale(.94,1.08)}100%{transform:none}}
+.ld-stack .blk::before,.ld-stack .blk::after{content:"";position:absolute;top:14px;width:4px;height:6px;background:#362a54;animation:catblink 2s calc(var(--i)*-.3s) infinite}
+.ld-stack .blk::before{left:11px}.ld-stack .blk::after{right:11px}
+.ld-stack.hop .blk{animation:hop .45s cubic-bezier(.34,1.56,.64,1) calc(var(--i)*60ms) both}
+@keyframes hop{0%{transform:none}50%{transform:translateY(-22px) scale(.95,1.08)}100%{transform:none}}
+.ld.drop .ld-stack .blk{animation:out .45s cubic-bezier(.5,0,.8,.3) calc(var(--i)*35ms) forwards}
+@keyframes out{to{transform:translateY(-40px) scale(.6);opacity:0}}
 /* temporary loader picker on the index */
 .ldpick{position:fixed;left:16px;top:50%;transform:translateY(-50%);z-index:61;display:flex;flex-direction:column;align-items:stretch;gap:2px;padding:4px;background:#fff;box-shadow:0 0 0 1px var(--line),0 8px 24px #0000000f;font-size:12px}
 .ldpick span{padding:6px 8px;color:var(--mut)}
@@ -866,12 +915,36 @@ function ldX(mode){
   requestAnimationFrame(tick);
   return 2300;
  }
+ if(mode==="toro"){
+  x.innerHTML=`<div class="trk"><div class="fill"></div><div class="cat"><i class="tl"></i><i class="lg l1"></i><i class="lg l2"></i><i class="bd"></i><i class="lg l3"></i><i class="lg l4"></i><i class="hd"></i><i class="ey"></i><i class="ey ey2"></i><i class="ck"></i><i class="say">mrrp!</i></div></div><span class="lb"></span>`;
+  const trk=x.querySelector(".trk"),cat=x.querySelector(".cat"),lb=x.querySelector(".lb"),D=1700,t0=performance.now();
+  const tick=now=>{const p=Math.min(1,(now-t0)/D),e=p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2;trk.style.setProperty("--p",e.toFixed(3));
+   lb.textContent=`${tr("Toro is fetching the portfolio","Toro 正在把作品叼过来")}… ${Math.round(e*100)}%`;
+   if(p<1)requestAnimationFrame(tick);else cat.classList.add("sit")};
+  requestAnimationFrame(tick);
+  return 2900;
+ }
+ if(mode==="jelly"){
+  x.innerHTML=`<div class="bar"><div class="fill"><span class="face"><i></i><i></i><b></b></span></div></div><span class="lb">0%</span>`;
+  const bar=x.querySelector(".bar"),fill=x.querySelector(".fill"),lb=x.querySelector(".lb");
+  const steps=[.12,.27,.35,.52,.6,.78,.86,1];let t=250;
+  steps.forEach((v,i)=>{ldTm.push(setTimeout(()=>{bar.style.setProperty("--p",v);fill.style.setProperty("--h",`var(--c${[3,0,6,1,4,2,5,3][i]})`);fill.classList.remove("boing");void fill.offsetWidth;fill.classList.add("boing");lb.textContent=Math.round(v*100)+"%"},t));t+=170+Math.random()*120});
+  ldTm.push(setTimeout(()=>{x.classList.add("yay");lb.textContent=tr("Ready!","好啦！")},t+150));
+  return t+1100;
+ }
+ if(mode==="stack"){
+  const n=8;x.innerHTML=`<div class="row">${Array.from({length:n},(_,i)=>`<i class="blk" style="--h:var(--c${i});--i:${i}"></i>`).join("")}</div><span class="lb"></span>`;
+  const bl=[...x.querySelectorAll(".blk")],lb=x.querySelector(".lb");
+  bl.forEach((b,i)=>ldTm.push(setTimeout(()=>{b.classList.add("in");lb.textContent=`${i+1} / ${n}`},150+i*170)));
+  ldTm.push(setTimeout(()=>{bl.forEach(b=>b.classList.remove("in"));bl.forEach(b=>{b.style.opacity=1;b.style.transform="none"});x.classList.add("hop");lb.textContent=tr("All here!","都到齐啦！")},150+n*170+450));
+  return 150+n*170+450+1100;
+ }
  const L=ZH?["任歆玥","游戏 & UX 设计师","作品集"]:["Xinyue Ren","game & UX designer","portfolio"];
  x.innerHTML=L.map((l,i)=>`<span style="--h:var(--c${[3,1,5][i]});--t:${120+i*300}ms">${l}</span>`).join("");
  requestAnimationFrame(()=>requestAnimationFrame(()=>x.classList.add("go")));
  return 2400;
 }
-const LD_MODES=[["print",tr("Photo","拍立得")],["sheet",tr("Sheet","印样")],["doors",tr("Doors","开门")],["flip",tr("Flipbook","翻页")],["type",tr("Type","字块")],["count",tr("Count","计数")],["mark",tr("Highlight","高亮")]];
+const LD_MODES=[["print",tr("Photo","拍立得")],["sheet",tr("Sheet","印样")],["doors",tr("Doors","开门")],["flip",tr("Flipbook","翻页")],["type",tr("Type","字块")],["count",tr("Count","计数")],["mark",tr("Highlight","高亮")],["toro",tr("Toro walk","Toro 散步")],["jelly",tr("Jelly bar","果冻条")],["stack",tr("Block buddies","方块小队")]];
 const ldPick=document.createElement("div");ldPick.className="ldpick";ldPick.setAttribute("role","group");ldPick.setAttribute("aria-label",tr("Choose a loading screen","选择加载动画"));
 ldPick.innerHTML=`<span>${tr("Loader","加载页")}</span>`+LD_MODES.map(([m,n],i)=>`<button type="button" data-m="${m}" title="${n}" aria-pressed="${(introMode===m||(m==="flip"&&!LD_MODES.some(x=>x[0]===introMode)))}">${i+1} ${n}</button>`).join("");
 document.body.appendChild(ldPick);
@@ -891,7 +964,7 @@ function loader(){
  ld.addEventListener("click",ldEnd,{once:true});
  addEventListener("keydown",ldEnd,{once:true});
  requestAnimationFrame(()=>requestAnimationFrame(()=>ld.classList.add("on")));
- if(["type","count","mark"].includes(introMode)){
+ if(["type","count","mark","toro","jelly","stack"].includes(introMode)){
   ld.dataset.intro=introMode;
   ldT=ldX(introMode);
   ldTm.push(setTimeout(ldEnd,ldT-520));

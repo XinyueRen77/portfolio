@@ -38,7 +38,7 @@ Everything lives in one file: CSS at the top, markup, then one big `<script>`.
 | Index layouts | `const TOCS=` — `cards` (default), `list` ("Contents"), `chapters` (shown as "Sections") |
 | Index builder | `function buildTOC` |
 | Scroll "fly-in" intro (thumbnails on a curved strip fly into the card grid; inspired by joshuabaker.com) | `function flyBuild`, `function flyTick` |
-| Loader (illustrated instant camera and three-ink print by default; use `?intro=flipbook`, `?intro=sheet` or `?intro=doors` to preview the other variants) | `function loader`, `ldEnd` |
+| Loader versions: `print` (default, instant camera), `sheet`, `doors`, `flip`, `type`, `count`, `mark`, and cute ones `toro` (cat walks the bar), `jelly` (squishy bar with a face), `stack` (blocks with eyes). Chosen by `?intro=` or `localStorage.intro`; a temporary picker (`.ldpick`) on the left of the index replays them. Remove the picker once one is chosen. | `function loader`, `ldEnd`, `loaderStudy`, `ldX`, `ldReplay`, `LD_MODES` |
 | Routing | hash: `#marker` = index, `#about` = About, `#w-<slug>` = a case page (slug = `u` field) |
 | About page (one short line, then a 2024–2027 timeline of work and school as Morandi bars with a "Now" line; hover/tap a row for details; then Tools / Elsewhere / Contact) | markup `class="ab"`, styles `.ab-*` `.tl-*`, script `TL` (rows, months from Jan 2024), `tlShow` |
 | Aotenjo case (custom code) | `function AOT`, `AOT_ZH`, `wireAOT` |
