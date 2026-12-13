@@ -356,10 +356,10 @@ body.v-case .sw{opacity:0;pointer-events:none}
 .sw{transition:opacity .4s}
 .cw{position:fixed;inset:0;z-index:70;pointer-events:none;background:var(--h);transform:translateY(100%)}
 .cw.run{animation:wipe 1.1s var(--e) forwards}
-/* Home <-> About: Morandi columns rise one after another, the page swaps underneath, then they lift away */
+/* Home <-> About: one lilac panel rises, the page swaps underneath, then it lifts away */
 .pw{position:fixed;inset:0;z-index:70;display:flex;pointer-events:none}
 .pw i{flex:1;margin-right:-1px;background:var(--h);transform:translateY(101%)}
-.pw.run i{animation:pwcol .95s cubic-bezier(.65,0,.35,1) calc(var(--i)*35ms) both}
+.pw.run i{animation:pwcol .9s cubic-bezier(.65,0,.35,1) both}
 @keyframes pwcol{0%{transform:translateY(101%)}42%,58%{transform:none}100%{transform:translateY(-101%)}}
 @keyframes wipe{0%{transform:translateY(100%)}45%{transform:translateY(0)}100%{transform:translateY(-100%)}}
 .k-top{display:flex;justify-content:space-between;align-items:center;padding:22px 0}
@@ -587,6 +587,10 @@ html[lang=zh-CN] .ab-k{letter-spacing:.08em;font-size:12px}
 .ab h1{margin:0;max-width:18em;font-size:clamp(28px,3.4vw,44px);font-weight:500;line-height:1.14;letter-spacing:-.03em;color:var(--ink);text-wrap:balance}
 html[lang=zh-CN] .ab h1{line-height:1.35;letter-spacing:-.01em}
 .ab-sub{margin:22px 0 0;max-width:38em;font-size:16px;line-height:1.6;color:#4a4a4a}
+.ab-sub a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--c1);text-decoration-thickness:3px;text-underline-offset:3px}
+.ab-loc{display:inline-flex;align-items:center;gap:6px;margin-left:16px;letter-spacing:.08em;text-transform:none;color:var(--ink)}
+.ab-loc::before{content:"";width:6px;height:6px;background:var(--c1)}
+@media(max-width:560px){.ab-loc{display:flex;margin:8px 0 0}}
 .ab-me{margin:0;position:relative;justify-self:end;width:100%}
 .ab-me img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;box-shadow:10px 10px 0 var(--c2)}
 .ab-sec{margin-top:clamp(64px,9vw,120px)}
@@ -713,9 +717,9 @@ html[lang=zh-CN] .ab h1{line-height:1.35;letter-spacing:-.01em}
     <section class="ab" aria-labelledby="about-title">
       <div class="ab-hero">
         <div class="ab-intro">
-          <p class="ab-k" data-zh="关于我">About me</p>
-          <h1 id="about-title" data-zh="我来自中国，现在在加州伯克利。">I’m from China, now based in Berkeley, CA.</h1>
-          <p class="ab-sub" data-zh="本科在纽约大学 Tisch 学游戏设计，现在在伯克利读设计硕士。我喜欢把一个界面从 Figma 原型一路做进引擎里。">I studied game design at NYU Tisch and I’m now doing a Master of Design at UC Berkeley. I like taking an interface from a Figma prototype all the way into the engine.</p>
+          <p class="ab-k"><span data-zh="关于我">About me</span><span class="ab-loc" data-zh="来自中国 · 现居加州伯克利">From China · Based in Berkeley, CA</span></p>
+          <h1 id="about-title" data-zh="我喜欢把设计一路做进游戏里，从第一张线框图，到玩家拿到手的版本。">I like seeing a design all the way into the game, from the first wireframe to the build players get.</h1>
+          <p class="ab-sub" data-zh="在网易实习时，我把《&lt;a href=&quot;#w-fragpunk&quot;&gt;界外狂潮&lt;/a&gt;》的七个功能从需求一路做到了 Unreal Engine 4 里的界面。课上我会做一些小游戏 demo，用来快速试想法。">At NetEase I took seven <a href="#w-fragpunk">FragPunk</a> features from requirements to UI built in Unreal Engine 4. In class I make small game demos to try ideas out quickly.</p>
         </div>
         <figure class="ab-me"><img src="img/about/me.jpg" width="960" height="1200" alt="Xinyue Ren in a cap and glasses on a trail, red rocks behind her" data-zh-alt="任歆玥戴着帽子和眼镜站在步道上，身后是红色岩壁"></figure>
       </div>
@@ -766,7 +770,7 @@ html[lang=zh-CN] .ab h1{line-height:1.35;letter-spacing:-.01em}
 <!-- ============ CASE STUDY ============ -->
 <main class="view" id="v-case"></main>
 <div class="cw"></div>
-<div class="pw" aria-hidden="true"><i style="--h:var(--c3);--i:0"></i><i style="--h:var(--c0);--i:1"></i><i style="--h:var(--c1);--i:2"></i><i style="--h:var(--c4);--i:3"></i><i style="--h:var(--c5);--i:4"></i><i style="--h:var(--c2);--i:5"></i></div>
+<div class="pw" aria-hidden="true"><i style="--h:var(--c3)"></i></div>
 <div class="fly" aria-hidden="true"></div>
 
 <nav class="sw" aria-label="Contents layout"></nav>
@@ -1955,7 +1959,7 @@ function show(){
   viewTimer=setTimeout(()=>apply(v,ci),480);
  }else if(cols){
   pw.classList.remove("run");void pw.offsetWidth;pw.classList.add("run");
-  viewTimer=setTimeout(()=>apply(v,ci),.42*950+5*35+20);
+  viewTimer=setTimeout(()=>apply(v,ci),.42*900+30);
  }else apply(v,ci);
  cur_v=v;
 }
