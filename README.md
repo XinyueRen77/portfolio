@@ -41,14 +41,13 @@ Everything lives in one file: CSS at the top, markup, then one big `<script>`.
 | Loader (illustrated instant camera and three-ink print by default; use `?intro=flipbook`, `?intro=sheet` or `?intro=doors` to preview the other variants) | `function loader`, `ldEnd` |
 | Routing | hash: `#marker` = index, `#about` = About, `#w-<slug>` = a case page (slug = `u` field) |
 | Aotenjo case (custom code) | `function AOT`, `AOT_ZH`, `wireAOT` |
-| Fragpunk case (custom code) | `const CL`, `STEPS`, etc. |
 | Generic case template | `function GCASE(p, n, o)` and helpers `gP gH gUL gImg gGrid gBA gTabs gCards gOpts gNote gLoop gPh` |
 | Case registry | `const CASES={…}` (circus, frag, …) then `CASES.feather=`, `CASES.party=`, `CASES.feelo=`, `CASES.riso=`; Chinese versions in `CASES_ZH` |
 | Case accent colour | in the router: `({circus:"var(--c5)",frag:"var(--c1)",…})[p.cs]` |
 
 ### Project object (`P`) fields
 
-`t` title, `tz` Chinese title, `g` / `gz` genre line, `d` / `dz` short description, `k` Solo/Team, `ch` category key, `plat` / `pz` platform, `u` URL slug, `link` external link, `img` cover, `c` colours, `m` motif, `web`, `cs` case key (matches `CASES.<cs>`; omit for no case page).
+`t` title, `tz` Chinese title, `g` / `gz` genre line, `d` / `dz` short description, `k` Solo/Team, `ch` category key, `plat` / `pz` platform, `u` URL slug, `link` external link, `img` cover, `web`, `cs` case key (matches `CASES.<cs>`, or `1` for Aotenjo).
 
 ### `GCASE` options object
 
@@ -57,10 +56,9 @@ Images: `gImg(dir, file, alt, caption)` → `img/<dir>/<file>.jpg`. Each case al
 
 ## Current project order
 
-Featured (UI/UX case studies): Fragpunk, Aotenjo, And Then We Go Party At The Shore, Circus Mania, Feather Land.
+Featured (UI/UX case studies): FragPunk, Aotenjo, And Then We Go Party At The Shore, Circus Mania, Feather Land.
 Experiments (creative coding): Riso Aquarium.
 Objects (product design): Feelograph.
-Games · Solo and Games · Team: the older game projects.
 
 ## Image sources (for future edits)
 
@@ -79,4 +77,3 @@ Games · Solo and Games · Team: the older game projects.
 
 1. Check all case pages at phone width.
 2. Confirm the party page's "Team: Capstone team · Margo" line with the owner.
-3. Optional: decide whether to keep the "Games · Solo / Team" sections.

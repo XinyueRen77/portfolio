@@ -286,79 +286,7 @@ body.v-case .sw{opacity:0;pointer-events:none}
 .k-note{font-size:13px;color:var(--mut);margin:14px 0 0}
 @media(max-width:760px){.k-meta{grid-template-columns:repeat(2,minmax(0,1fr))}.k-sec{grid-template-columns:1fr}.steps{grid-template-columns:1fr 1fr}}
 
-/* ===== case layouts ===== */
-.csw{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:50;display:none;gap:4px;padding:5px;border-radius:99px;background:rgba(20,20,20,.82);backdrop-filter:blur(12px);color:#fff;font-size:14px}
-body.v-case .csw{display:flex}
-.csw span{padding:9px 6px 9px 12px;opacity:.5;display:flex;align-items:center}
-.csw button{padding:9px 16px;border-radius:99px;min-height:40px;color:#fff;transition:background .3s}
-.csw button.on{background:#fff;color:#111}
-.hl2{background:var(--h);padding:0 .15em;margin:0 -.05em}
-/* sheet */
-#v-case.l-sheet{background:#ecebe8;min-height:100vh;padding:20px clamp(8px,3vw,32px) 120px}
-.sh-card{max-width:1120px;margin:0 auto;background:#fff;border-radius:22px;overflow:hidden;animation:rise .9s var(--e)}
-@keyframes rise{from{transform:translateY(80px);opacity:0}}
-.sh-hero{position:relative;aspect-ratio:16/8}
-.sh-hero svg{width:100%;height:100%;display:block}
-.sh-tt{position:absolute;left:clamp(14px,3vw,28px);top:clamp(14px,3vw,24px);background:#fff;padding:12px 16px;max-width:70%}
-.sh-tt h1{margin:0;font-size:clamp(20px,2.4vw,30px);font-weight:400;letter-spacing:-.02em;line-height:1.1}
-.sh-tt span{color:var(--mut);font-size:14px}
-.sh-x{position:fixed;top:30px;right:clamp(20px,4vw,52px);z-index:55;width:48px;height:48px;border-radius:10px;background:#fff;box-shadow:0 6px 20px rgba(0,0,0,.12);font-size:22px;display:grid;place-items:center;transition:transform .4s var(--e)}
-.sh-x:hover{transform:rotate(90deg)}
-.sh-ic{display:flex;gap:8px;padding:18px clamp(16px,4vw,40px)}
-.sh-ic a,.sh-ic button{min-width:48px;height:48px;padding:0 14px;border-radius:10px;background:#f3f3f1;display:inline-flex;align-items:center;gap:8px;font-size:14px;transition:background .3s}
-.sh-ic a:hover,.sh-ic button:hover{background:var(--h)}
-.sh-body{max-width:640px;margin:0 auto;padding:7vh 20px 10vh}
-.sh-body h2{font-size:clamp(22px,2.4vw,30px);font-weight:400;letter-spacing:-.02em;line-height:1.15;margin:0 0 16px}
-.sh-body h3{font-size:17px;font-weight:500;margin:52px 0 12px}
-.sh-body p{font-size:17px;line-height:1.65;margin:0 0 14px}
-.sh-body .steps{margin-top:14px}
-.sh-next{display:flex;justify-content:space-between;align-items:baseline;padding:28px clamp(16px,4vw,40px);border-top:1px solid #eee;font-size:clamp(20px,2.4vw,28px);letter-spacing:-.02em}
-.sh-next span{font-size:14px;color:var(--mut);letter-spacing:0}
-/* brief */
-.br{max-width:680px;margin:0 auto;padding:0 20px 140px}
-.br h1{font-size:clamp(26px,3vw,36px);font-weight:400;letter-spacing:-.025em;margin:9vh 0 10px;line-height:1.1}
-.br .lede{font-size:clamp(18px,1.8vw,21px);color:var(--mut);line-height:1.45;margin:0 0 36px}
-.br-cov{aspect-ratio:1;border-radius:12px;overflow:hidden}
-.br-cov svg{width:100%;height:100%;display:block}
-.br-meta{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 20px;padding:32px 0;font-size:16px}
-.br-meta span{display:block;color:var(--mut);font-size:14px;margin-bottom:2px}
-.br-more{width:100%;min-height:52px;margin:26px 0;border-radius:99px;border:1px solid var(--line);display:flex;justify-content:center;align-items:center;gap:10px;transition:background .3s}
-.br-more:hover{background:#f3f3f1}
-.br-more i{font-style:normal;transition:transform .5s var(--e)}
-.br.open .br-more i{transform:rotate(180deg)}
-.br-full{display:grid;grid-template-rows:0fr;transition:grid-template-rows .8s var(--e)}
-.br.open .br-full{grid-template-rows:1fr}
-.br-full>div{overflow:hidden}
-.br-full h3{font-size:17px;font-weight:500;margin:36px 0 10px}
-.br-full p{margin:0 0 12px;font-size:17px;line-height:1.65}
-.gal{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:10px max(20px,calc(50vw - 340px)) 20px;margin:20px calc(50% - 50vw) 0;scrollbar-width:none}
-.gal::-webkit-scrollbar{display:none}
-.gal>div{flex:none;width:min(78vw,620px);aspect-ratio:4/3;border-radius:12px;overflow:hidden;scroll-snap-align:center}
-.gal svg{width:100%;height:100%;display:block}
-.gal-n{display:flex;gap:6px;justify-content:flex-end}
-.gal-n button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line)}
-.br .k-next{padding:8vh 0 0;border:0}
-/* poster */
-.po{padding:0 clamp(16px,4vw,40px) 140px;max-width:1240px;margin:0 auto}
-.po-back{position:fixed;top:22px;left:clamp(16px,4vw,40px);z-index:55;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;margin-left:-14px;border-radius:99px;background:rgba(255,255,255,.85);backdrop-filter:blur(10px);font-size:17px}
-.po h1{font-size:clamp(46px,9.5vw,140px);line-height:.9;letter-spacing:-.05em;font-weight:500;margin:15vh 0 0;position:relative;z-index:1}
-.po-cov{width:min(720px,82%);aspect-ratio:4/3;margin:-4vw 0 0 auto;border-radius:18px;overflow:hidden;transform:rotate(-3deg);box-shadow:0 40px 80px -30px rgba(0,0,0,.35);position:relative;z-index:2;transition:transform 1.4s var(--e)}
-.po-cov.rv{opacity:1;transform:rotate(6deg) translateY(80px)}
-.po-cov.rv.in{transform:rotate(-3deg)}
-.po-cov svg{width:100%;height:100%;display:block}
-.po-meta{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin:10vh 0 0;font-size:16px}
-.po-meta div{border-top:1px solid var(--line);padding-top:12px}
-.po-meta span{display:block;color:var(--mut);font-size:14px}
-.po-col{max-width:640px;margin-top:9vh}
-.po-col p{font-size:clamp(17px,1.6vw,19px);line-height:1.6;margin:0 0 14px}
-.po-col hr{border:0;border-top:1px solid var(--line);margin:9vh 0}
-.po-col h3{font-size:17px;font-weight:500;margin:0 0 14px}
-.po-col ul{margin:0;padding-left:20px;font-size:18px;line-height:1.55}
-.po-col li{margin-bottom:10px;color:var(--mut)}
-@media(max-width:700px){.po-meta{grid-template-columns:1fr 1fr}.po-cov{width:100%;margin-top:24px}.sh-hero{aspect-ratio:4/3}}
-
 /* ===== Aotenjo case study ===== */
-#v-case.l-aot ~ .csw{display:none!important}
 .ao{--w:1120px;padding-bottom:140px}
 .ao img,.ao video{display:block;width:100%;height:auto;border-radius:10px}
 .ao video{aspect-ratio:16/9;object-fit:cover;background:#eef3f1}
@@ -697,7 +625,6 @@ html[lang=zh-CN] .about-photo figcaption{font-family:inherit;font-size:15px;line
 
 <!-- ============ CASE STUDY ============ -->
 <main class="view" id="v-case"></main>
-<nav class="csw" aria-label="Case study layout"><span>Case layout</span><button data-l="classic">Classic</button><button data-l="sheet">Sheet</button><button data-l="brief">Brief</button><button data-l="poster">Poster</button></nav>
 <div class="cw"></div>
 <div class="fly" aria-hidden="true"></div>
 
@@ -723,21 +650,13 @@ document.querySelectorAll(".lang button").forEach(b=>{b.classList.toggle("on",b.
  document.body.classList.add("lsw");setTimeout(()=>location.reload(),300);
 })});
 const P=[
- {t:"Fragpunk",tz:"界外狂潮",gz:"5v5 英雄射击",dz:"在网易实习期间，我为这款 5v5 英雄射击游戏做了七项交互设计，涵盖反作弊、局内 HUD 和运营活动，均已上线。",pz:"PC · 网易",g:"5v5 hero shooter",k:"Team",ch:"case",plat:"PC · NetEase",d:"UX design internship at NetEase: seven shipped systems and live events for a 5v5 hero shooter.",u:"fragpunk",link:"https://jwkc.163.com/index.html#/",img:"img/frag/cover.jpg",c:["#d6e2bd","#3c5a1e"],m:"mad",web:0,cs:"frag"},
- {t:"Aotenjo",tz:"青天井",gz:"麻将肉鸽",dz:"用麻将牌组出高分牌型的肉鸽游戏。我主导了 Steam 版的界面和交互改版。",g:"Mahjong roguelike",k:"Team",ch:"case",plat:"Steam",d:"A mahjong \u00d7 roguelike deck-builder. I led the full UI/UX overhaul for its Steam release.",u:"aotenjo",link:"https://store.steampowered.com/app/3066570/",img:"img/aotenjo/cover.jpg",c:["#c3e0d8","#2f6f62"],m:"bubble",web:0,cs:1},
- {t:"And Then We Go Party At The Shore",tz:"海边终幕旅行",gz:"叙事冒险 · UI/UX",dz:"在一座手工搭建的剧场里，靠猜拳换头，借别人的身份走完四幕故事。我参与了游戏设计、UI/UX、叙事和视觉设计。",g:"Narrative adventure · UI/UX",k:"Team",ch:"case",plat:"Steam",d:"A surreal four-act journey through a handcrafted theatre, where you swap heads to play other roles. Game design, UI/UX, narrative and visuals.",u:"party-at-the-shore",link:"https://store.steampowered.com/app/4461390/",img:"img/party/cover.jpg",c:["#e6f0d8","#3d6b2e"],m:"bubble",web:0,cs:"party"},
- {t:"Circus Mania",tz:"马戏团大师",gz:"轻策略",dz:"把动物排上舞台，让它们接力传球。这是八人团队用两个月做出的策略游戏，我负责交互和演出 HUD。",g:"Light strategy",k:"Team",ch:"case",plat:"itch.io",d:"A strategy game about animals passing a ball, made by eight people in two months. I designed its interaction and HUD.",u:"circus-mania",link:"https://emexo.itch.io/circus-mania-mss-page",img:"img/circus/cover.jpg",c:["#f0cbc9","#8a2b57"],m:"bubble",web:1,cs:"circus"},
- {t:"Feather Land",tz:"鸟语森林",gz:"治愈放置",dz:"一款可以在工作或学习时挂在桌面上的放置游戏。我负责 UX，也调整了部分 UI。",g:"Cozy idle",k:"Team",ch:"case",plat:"Steam",d:"A cozy idle focus game that lives on your desktop. I worked on its UX and revised part of the UI.",u:"feather-land",link:"https://store.steampowered.com/app/3661430/",img:"img/feather/cover.jpg",c:["#d9ecd2","#3f7a4a"],m:"bubble",web:0,cs:"feather"},
- {t:"Riso Aquarium",tz:"Riso Aquarium",gz:"AI 智能体",dz:"和 AI 印刷师聊聊你想要的鱼缸，它会印出一张会动的 Riso 版画。你还可以喂鱼。",g:"AI agent",k:"Solo",ch:"code",plat:"Web",pz:"网页",d:"An AI agent plays a riso printer: it asks what aquarium you want, then prints it as an animated riso proof.",u:"riso-aquarium",link:"https://riso-aquarium.vercel.app/",img:"img/riso/cover.jpg",c:["#f3eee3","#ff48b0"],m:"bubble",web:1,cs:"riso"},
- {t:"Feelograph",tz:"Feelograph",gz:"无障碍产品设计",dz:"为盲人和低视力用户设计的相机。拍下的照片可以摸，也可以听。",g:"Accessibility · Hardware",k:"Solo",ch:"product",plat:"Physical prototype",pz:"实体原型",d:"A camera for blind and visually impaired people that turns a photo into a tactile print and an audio description.",u:"feelograph",link:"",img:"img/feelo/cover.jpg",c:["#f2ebe4","#c8553d"],m:"bubble",web:0,cs:"feelo"},
- {t:"Leave me in my bubble!",gz:"动作",dz:"四个外星人，四种信念，一个问题：泡泡到底是什么？",g:"Action",k:"Team",d:"Four aliens. Four beliefs. One question: what is a bubble?",u:"leave-me-in-my-bubble",c:["#ffd6e0","#ff4f81"],m:"bubble",web:0},
- {t:"The Art of Failure",gz:"平台跳跃",dz:"借助上一次失败留下的自己，跳过原本够不到的障碍。",g:"Platformer",k:"Solo",d:"Use your past lives to overcome obstacles and reach new heights.",u:"the-art-of-failure",c:["#dfe5ff","#2b4bff"],m:"fail",web:1},
- {t:"Focus on Madness 2.0",gz:"动作",g:"Action",k:"Team",d:"",u:"focus-on-madness-20",c:["#161616","#e8ff59"],m:"mad",web:1},
- {t:"Lighting Up",gz:"平台跳跃",dz:"骑行穿过一片梦幻森林。",g:"Platformer",k:"Solo",d:"Ride through an enchanting forest.",u:"lighting-up",c:["#0f2a22","#ffe27a"],m:"light",web:1},
- {t:"What's the Control?",gz:"解谜",g:"Puzzle",k:"Solo",d:"",u:"whats-the-control",c:["#fff1c9","#ff7a1a"],m:"ctrl",web:1},
- {t:"Dreams of the Departed",gz:"视觉小说",g:"Visual novel",k:"Solo",d:"",u:"dreams-of-the-departed",c:["#221a3a","#b9a6ff"],m:"dream",web:1},
- {t:"MadLibs Leap'n'Fill",gz:"动作",g:"Action",k:"Solo",d:"",u:"madlibs-leapnfill",c:["#e3f6ec","#0aa36b"],m:"lib",web:1},
- {t:"Auction of Jewels",gz:"卡牌",g:"Card game",k:"Solo",d:"",u:"auction-of-jewels",c:["#f2e8ff","#8a2be2"],m:"jewel",web:0}
+ {t:"FragPunk",tz:"界外狂潮",gz:"5v5 英雄射击",dz:"在网易实习期间，我为这款 5v5 英雄射击游戏做了七项交互设计，涵盖反作弊、局内 HUD 和运营活动，均已上线。",pz:"PC · 网易",g:"5v5 hero shooter",k:"Team",ch:"case",plat:"PC · NetEase",d:"I designed and implemented interaction flows for seven released features during my NetEase internship.",u:"fragpunk",link:"https://jwkc.163.com/index.html#/",img:"img/frag/cover.jpg",web:0,cs:"frag"},
+ {t:"Aotenjo",tz:"青天井",gz:"麻将肉鸽",dz:"用麻将牌组出高分牌型的肉鸽游戏。我主导了 Steam 版的界面和交互改版。",g:"Mahjong roguelike",k:"Team",ch:"case",plat:"Steam",d:"I led a UI/UX redesign for a mahjong roguelike, covering the table HUD and the screens between rounds.",u:"aotenjo",link:"https://store.steampowered.com/app/3066570/",img:"img/aotenjo/cover.jpg",web:0,cs:1},
+ {t:"And Then We Go Party At The Shore",tz:"海边终幕旅行",gz:"叙事冒险 · UI/UX",dz:"在一座手工搭建的剧场里，靠猜拳换头，借别人的身份走完四幕故事。我参与了游戏设计、UI/UX、叙事和视觉设计。",g:"Narrative adventure · UI/UX",k:"Team",ch:"case",plat:"Steam",d:"A first-person adventure where winning rock-paper-scissors lets you swap heads and unlock new conversations.",u:"party-at-the-shore",link:"https://store.steampowered.com/app/4461390/",img:"img/party/cover.jpg",web:0,cs:"party"},
+ {t:"Circus Mania",tz:"马戏团大师",gz:"轻策略",dz:"把动物排上舞台，让它们接力传球。这是八人团队用两个月做出的策略游戏，我负责交互和演出 HUD。",g:"Light strategy",k:"Team",ch:"case",plat:"itch.io",d:"A ball-passing strategy game. I designed lineup setup, onboarding and feedback during the show.",u:"circus-mania",link:"https://emexo.itch.io/circus-mania-mss-page",img:"img/circus/cover.jpg",web:1,cs:"circus"},
+ {t:"Feather Land",tz:"鸟语森林",gz:"治愈放置",dz:"一款可以在工作或学习时挂在桌面上的放置游戏。我负责 UX，也调整了部分 UI。",g:"Cozy idle",k:"Team",ch:"case",plat:"Steam",d:"A desktop bird-collecting game with focus tools. I worked on its navigation, timer, shop and bird information.",u:"feather-land",link:"https://store.steampowered.com/app/3661430/",img:"img/feather/cover.jpg",web:0,cs:"feather"},
+ {t:"Riso Aquarium",tz:"Riso Aquarium",gz:"AI 智能体",dz:"和 AI 印刷师聊聊你想要的鱼缸，它会印出一张会动的 Riso 版画。你还可以喂鱼。",g:"AI agent",k:"Solo",ch:"code",plat:"Web",pz:"网页",d:"A browser-based print shop that turns a short brief into a customizable Risograph-style aquarium.",u:"riso-aquarium",link:"https://riso-aquarium.vercel.app/",img:"img/riso/cover.jpg",web:1,cs:"riso"},
+ {t:"Feelograph",tz:"Feelograph",gz:"无障碍产品设计",dz:"为盲人和低视力用户设计的相机。拍下的照片可以摸，也可以听。",g:"Accessibility · Hardware",k:"Solo",ch:"product",plat:"Physical prototype",pz:"实体原型",d:"An accessible camera prototype that produces a tactile print and a spoken description of the scene.",u:"feelograph",link:"",img:"img/feelo/cover.jpg",web:0,cs:"feelo"}
 ];
 const L=[["itch.io","https://xinyueren.itch.io/"],["LinkedIn","https://www.linkedin.com/in/xinyue-ren-18325a271/"],["Cosplay","https://rexidnyu.wixsite.com/cosplay-rxy"],["Rexidnyu@gmail.com","mailto:Rexidnyu@gmail.com"]];
 const T=p=>ZH&&p.tz||p.t,G=p=>ZH&&p.gz||p.g,K=p=>ZH?(p.k==="Team"?"团队":"个人"):p.k;
@@ -745,28 +664,14 @@ const plat=p=>(ZH&&p.pz)||p.plat||(p.web?tr("Browser","浏览器"):tr("Download"
 const desc=p=>(ZH?p.dz:p.d)||(ZH?G(p)+"游戏"+(p.web?"，可在浏览器中直接游玩。":"。"):p.g+" game"+(p.web?", playable in the browser.":"."));
 const pad=i=>String(i+1).padStart(2,"0");
 
-/* generative cover art: one motif per game */
 function art(p){
- if(p.img)return `<img src="${p.img}" alt="${p.t} screenshot" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block">`;
- const [b,a]=p.c,W=400,H=300;let s="";
- const R=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join("");
- switch(p.m){
-  case"bubble":s=R(7,i=>`<circle cx="${80+i*45%260}" cy="${70+(i*67)%170}" r="${18+(i*13)%46}" fill="none" stroke="${a}" stroke-width="3"/>`)+`<circle cx="200" cy="150" r="60" fill="${a}" opacity=".9"/>`;break;
-  case"fail":s=R(5,i=>`<rect x="${60+i*60}" y="${230-i*40}" width="70" height="14" rx="3" fill="${a}"/>`)+R(3,i=>`<rect x="${100+i*55}" y="${170-i*38}" width="18" height="30" rx="9" fill="${a}" opacity="${.25+i*.25}"/>`);break;
-  case"mad":s=R(8,i=>`<rect x="${200-i*20}" y="${150-i*15}" width="${i*40}" height="${i*30}" fill="none" stroke="${a}" stroke-width="2" transform="rotate(${i*7} 200 150)"/>`);break;
-  case"light":s=R(9,i=>`<path d="M${20+i*45} 270 L${45+i*45} ${130+(i*37)%70} L${70+i*45} 270Z" fill="#1d4a3b"/>`)+R(14,i=>`<circle cx="${30+(i*53)%340}" cy="${40+(i*71)%150}" r="${2+i%3}" fill="${a}"/>`);break;
-  case"ctrl":s=`<rect x="110" y="95" width="180" height="110" rx="55" fill="${a}"/><rect x="148" y="140" width="40" height="12" rx="3" fill="${b}"/><rect x="162" y="126" width="12" height="40" rx="3" fill="${b}"/><circle cx="240" cy="135" r="9" fill="${b}"/><circle cx="258" cy="160" r="9" fill="${b}"/><text x="200" y="75" text-anchor="middle" font-size="36" fill="${a}" font-family="Geist">?</text>`;break;
-  case"dream":s=`<circle cx="280" cy="100" r="44" fill="${a}"/><circle cx="298" cy="88" r="40" fill="${b}"/>`+R(6,i=>`<line x1="40" x2="360" y1="${200+i*14}" y2="${200+i*14}" stroke="${a}" opacity="${1-i*.15}" stroke-width="2"/>`);break;
-  case"lib":s=R(5,i=>`<rect x="60" y="${60+i*40}" width="${120+(i*70)%160}" height="12" rx="6" fill="${a}" opacity=".35"/><rect x="${200+(i*30)%80}" y="${72+i*40}" width="80" height="3" fill="${a}"/>`)+`<circle cx="320" cy="70" r="14" fill="${a}"/>`;break;
-  case"jewel":s=R(3,i=>`<g transform="translate(${110+i*90} ${150+(i%2?-30:20)})"><path d="M-30 -10 L-15 -30 L15 -30 L30 -10 L0 32Z" fill="${a}" opacity="${.5+i*.25}"/><path d="M-30 -10 L30 -10" stroke="${b}" stroke-width="2"/></g>`);break;
- }
- return `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid slice"><rect width="${W}" height="${H}" fill="${b}"/>${s}</svg>`;
+ return `<img src="${p.img}" alt="${p.t} screenshot" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block">`;
 }
 
 /* ---- render D: table of contents + live preview ---- */
 const HL=Array.from({length:16},(_,i)=>`var(--c${i%8})`);
 const toc=document.querySelector(".toc"),card=document.querySelector(".card"),cnt=document.querySelector(".cnt");
-const ch=ZH?[["精选","UI/UX 案例","case"],["实验","创意编程","code"],["实物","产品设计","product"],["游戏","个人作品","Solo"],["游戏","团队作品","Team"]]:[["Featured","UI/UX case studies","case"],["Experiments","Creative coding","code"],["Objects","Product design","product"],["Games","Solo","Solo"],["Games","Team","Team"]];
+const ch=ZH?[["精选","UI/UX 案例","case"],["实验","创意编程","code"],["实物","产品设计","product"]]:[["Featured","UI/UX case studies","case"],["Experiments","Creative coding","code"],["Objects","Product design","product"]];
 let tstyle="cards";try{tstyle=localStorage.getItem("toc")||"cards"}catch(e){}
 if(!["list","cards","chapters"].includes(tstyle))tstyle="cards";
 const TOCS=[["cards","Cards","卡片"],["list","Contents","目录"],["chapters","Sections","分类"]];
@@ -958,7 +863,7 @@ function loader(){
  }
  const N=P.length,pg=i=>String(i).padStart(2,"0");
  let t=180;
- /* old projects flick past first; the featured covers come last, when it is slowest */
+ /* The flipbook starts with the last project and finishes on the first featured cover. */
  [...P].reverse().forEach((p,i)=>{
   ldTm.push(setTimeout(()=>{
    ldFr.innerHTML=art(p).replace(' loading="lazy"',"");ldFr.classList.remove("bump");void ldFr.offsetWidth;ldFr.classList.add("bump");
@@ -975,12 +880,12 @@ function loader(){
 const A="img/aotenjo/";
 const fig=(f,alt,cap)=>`<figure><img src="${A}${f}.jpg" alt="${alt}" loading="lazy"><figcaption class="cap">${cap}</figcaption></figure>`;
 const HS_E=[
- ["Status","top-left",12,14,"Stage progress and target score in one place, so the big goal is always in view."],
- ["Decision aid","top-centre",49,12,"The hand-type and score calculator sits at the visual centre and updates live as tiles are selected, so every choice shows its payoff before you commit."],
- ["Info hub","top-right",88,12,"Coins, settings, Patterns and Wall share one quiet corner. Any secondary information is one click away."],
- ["Consumables","bottom-left",16,91,"Right next to the hand, following proximity. In playtests, this placement made players use their items more often."],
- ["Core actions","bottom-centre",66,91,"Play is centred and dominant; Discard and mode sit to the right in a clear, hard-to-misread order."]];
-const TABS_E=[["Level overview","hub-level","New. Current stage, target score and upcoming bosses: context for planning the whole run.",1],["Patterns","hub-pattern","Every scoring pattern in one list, so hands are easy to compare while building.",0],["Wall","hub-wall","Remaining tiles, now one tab away from what has already been discarded.",0],["River","hub-river","New. Every tile discarded this round, so players can trace and rethink their reads.",1]];
+ ["Stage and score","top-left",12,14,"The current stage and its target score stay visible while players build a hand."],
+ ["Score preview","top-centre",49,12,"Selecting tiles updates the hand pattern and estimated score before the player commits."],
+ ["Reference panel","top-right",88,12,"Coins, Settings and the shortcuts to Patterns and Wall sit together, away from the main controls."],
+ ["Consumables","bottom-left",16,91,"I moved single-use items next to the hand. In playtests, players used them more often in this position."],
+ ["Play and discard","bottom-centre",66,91,"Play is the most prominent button. Discard and the mode control sit to its right."]];
+const TABS_E=[["Level overview","hub-level","Shows the current stage, target score and upcoming bosses.",1],["Patterns","hub-pattern","Lists the hands that score.",0],["Wall","hub-wall","Shows the tiles still available to draw.",0],["River","hub-river","Records the tiles discarded in the current round.",1]];
 const OLDF_E=[[10,"Item reward"],[11,"Settlement"],[12,"Pattern pack"],[13,"Pack upgrade"],[14,"Shop"],[15,"Choose path"],[17,"Path reward"]];
 const NEWF_E=["Settlement + rewards","Pattern pack","Shop","Choose path","Path reward"];
 const SECS_E=[["context","Context"],["audit","Audit"],["problems","Problems"],["loop","Turn loop"],["research","Research"],["visual","Visual direction"],["wireframes","Wireframes"],["hifi","Hi-fi testing"],["hud","Final HUD"],["hub","Info hub"],["between","Between rounds"],["collections","Collections"],["shipped","Shipped"],["reflection","Reflection"]];
@@ -1111,94 +1016,94 @@ function AOT(p,i,n){
  <div class="ao-bar"><button class="k-back" data-c="Back">← Index</button><a href="${url(p)}" data-c="Play">Play on Steam ↗</a><i class="ao-prog"></i></div>
  <header class="ao-hero">
   <div><span class="tag rv">Case study · UI/UX redesign</span><h1 class="sp">Aotenjo</h1>
-  <p class="rv">UI/UX redesign of a mahjong roguelike deck-builder, from the visual style to the in-round layout and the flow between rounds.</p></div>
+  <p class="rv">I led the UI/UX redesign of a mahjong roguelike, including the table layout, the screens between rounds, and the visual style.</p></div>
   <div class="ao-key rv"><img src="${A}keyart.jpg" alt="Aotenjo key art: mahjong tiles rising from a misty landscape"></div>
  </header>
- <div class="ao-meta rv"><div><span>Role</span>UI/UX designer, led the visual and interaction overhaul</div><div><span>Team</span>5-person indie team</div><div><span>Timeline</span>2024–2025</div><div><span>Tools</span>Adobe XD, Photoshop, Unity</div><div><span>Status</span>Released on Steam</div></div>
+ <div class="ao-meta rv"><div><span>Role</span>UI/UX designer</div><div><span>Team</span>Indie team</div><div><span>Timeline</span>April 2024 – January 2025</div><div><span>Tools</span>Adobe XD, Photoshop, Unity</div><div><span>Status</span>Released on Steam</div></div>
  <div class="ba rv"><div class="ba-in"><img src="${A}final-hud.jpg" alt="Redesigned in-round screen"><img class="old" src="${A}old-hud.jpg" alt="Original in-round screen"><input type="range" min="0" max="100" value="50" aria-label="Compare the original and redesigned screen"><span class="ln"></span><span class="ba-l a">Before</span><span class="ba-l b">After</span></div><p class="cap">Drag to compare the original in-round screen with the shipped redesign.</p></div>
 
  <div class="ao-body">
  <nav class="ao-toc" aria-label="Sections">${SECS.map(([id,t])=>`<a href="#s-${id}" data-go="${id}">${t}</a>`).join("")}</nav>
  <article>
  ${sec("context","Context","Project background")}
-  <p class="rv">Aotenjo combines mahjong rules with roguelike deck-building. Across a run, players collect and upgrade tiles, pair them with gadgets and relics, beat boss stages and push for higher scores.</p>
-  <p class="rv">When I joined the five-person team, the core gameplay was complete but the interface was not. Three problems came up repeatedly:</p>
-  <ul class="rv"><li><b>Style.</b> The flat, generic UI had nothing to do with mahjong, so the game didn't feel like itself.</li><li><b>Hierarchy.</b> Actions and information carried the same visual weight, so players had to filter the screen before every move.</li><li><b>Flow.</b> Simple tasks took too many screens and windows, breaking the rhythm of a run.</li></ul>
-  <p class="rv">My job was to rebuild the UI and UX: the visual direction, the in-round layout, and the flows in and between rounds.</p>
+  <p class="rv">In Aotenjo, players build scoring hands with mahjong tiles. They collect and upgrade tiles between rounds, pick up gadgets and relics, and try to meet increasingly difficult score targets.</p>
+  <p class="rv">The core gameplay was already in place when I joined. That gave me a working build to review and a clear set of decisions the interface needed to support.</p>
+  <ul class="rv"><li><b>Visual style.</b> The original panels looked generic beside the mahjong table.</li><li><b>HUD hierarchy.</b> Action buttons and status information shared the same styling.</li><li><b>Between-round flow.</b> Players went through separate screens for results, rewards and other decisions before playing again.</li></ul>
+  <p class="rv">I worked on the in-round HUD and reference panels, as well as the between-round flow and collection menus.</p>
  </section>
  ${sec("audit","Audit","UI audit of the existing build")}
-  <p class="rv">Before changing anything, I captured each screen of the existing build: menus, collections, in-round panels and every step between rounds. Laid out side by side, they showed three recurring issues: the same crowded bottom bar on almost every screen, one function per screen, and key information split across separate windows.</p>
+  <p class="rv">I captured the menus, collection screens, table HUD and each step between rounds. Laying the screenshots side by side exposed two recurring patterns. The same crowded bottom bar appeared across screens, and information players needed together often lived in separate windows.</p>
   <figure class="rv"><div class="g6">${[0,1,2,3,4,7,8,9,10,11,12,13,14,15,17,18,19,22].map(k=>`<img src="${A}audit-${k}.jpg" alt="Original build screen" loading="lazy">`).join("")}</div><figcaption class="cap">Part of the screen inventory from the original build.</figcaption></figure>
  </section>
  ${sec("problems","Problems","Usability issues in the original HUD")}
   <figure class="rv hs" id="old-hs"><img src="${A}old-hud.jpg" alt="Original in-round screen" loading="lazy"><button style="left:88%;top:16%" aria-label="Problem 1">1</button><button style="left:46%;top:92%" aria-label="Problem 2">2</button></figure>
   <div class="cards">
-   <div class="rv"><h4>1 · Consumables placed away from the hand</h4><p>One-use items lived in the top-right corner. To use one, players looked up, found the icon, then looked back down at their tiles. That detour broke their thinking, so items were often forgotten, and a whole layer of strategy went unused.</p></div>
-   <div class="rv"><h4>2 · No hierarchy in the bottom bar</h4><p>Play and Skip sat beside discards left, coins and mode, all in the same style. Every element competed equally, so players had to scan and filter before each move.</p></div>
+   <div class="rv"><h4>1 · Items were easy to overlook</h4><p>Consumables sat in the top-right corner, away from the tiles. Playing an item required a separate glance across the table just as players were deciding which tiles to use.</p></div>
+   <div class="rv"><h4>2 · Buttons and status shared one style</h4><p>Play and Skip looked like the discard counter, coin balance and mode indicator around them. Players had to locate the controls among labels and numbers they could only read.</p></div>
   </div>
   <h3 class="rv">Patterns and Wall in separate windows</h3>
-  <p class="rv">Patterns (the scoring hands) and the Wall (the tiles still in play) are what players compare when planning a hand. The old build put each in its own window over the table.</p>
+  <p class="rv">Players use Patterns to look up scoring hands and Wall to check the remaining tiles. The original build opened them in separate overlays, so a player could see only one list at a time.</p>
   <div class="loop rv"><span>Open Patterns</span><i>→</i><span>Read</span><i>→</i><span>Close</span><i>→</i><span>Open Wall</span><i>→</i><span>Read</span><i>→</i><span>Close</span><i>→</i><span class="x">Remember both</span></div>
-  <p class="rv">Comparing the two took six steps, and players had to keep one list in memory while reading the other.</p>
+  <p class="rv">The old flow had six steps before players could compare the lists from memory.</p>
   <figure class="rv"><div class="g2"><img src="${A}old-patterns.jpg" alt="Original Patterns window" loading="lazy"><img src="${A}old-wall.jpg" alt="Original Wall window" loading="lazy"></div><figcaption class="cap">The original Patterns and Wall windows could only be opened one at a time.</figcaption></figure>
  </section>
  ${sec("loop","Turn loop","Turn loop analysis")}
-  <p class="rv">I charted the turn loop: select tiles; play, discard or skip; check the hand is valid; score it as Fu × Fan; repeat until four plays are done. The loop has three stages, and each one needs different support from the interface.</p>
-  <div class="ph3 rv"><div><b>Decide</b><p>Read the hand and plan a combination.</p><em>Needs decision support at a glance</em></div><div><b>Act</b><p>Play, discard or skip.</p><em>Needs clear, unambiguous actions</em></div><div><b>Score</b><p>See the plan pay off.</p><em>Needs immediate, satisfying feedback</em></div></div>
-  <h3 class="rv">Design principles</h3>
-  <div class="pr rv"><div><span><b>Information without interruption.</b> Replace scattered windows with one lightweight layer that is always in reach.</span></div><div><span><b>Actions with a clear priority.</b> The main action comes first; everything else is visibly secondary.</span></div><div><span><b>Clear reward feedback.</b> Use motion and sound to confirm a strong hand.</span></div></div>
+  <p class="rv">I mapped a round from tile selection to scoring. Players can play, discard or skip. When they play a valid hand, the game scores it as Fu × Fan. Players repeat the loop until they use all four plays.</p>
+  <div class="ph3 rv"><div><b>Choose tiles</b><p>Check the hand pattern and estimated score.</p></div><div><b>Take an action</b><p>Find Play, Discard or Skip while looking at the hand.</p></div><div><b>Read the score</b><p>See how the hand and tile effects contributed to the total.</p></div></div>
+  <h3 class="rv">HUD priorities</h3>
+  <div class="pr rv"><div><span><b>Group reference information.</b> Keep the scoring patterns and available tiles in one panel.</span></div><div><span><b>Make Play easy to find.</b> Give it visual priority beside the hand.</span></div><div><span><b>Show how points add up.</b> Use motion and sound to mark scoring and tile effects.</span></div></div>
   <div class="g3 clips rv" style="margin-top:28px"><figure><video src="${A}clip-fan.mp4" muted loop playsinline autoplay preload="metadata" aria-label="A tile effect pops +5 Fan above the hand"></video><figcaption class="cap">A tile effect pops +5 Fan above the hand</figcaption></figure><figure><video src="${A}clip-dye.mp4" muted loop playsinline autoplay preload="metadata" aria-label="Dyeing a tile: the change is animated in place"></video><figcaption class="cap">Dyeing a tile: the change is animated in place</figcaption></figure><figure><video src="${A}clip-boss.mp4" muted loop playsinline autoplay preload="metadata" aria-label="Boss round: Fu counts up as the hand scores"></video><figcaption class="cap">Boss round: Fu counts up as the hand scores</figcaption></figure></div>
  </section>
  ${sec("research","Research","Competitive analysis")}
-  <p class="rv">Strategy card players arrive with habits from other games. I played two references in the genre to see what Aotenjo should reuse, and what it should avoid.</p>
+  <p class="rv">I looked at <i>Slay the Spire</i> and <i>Balatro</i> to see how each handles consumables and ongoing effects during a turn.</p>
   <div class="cards">
-   <div class="rv"><h4>Slay the Spire</h4><p><b>Pain point.</b> One-use potions sit top-left beside passive information, and are easy to forget mid-fight.</p><p><b>For Aotenjo.</b> Keep consumables beside the hand, so using one is an extension of playing, not a detour.</p></div>
-   <div class="rv"><h4>Balatro</h4><p><b>Worth borrowing.</b> Different kinds of buffs are separated clearly by position and size.</p><p><b>For Aotenjo.</b> Group effects visually, and keep long-term passives apart from temporary boosts so players can read their build at a glance.</p></div>
+   <div class="rv"><h4>Slay the Spire</h4><p>Potions sit beside passive information in the top-left corner. I put Aotenjo’s consumables beside the hand so players could see them while choosing tiles.</p></div>
+   <div class="rv"><h4>Balatro</h4><p>Position and size help distinguish different kinds of bonuses. I separated Aotenjo’s long-term passives from temporary boosts so players could tell which effects were active.</p></div>
   </div>
  </section>
  ${sec("visual","Visual direction","Visual direction")}
-  <p class="rv">The original UI looked like a prototype and did not support the game's theme or immersion. I built a moodboard around Chinese aesthetics, Zen calm and rice-paper texture, and the team agreed on a new Chinese ink-wash style as the rule for all UI.</p>
+  <p class="rv">I built a visual reference board around Chinese ink-wash landscapes, paper textures and soft color transitions. The team chose ink wash as the basis for the redesigned UI.</p>
   <div class="rv">${fig("moodboard","Moodboard of ink-wash landscapes, paper textures and gradients","Moodboard: gradient, paper texture and landscape studies.")}</div>
-  <div class="g2 rv" style="margin-top:14px">${fig("bg-normal","Teal stage background","Regular stages use a calm teal table.")}${fig("bg-boss","Ochre-red boss background","Boss stages switch to ochre-red, so players can tell a boss round from the table colour alone.")}</div>
+  <div class="g2 rv" style="margin-top:14px">${fig("bg-normal","Teal stage background","Teal table for regular stages.")}${fig("bg-boss","Ochre-red boss background","Boss stages use an ochre-red table.")}</div>
  </section>
  ${sec("wireframes","Wireframes","Low-fidelity wireframes")}
-  <p class="rv">The low-fidelity wireframes focused on hierarchy and flow rather than visual style. Both options separated actionable elements from read-only information and shortened the distance from the hand to the action buttons.</p>
+  <p class="rv">I drew two layouts to compare where players would find the main actions and status information. Both kept actions close to the hand and gave read-only information a separate area.</p>
   <div class="g2 opt">
    <div class="rv"><img src="${A}wf-a.jpg" alt="Option A wireframe" loading="lazy"><img src="${A}wf-a-c.jpg" alt="Option A in colour" loading="lazy" style="margin-top:8px"><h4>Option A · Status above, actions below</h4><p>Actions run along the bottom, right next to the hand. Consumables move above the hand. Coins, Patterns and Wall gather top-right, away from the actions.</p></div>
    <div class="rv"><img src="${A}wf-b.jpg" alt="Option B wireframe" loading="lazy"><img src="${A}wf-b-c.jpg" alt="Option B in colour" loading="lazy" style="margin-top:8px"><h4>Option B · Play button above the hand</h4><p>Play sits directly above the hand with other actions in a secondary row. Consumables move to a vertical bar on the right; previews move bottom-left.</p></div>
   </div>
-  <div class="note rv"><b>Decision.</b> After a team review we chose Option A. Its structure was the clearest, it protected the player's main path, and it met all three principles. Its split between a status zone and an action zone became the backbone of the final screen.</div>
+  <div class="note rv">We chose Option A in team review. It put the turn controls and consumables within the same area around the hand, with coins and reference information at the top.</div>
  </section>
- ${sec("hifi","Hi-fi testing","High-fidelity testing in the engine")}
-  <p class="rv">I built two visual directions on top of Option A and tested both in the engine during real play.</p>
+ ${sec("hifi","Visual testing","Testing both styles in Unity")}
+  <p class="rv">I built a textured treatment and a flat treatment for the selected layout, then tested them in the engine during play.</p>
   <div class="g2 opt">
-   <div class="rv"><img src="${A}hifi-a.jpg" alt="Textured direction" loading="lazy"><h4>A · Texture</h4><p>Rice-paper surfaces for a classical, elegant mood. Much stronger atmosphere and fit with the theme, but the information panels were harder to read.</p></div>
-   <div class="rv"><img src="${A}hifi-b.jpg" alt="Flat direction" loading="lazy"><h4>B · Flat</h4><p>Colour blocks separate the layers of information. Players generally found the main actions faster, and moving items closer to the hand cut down eye travel.</p></div>
+   <div class="rv"><img src="${A}hifi-a.jpg" alt="Textured direction" loading="lazy"><h4>A · Textured panels</h4><p>The paper texture fit the table art, but some information was harder to read in play.</p></div>
+   <div class="rv"><img src="${A}hifi-b.jpg" alt="Flat direction" loading="lazy"><h4>B · Flat panels</h4><p>Solid color blocks separated the controls from the rest of the display. In testing, players generally located the main controls more quickly in this version.</p></div>
   </div>
-  <div class="rv" style="margin-top:22px">${fig("hifi-ab","Merged direction","Merged: A's texture on the surface, B's clear panels underneath.")}</div>
-  <p class="rv" style="margin-top:18px">The final direction keeps A's texture, so the UI matches the theme, and borrows B's clean panels, so information stays legible.</p>
+  <div class="rv" style="margin-top:22px">${fig("hifi-ab","Final combined treatment","The final version uses texture around the table and flatter backgrounds behind dense information.")}</div>
+  <p class="rv" style="margin-top:18px">The in-engine comparison showed where texture interfered with reading. I kept it on the surrounding surfaces and used the flat panels for information.</p>
  </section>
  ${sec("hud","Final HUD","Final in-round HUD")}
   <p class="rv">Select a number to see what each zone does.</p>
   <figure class="rv hs" id="new-hs"><img src="${A}final-hud.jpg" alt="Final in-round screen" loading="lazy">${HS.map((h,j)=>`<button style="left:${h[2]}%;top:${h[3]}%" data-h="${j}" aria-label="${h[0]}">${j+1}</button>`).join("")}</figure>
   <div class="hs-t rv">${HS.map((h,j)=>`<button data-h="${j}"><b>${j+1} · ${h[0]}</b><span>${h[4]}</span></button>`).join("")}</div>
  </section>
- ${sec("hub","Info hub","Info hub: Patterns, Wall, Level overview and River")}
-  <p class="rv">I replaced the separate windows with one tabbed hub that opens over the table. Players switch between references in one click without losing their place, and two new tabs fill gaps the old build never covered.</p>
+ ${sec("hub","Info hub","A single panel for table references")}
+  <p class="rv">I put Patterns and Wall into a tabbed panel that opens over the table. The tabs switch in one click. I also added Level Overview for upcoming stages and River for tiles discarded during the current round.</p>
   <div class="tabs rv" role="tablist">${TABS.map((t,j)=>`<button role="tab" data-t="${j}">${t[0]}${t[3]?"<small>new</small>":""}</button>`).join("")}</div>
   <div class="tabv rv"><img src="${A}${TABS[0][1]}.jpg" alt="Info hub tab" loading="lazy"><p class="cap"></p></div>
  </section>
  ${sec("between","Between rounds","Between-round flow")}
-  <p class="rv">After each round, the old build walked players through seven separate screens, each with a single job. Players had to click through all of them before the next round.</p>
+  <p class="rv">The original sequence used seven screens between rounds, including separate steps for results and rewards.</p>
   <div class="flow rv"><div class="lab"><span>Before · 7 screens</span></div><div class="row" style="grid-template-columns:repeat(7,minmax(0,1fr))">${OLDF.map(([k,t])=>`<figure><img src="${A}audit-${k}.jpg" alt="${t}" loading="lazy"><figcaption>${t}</figcaption></figure>`).join("")}</div>
   <div class="lab"><span>After · 5 screens</span></div><div class="row" style="grid-template-columns:repeat(5,minmax(0,1fr))">${NEWF.map((t,j)=>`<figure><img src="${A}flow-new-${j+1}.jpg" alt="${t}" loading="lazy"><figcaption>${t}</figcaption></figure>`).join("")}</div></div>
-  <p class="rv" style="margin-top:22px">Working closely with the game designers, I merged related steps. Rewards now arrive on the settlement screen, and pattern packs, shop and path choice flow on as one continuous chain, which shortens the time between rounds.</p>
+  <p class="rv" style="margin-top:22px">I worked with the game designers to combine related steps. The results screen now includes the item reward, and the revised sequence uses five screens.</p>
  </section>
  ${sec("collections","Collections","Collections hub")}
-  <p class="rv">Patterns, tile sets and items each had their own entry point and layout. Players had to move between screens and could not easily see everything they owned.</p>
+  <p class="rv">Scoring patterns, tile sets and items originally had separate entry points and different layouts. I grouped them under one Collections menu, with a shared layout and tabs on the left.</p>
   <div class="flow rv"><div class="lab"><span>Before · three separate screens</span></div><div class="row" style="grid-template-columns:repeat(3,minmax(0,1fr))">${[1,2,3].map(k=>`<img src="${A}coll-old-${k}.jpg" alt="Original collection screen" loading="lazy">`).join("")}</div>
   <div class="lab"><span>After · one hub, tabs on the left</span></div><div class="row" style="grid-template-columns:repeat(3,minmax(0,1fr))">${[1,2,3].map(k=>`<img src="${A}coll-new-${k}.jpg" alt="Redesigned Collections hub" loading="lazy">`).join("")}</div></div>
-  <ul class="rv" style="margin-top:22px"><li><b>One entry, clear categories.</b> Switching is quick, with no returning and reloading.</li><li><b>One visual system.</b> Players build an overall picture of their collection faster.</li><li><b>Built to scale.</b> A new category is just a new tab on the left, with no change to the framework.</li></ul>
+  <p class="rv" style="margin-top:22px">Players can switch categories from the same screen. New categories can use the existing layout and occupy another tab.</p>
  </section>
  <section class="ao-sec" id="s-shipped" data-s="shipped"><p class="k rv">Shipped</p><h2 class="rv">Release</h2>
   <p class="rv">Screens from the Steam release.</p>
@@ -1206,7 +1111,7 @@ function AOT(p,i,n){
   <div class="g2 rv" style="margin-top:14px"><figure><video src="${A}clip-deck.mp4" muted loop playsinline autoplay preload="metadata" aria-label="Choosing a deck before a run"></video><figcaption class="cap">Choosing a deck before a run</figcaption></figure><figure><img src="${A}cover.jpg" alt="Aotenjo: Infinite Hands logo" loading="lazy"><figcaption class="cap">Store art.</figcaption></figure></div>
  </section>
  ${sec("reflection","Reflection","Reflection")}
-  <div class="refl rv"><div><b>Place information near the action</b><p>Most changes followed the same principle: show information where the player is already looking, so they do not have to remember it.</p></div><div><b>Test visual directions in the engine</b><p>The trade-off between texture and legibility was hard to judge in static mock-ups. It became clear once both directions ran in the game.</p></div><div><b>Leave room for new content</b><p>The info hub and the Collections hub both let future content be added as a new tab instead of a new screen.</p></div></div>
+  <div class="refl rv"><div><b>Look where players already look</b><p>Moving consumables beside the hand changed how often they were used in playtests. The items became part of deciding what to play.</p></div><div><b>Test legibility during play</b><p>Paper texture was easier to judge in the engine, where players were reading scores and selecting tiles at the same time.</p></div><div><b>Group related information early</b><p>Patterns and Wall belong to the same decision, even though they were separate screens in the first build.</p></div></div>
  </section>
  </article></div>
  <div class="ao-end"><div class="k-play rv"><h3>Play Aotenjo</h3><a href="${url(p)}" data-c="Play">Open on Steam ↗</a></div>
@@ -1230,68 +1135,8 @@ function wireAOT(){
  window.aoIO=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(a=>a.classList.toggle("on",a.dataset.go===e.target.dataset.s))}),{rootMargin:"-45% 0px -50% 0px"});
  r.querySelectorAll(".ao-sec").forEach(s=>aoIO.observe(s));
 }
-/* ---- case study: four layouts share one set of content ---- */
+/* ---- case study views ---- */
 const kw=document.getElementById("v-case"),cw=document.querySelector(".cw");
-let clay="classic",curCase=0;try{clay=localStorage.getItem("clay")||"classic"}catch(e){}
-const todo=t=>`<div class="todo">${tr("Add: ","待补充：")}${t}</div>`;
-const SEC=ZH?[["概述","一两句话说明玩家、目标，以及你在项目中的角色。"],["问题","你的设计之前，玩家在哪里感到困惑、拖沓或平淡，最好附一句试玩反馈。"],["过程","从最初的想法到可玩版本是怎么推进的。"],["UX 决策","两三个关键决策（引导、操作、反馈、菜单），附改版前后对比。"],["结果","试玩后改变了什么，你学到了什么。"]]:[
- ["Overview","one or two sentences on the player, the goal and your part in the project."],
- ["The problem","what was confusing, slow or flat for players before your design, ideally with a playtest quote."],
- ["Process","how you went from first idea to playable build."],
- ["UX decisions","two or three key decisions (onboarding, controls, feedback, menus) with a before and after."],
- ["Outcome","what changed after playtesting and what you learned."]];
-const STEPS=`<div class="steps"><div>${tr("Sketches","草图")}</div><div>${tr("Wireframes &amp; HUD","线框与 HUD")}</div><div>${tr("Playtest round","试玩测试")}</div></div>`;
-const meta=p=>[[tr("Role","角色"),tr("To add","待补充")],[tr("Team","团队"),K(p)],[tr("Genre","类型"),G(p)],[tr("Platform","平台"),plat(p)]];
-const flip=p=>({...p,c:[p.c[1],p.c[0]]});
-const CL={
- classic:(p,i,n)=>`<div class="wrap">
- <div class="k-top"><button class="k-back" data-c="Back">${tr("← Back to index","← 返回目录")}</button><span class="dotname"><i></i>${tr("Xinyue Ren","任歆玥")}</span></div>
- <header class="k-hero"><span class="tag crayon rv">${tr("Case study · p. ","案例 · p. ")}${pad(i)}</span><h1 class="rv">${T(p)}</h1><p class="rv">${desc(p)}</p></header>
- <div class="k-meta rv">${meta(p).map(([a,b])=>`<div><span>${a}</span>${b}</div>`).join("")}</div>
- <div class="k-cover rv">${art(p)}</div>
- <p class="k-note">${tr("Draft template: replace the dashed notes with your own words and images.","草稿模板：请把虚线框里的提示换成你自己的文字和图片。")}</p>
- ${SEC.map(([h,t],j)=>`<section class="k-sec rv"><h2><i></i>${h}</h2><div class="bd">${j?"":`<p>${desc(p)}</p>`}${todo(t)}${j===2?STEPS:""}</div></section>`).join("")}
- <div class="k-play rv"><h3>${tr("Play ","来玩 ")}${T(p)}</h3><a href="${url(p)}" data-c="Play">${tr("Open on itch.io ↗","在 itch.io 上打开 ↗")}</a></div>
- <a class="k-next" href="${cs(n)}" data-c="Next"><span>${tr("Next case study","下一个案例")}</span><b>${T(n)} →</b></a></div>`,
- sheet:(p,i,n)=>`<button class="sh-x k-back" aria-label="Close case study" data-c="Close">×</button>
- <article class="sh-card">
-  <div class="sh-hero">${art(p)}<div class="sh-tt"><h1>${T(p)}</h1><span>${G(p)} · ${K(p)}${tr(" project","项目")}</span></div></div>
-  <div class="sh-ic"><a href="${url(p)}" data-c="Play">${tr("▶ Play","▶ 游玩")}</a><button class="cp" data-c="Copy">${tr("⧉ Copy link","⧉ 复制链接")}</button></div>
-  <div class="sh-body">
-   <h2 class="rv">${desc(p)}</h2>
-   <p class="k-note rv">${tr("Draft template: replace the dashed notes with your own words and images.","草稿模板：请把虚线框里的提示换成你自己的文字和图片。")}</p>
-   ${SEC.map(([h,t],j)=>`<div class="rv"><h3>${h}</h3>${todo(t)}${j===2?STEPS:""}</div>`).join("")}
-  </div>
-  <a class="sh-next" href="${cs(n)}" data-c="Next"><span>${tr("Next","下一个")}</span>${T(n)} →</a>
- </article>`,
- brief:(p,i,n)=>`<div class="wrap"><div class="k-top"><button class="k-back" data-c="Back">${tr("← Back","← 返回")}</button><span class="dotname"><i></i>${tr("Xinyue Ren","任歆玥")}</span></div></div>
- <article class="br">
-  <h1 class="rv">${T(p)}</h1><p class="lede rv">${desc(p)}</p>
-  <div class="br-cov rv">${art(p)}</div>
-  <div class="br-meta rv">${meta(p).map(([a,b])=>`<div><span>${a}</span>${b}</div>`).join("")}</div>
-  <div class="rv">${todo(SEC[0][1])}</div>
-  <button class="br-more" aria-expanded="false" data-c="Open">${tr("Read full case study ","阅读完整案例 ")}<i>⌄</i></button>
-  <div class="br-full"><div>${SEC.slice(1).map(([h,t],j)=>`<h3>${h}</h3>${todo(t)}${j===1?STEPS:""}`).join("")}</div></div>
-  <div class="gal-n"><button class="g-p" aria-label="Previous image">←</button><button class="g-n" aria-label="Next image">→</button></div>
-  <div class="gal">${[p,flip(p),p].map(x=>`<div>${art(x)}</div>`).join("")}</div>
-  <a class="k-next" href="${cs(n)}" data-c="Next"><span>${tr("Next case study","下一个案例")}</span><b>${T(n)} →</b></a>
- </article>`,
- poster:(p,i,n)=>`<button class="po-back k-back" data-c="Back">${tr("← Projects","← 作品")}</button>
- <article class="po">
-  <h1 class="sp go">${T(p)}</h1>
-  <div class="po-cov rv">${art(p)}</div>
-  <div class="po-meta rv">${meta(p).map(([a,b])=>`<div><span>${a}</span>${b}</div>`).join("")}</div>
-  <div class="po-col">
-   <div class="rv"><p>${desc(p)}</p>${todo(SEC[0][1])}</div>
-   <hr>
-   <div class="rv"><h3>${tr("Challenges","挑战")}</h3><ul><li>${tr("How might we … (add)","我们如何……（待补充）")}</li><li>${tr("How might we … (add)","我们如何……（待补充）")}</li><li>${tr("How might we … (add)","我们如何……（待补充）")}</li></ul></div>
-   <hr>
-   ${SEC.slice(2).map(([h,t],j)=>`<div class="rv" style="margin-bottom:8vh"><h3>${h}</h3>${todo(t)}${j===0?STEPS:""}</div>`).join("")}
-  </div>
-  <div class="k-play rv"><h3>${tr("Play ","来玩 ")}${T(p)}</h3><a href="${url(p)}" data-c="Play">${tr("Open on itch.io ↗","在 itch.io 上打开 ↗")}</a></div>
-  <a class="k-next" href="${cs(n)}" data-c="Next"><span>${tr("Next case study","下一个案例")}</span><b>${T(n)} →</b></a>
- </article>`
-};
 /* ---- shared case-study template (Circus Mania, Fragpunk) ---- */
 const gP=t=>`<p class="rv">${t}</p>`;
 const gH3=t=>`<h3 class="rv">${t}</h3>`;
@@ -1322,108 +1167,108 @@ function GCASE(p,n,o){
 const C_="circus",F_="frag";
 const CASES={
 circus:(p,i,n)=>GCASE(p,n,{d:C_,cta:"Play on itch.io",endH:"Play Circus Mania",tag:"Case study · Interaction design",
- sub:"Interaction design for a light strategy game about animals passing a ball, from the core loop to onboarding, HUD feedback and results.",
+ sub:"Players send a troupe of animals on stage to keep a ball in the air. I designed the route from backstage setup to the score and results screens.",
  meta:[["Role","Interaction designer"],["Team","8 people"],["Timeline","2 months"],["Tools","Figma, Photoshop"],["Genre","Light strategy, management"]],
  secs:[
- ["context","Context","Context","Project overview",
-  gP("Circus Mania is a light strategy game built around animals passing a ball. Eight of us made it in two months. I was the interaction designer: I mapped the core loop and the screen flow, and designed the information architecture, the onboarding and the HUD feedback.")+
-  gP("The rules have a fair amount of strategic depth, so the goal was to keep that depth while making each screen quick to read. The animal shop was designed by another teammate; everything else in the level loop is covered here.")+
+ ["context","Context","Context","The decisions behind the show",
+  gP("Circus Mania is a light strategy game made by eight people over two months. As the interaction designer, I mapped the game loop and screen flow, then designed the onboarding, HUD feedback and results screens.")+
+  gP("The interface had to help players choose a lineup and see what it did once the animals started passing the ball. A teammate designed the animal shop.")+
   gImg(C_,"title","Circus Mania title screen","Title screen.")],
  ["loop","Game loop","Game loop","Core loop and screen flow",
-  gP("Players manage and buy animals backstage, drag them onto the stage to form a line-up, and start the show. During the show each animal performs along three traits: <b>Joy</b>, <b>Skill</b> and <b>Novelty</b>. Every audience wants a different mix, so players combine animals to keep the ball moving as long as possible and reach the target score.")+
-  gPh([["Backstage","Plan: buy and upgrade animals, set the line-up.","Needs clear goals"],["Stage","Test the plan: watch the animals perform.","Needs readable feedback"],["Results","See what worked, earn resources for the next round.","Needs a quick recap"]])+
+  gP("Players buy or upgrade animals backstage and drag them onto the stage. Each audience asks for a different mix of <b>Joy</b>, <b>Skill</b> and <b>Novelty</b>. The lineup needs to keep the ball moving and earn enough points in each category.")+
+  gPh([["Backstage","Read the targets, buy or upgrade animals, and arrange the lineup."],["Stage","Watch the troupe pass the ball and see which traits score."],["Results","Compare the score with the target and earn resources for the next round."]])+
   gH3("Screen flow")+gLoop(["Main menu","Backstage","Level preview","Arrange animals","Show","Round results × 3","Final results"])+
-  gP("Each level has three rounds. If a round fails, the run ends; if it succeeds, players return to arranging animals with what they earned.")],
- ["backstage","Backstage","Backstage","Backstage hub",
-  gP("After starting a run, players land backstage. From here there are three paths: start the show, learn the rules in the tutorial, or open the shop to buy and upgrade animals. New players can go to the tutorial first; returning players can go straight into the loop.")+
-  gImg(C_,"backstage","Backstage screen","Backstage. The three most-used entries are placed by priority.")+
-  gUL(["<b>Start Show</b> is the main action, so it is the largest button, in the bottom-right corner where it is easiest to reach.","<b>Animal Troupe</b> (the shop) sits on the left as the place to build a line-up before the show.","<b>Tutorial</b> sits next to Start Show: easy to find for new players, out of the way for everyone else."])],
- ["preview","Level preview","Level preview","Level preview",
-  gP("Pressing Start Show does not drop players straight onto the stage. A level preview screen comes first and shows the <b>Audience Expectation</b>, the score this show needs.")+
-  gP("Showing the goal before planning shifts the player's question from “which animals do I have?” to “which animals suit this audience?”, so every line-up is built around a target.")+
+  gP("Each level has three rounds. A failed round ends the run. After a successful round, players use what they earned to prepare the next lineup.")],
+ ["backstage","Backstage","Backstage","Starting backstage",
+  gP("Backstage is where players begin a run. They can start the show, open the tutorial, or visit the shop to buy and upgrade animals.")+
+  gImg(C_,"backstage","Backstage screen","The backstage menu, with Start Show as the primary action.")+
+  gUL(["<b>Start Show</b> is the largest button and sits at the bottom right.","<b>Animal Troupe</b> is the shop. It has a separate entry on the left.","<b>Tutorial</b> sits beside Start Show so first-time players can find it where they are about to begin."])],
+ ["preview","Level preview","Level preview","Show the audience’s target before setup",
+  gP("Start Show opens a preview with the <b>Audience Expectation</b>, the score the lineup needs to earn in that round.")+
+  gP("I put this screen before lineup setup so players can compare the animals they own against what this audience wants.")+
   gImg(C_,"preview","Level preview screen","Level preview with the round count and the audience's expected scores.")],
- ["onboarding","Onboarding","Onboarding","Contextual onboarding",
-  gP("Long pop-up tutorials make strategy players impatient. Instead, the first run shows a short task bar in the top-left corner, for example <i>buy an animal → drag it onto the stage → start the show</i>. Each step is taught by highlighting the relevant area and showing a tip right where the action happens.")+
-  gP("New players complete one full loop without the game pausing for explanations. For players who skipped it, a Tutorial button stays on the prep screen and opens a card-style help menu at any time.")+
+ ["onboarding","Onboarding","Onboarding","Teach the first show as players go",
+  gP("On the first run, a short task list appears in the upper left. It walks players through buying an animal, dragging it onto the stage and starting a show. Each step highlights the control or area the player needs.")+
+  gP("Players can finish the first show with those prompts on screen. A Tutorial button on the prep screen opens the same help later, including for players who skipped the first-run prompts.")+
   gGrid(C_,[["tut-1","Introducing the animals in place."],["tut-4","Pointing out the stage."],["tut-3","Explaining what an animal does."],["tut-2","The help menu, available at any time."]])],
- ["prep","Prep screen","Prep screen","Prep screen: splitting the score target",
-  gP("Before the show, players see the level's target score and the audience's preferences, then drag animals onto the stage.")+
+ ["prep","Prep screen","Prep screen","Turn one total into three targets",
+  gP("The prep screen keeps each audience target visible while the player assembles a lineup.")+
   gBA(C_,"prep-old","prep-new","First version","Final","Drag to compare. The first version only gave a total score to beat.")+
-  gUL(["<b>Three coloured targets.</b> The first version showed a single total and never said where points come from. The final screen splits the goal into Joy (pink), Skill (yellow) and Novelty (blue) at the very top, so the strategy for each level is clear.","<b>Drag to place.</b> Animals are dragged onto the stage, and the dragged animal is highlighted.","<b>Hover for details.</b> Hovering over an animal shows its stat card, so players can compare animals without opening anything."])],
- ["hud","Show HUD","Show HUD","Show HUD and score feedback",
-  gP("The HUD is organised by priority: current state first, then instant feedback, then the next action.")+
+  gUL(["<b>Targets by trait.</b> The original screen gave players a single total. I split it into Joy (pink), Skill (yellow) and Novelty (blue) and put the three targets across the top.","<b>Drag to place.</b> The animal being dragged is highlighted.","<b>Hover for stats.</b> Each animal’s stats appear on a card beside it, so players can compare traits while arranging the lineup."])],
+ ["hud","Show HUD","Show HUD","Show where each point comes from",
+  gP("The first HUD showed a rising total. I wanted players to see which passes contributed to which target while the show was still running.")+
   gBA(C_,"hud-old","hud-new","First version","Final","Drag to compare. The first HUD showed one total score.")+
-  gUL(["<b>Hierarchy.</b> The three scores sit at the top, each against its target. The speed-up control and bananas go to the corners, and the centre of the stage stays clear for the ball.","<b>Instant feedback.</b> When a pass lands, the points pop up near the ball in the colour of their trait, so players can connect each pass to the score it earned.","<b>Why it changed.</b> With only a total, players could see the score rising but could not tell which animal or which trait was responsible."])],
- ["results","Results","Results","Results screens",
-  gP("Results are shown at two levels, each serving a different purpose.")+
-  gOpts(C_,[["res-level","After each level","Shows the score in each of the three traits and whether the goal was met. It answers “did this line-up work?” and gives data for adjusting the next one."],["res-final","After the whole tour","Summarises the run: the tour route, the five most popular animals, the highest combo. It highlights the best moments, and showing the favourite animals nudges players to try others next time."]])]
+  gUL(["<b>Score against target.</b> All three scores stay at the top, each next to its goal. The speed control and banana count move to the corners, leaving the center of the stage clear.","<b>Feedback at the ball.</b> When an animal completes a pass, points appear beside the ball in the color of the trait that earned them."])],
+ ["results","Results","Results","Round results and the tour recap",
+  gP("The immediate results help players decide what to change. The tour recap records how the whole run went.")+
+  gOpts(C_,[["res-level","Performance results","Players can see which of the three targets they met and where the lineup fell short."],["res-final","Tour recap","Shows the route, the five most popular animals and the highest combo across the run."]])]
  ]}),
-frag:(p,i,n)=>GCASE(p,n,{d:F_,cta:"Official site",endH:"Fragpunk",tag:"Case study · UX design internship",
- sub:"Interaction design for seven shipped systems and live events in NetEase's 5v5 hero shooter, from requirements to UI built in the engine.",
+frag:(p,i,n)=>GCASE(p,n,{d:F_,cta:"Official site",endH:"FragPunk",tag:"Case study · Game UX",
+ sub:"I designed seven features for NetEase’s 5v5 hero shooter, including player-led anti-cheat reviews, an alternate combat HUD, and live events.",
  meta:[["Role","UX design intern"],["Company","NetEase Games"],["Scope","7 shipped features"],["Tools","Figma, Photoshop, Unreal Engine 4"]],
  secs:[
- ["context","Context","Context","Overview",
-  gP("Fragpunk is NetEase's in-house 5v5 hero shooter. Each round, players draw random Shard Cards that change the rules of the match or the heroes' skills.")+
-  gP("During my internship I owned the interaction design for seven features that went live: one large system, two in-game interactions and four live events. For each one I went from requirement analysis to wireframes and interaction specs, then high-fidelity mock-ups and building the UI in the engine. For the events, the UI team did the final visual polish on top of my interaction framework.")+
-  gCards([["System design","Anti-cheat Inspection system · Shard Card customization"],["In-game interaction","Penguin Card HUD · Returning-player pop-ups"],["Live events","Toy Festival · Sticker Fusion · IP collaboration event"]])],
- ["inspect","Inspection system","System design · 1","Anti-cheat Inspection system",
-  gP("To handle cheating reports faster and involve committed players in the community, the team decided to build a crowd-sourced system: qualified players review anonymised replays and vote on whether someone cheated. It was meant to become the home for all future anti-cheat features, and I designed its experience from scratch.")+
-  gH3("Design challenges")+
-  gUL(["<b>Two kinds of users.</b> Regular players who haven't qualified yet and qualified inspectors need different paths with different goals.","<b>An efficient loop.</b> Watch replay → give a verdict → get a reward has to be as low-friction as possible to keep volunteers engaged.","<b>Trust.</b> Everyone, not just inspectors, should be able to see that the system is fair, transparent and working."])+
-  gCards([["For regular players","Build trust and give a reason to join. The screens lead with how the system works and a live ban list, and explain how to become an inspector and what it pays."],["For inspectors","Make the work efficient and rewarding. The screens lead with Start Inspection, with personal stats, history and level rewards close by."]])+
+ ["context","Context","Context","My role at NetEase",
+  gP("FragPunk is a 5v5 hero shooter. At the start of a round, Shard Cards can change the match rules or a hero’s abilities.")+
+  gP("I took the seven features shown here from requirements through wireframes, interaction specs, high-fidelity mockups and UI implementation in Unreal Engine 4. The UI art team finished the visuals for the live events.")+
+  gCards([["Systems","Anti-cheat inspections and Shard Card customization"],["In-game and returning players","Penguin Card HUD and return-to-game prompts"],["Live events","Toy Festival, Sticker Fusion and the collaboration event"]])],
+ ["inspect","Inspection system","System design · 1","Reviewing cheating reports",
+  gP("The team wanted help processing cheating reports and invited eligible players to review anonymized match replays. Reviewers watch the replay and vote on whether they saw cheating. I designed the player-facing flow from the introduction to the verdict and reward.")+
+  gH3("What players need to do")+
+  gUL(["See what happens after submitting a report.","Find out how to qualify as an inspector.","Review a replay and submit a verdict without leaving the viewer."])+
+  gCards([["Players","Read the live ban list, see the requirements for joining, and check the outcome of their reports."],["Inspectors","Start a review, check verdict history and see progress toward rewards."]])+
   gH3("Intro page")+
-  gP("I looked at how other games handle this, including Perfect World's player jury. For players without access, the intro page has two jobs: convince them the system works, and turn them into future inspectors. The <b>live ban list</b> is the priority, so it scrolls in the larger right-hand area and shows at a glance that cheaters are being banned. The system explanation and joining requirements sit on the left as the entry point.")+
+  gP("I looked at Perfect World’s player jury while designing the introduction. I gave the live ban list the wider column, where players can see recent bans, and put the explanation and eligibility requirements on the left.")+
   gGrid(F_,[["intro","Intro page with the live ban list."],["ref-pw","Reference: Perfect World's player jury."]])+
-  gH3("My Inspection: locked and unlocked states")+
+  gH3("Before and after eligibility")+
   gBA(F_,"mine-locked","mine-open","Locked","Unlocked","Drag to compare the page before and after a player qualifies.")+
-  gUL(["<b>Locked.</b> The only thing that matters is how to qualify, so the unlock requirements on the left get all the visual weight, while stats and history on the right are greyed out and locked. This turns the restriction into a clear goal.","<b>Unlocked.</b> The page becomes a workspace. The left side holds the task: guidelines, level and reward progress, and the most prominent button, <i>Start Inspection</i>. The right side holds feedback: personal stats and verdict history, which make each inspector's contribution visible."])+
+  gUL(["<b>Locked.</b> The left side shows the eligibility requirements. Stats and history on the right are disabled until players qualify.","<b>Unlocked.</b> Start Inspection becomes the main action. Guidelines, level and rewards sit beside it, with stats and verdict history on the right."])+
   gH3("The verdict flow")+
-  gOpts(F_,[["v-replay","1 · Replay view","The verdict reuses the game's existing replay viewer. A Verdict button is added in the top-right corner, so inspectors decide while still watching, with no page change."],["v-modal","2 · Verdict panel","The rules appear with <i>Cheating</i> and <i>Not cheating</i> side by side at the centre. <i>Insufficient evidence</i> is a choice to make carefully, so it sits lower right."]])+
-  gTabs(F_,[["Cheating","v-cheat","Choosing Cheating asks for at least one cheat type before Submit is enabled, so every guilty verdict has a reason."],["Not cheating","v-clean","Not cheating can be submitted straight away, with an optional note."],["Insufficient evidence","v-insuff","Insufficient evidence can also be submitted straight away."],["Reward","v-reward","After each verdict, a reward pop-up appears immediately. Instant positive feedback keeps inspectors coming back."]])+
+  gOpts(F_,[["v-replay","1 · Watch the replay","I added a Verdict button to the top-right corner of the existing replay viewer. Inspectors stay in the same screen while reviewing and deciding."],["v-modal","2 · Record a verdict","Cheating and Not cheating appear side by side below the guidelines. Insufficient evidence is a separate option at the lower right."]])+
+  gTabs(F_,[["Cheating","v-cheat","The inspector must select at least one cheat type before submitting."],["Not cheating","v-clean","The inspector can submit immediately and add a note if needed."],["Insufficient evidence","v-insuff","The inspector can submit when the replay does not support a verdict."],["Reward","v-reward","The reward appears immediately after submission."]])+
   gH3("Report history")+
-  gP("A common complaint about reporting in multiplayer games is the lack of follow-up. This page shows players what happened to each report. Its top banner reuses the art from the pop-up that tells players a cheater they met was caught, which links the two touchpoints visually. Each report is a row in a table, and the <b>Result</b> column is the focus: clear statuses like Processing, Permanently banned or Not cheating, each in its own colour.")+
+  gP("The report history gives each submission a row with its latest result. Status labels such as Processing, Permanently banned and Not cheating are color-coded. I reused the artwork from the ban notification so players could recognize the connection between the notification and the history page.")+
   gGrid(F_,[["history","Report history."],["caught","The in-match pop-up when a reported cheater is caught."]])],
  ["custom","Card customization","System design · 2","Shard Card customization",
-  gP("The game had several personal cosmetics for Shard Cards, card sleeves and quick-chat bubbles, and a new one was coming: playmats. The old entry points were scattered and buried, which caused two problems: most players didn't know these options existed, and changing a full set meant jumping between several screens.")+
+  gP("Players equipped card sleeves and quick-chat bubbles through different parts of the collection interface. Playmats were about to join those options. Equipping a set already meant jumping across screens, so I put all three categories under one tab.")+
   gImg(F_,"cards-old","Original card collection screen","Before: sleeves and bubbles were equipped from a corner of the collection screen, and playmats had no home at all.")+
-  gUL(["<b>One entry.</b> A new <i>Customize</i> tab under Shard Cards, next to Collection and Artifacts, holds sleeves, bubbles and playmats.","<b>Fewer steps.</b> Changing a cosmetic takes 2 steps on one screen instead of 4 or more across several.","<b>Consistency.</b> The layout reuses the Armory screen's framework and components, which kept it familiar and saved development time."])+
+  gUL(["<b>One place to look.</b> Customize sits beside Collection and Artifacts in the Shard Cards menu.","<b>Two steps to equip.</b> The new flow takes two steps on one screen. The previous flow took at least four across several screens.","<b>Familiar controls.</b> I reused the Armory’s layout and components, including its item states."])+
   gH3("Wireframes")+
-  gP("With the structure settled, I explored how to combine the item list, the preview and the actions in low-fidelity layouts. A horizontal icon list was slow to scroll with many items and did not match the game's existing patterns. The final design uses the classic list on the left and preview on the right, with the preview mode as tabs above it.")+
+  gP("I tried a horizontal item strip and a vertical list. The strip took more scrolling with a larger collection and differed from the Armory. I kept the vertical list and added tabs above the preview for alternate views.")+
   gGrid(F_,[["wf-1","Horizontal item list."],["wf-2","List left, preview right."],["wf-3","Category tabs and preview tabs."]],3)+
   gH3("Final screens")+
-  gP("<b>Left:</b> vertical tabs for Sleeve, Bubble and Playmat, with the game's standard item states (equipped, locked). <b>Centre:</b> the largest area is a preview. Playmats can be previewed in casual and ranked layouts, and an inspect mode hides all UI. <b>Right:</b> item name, rarity and the Equip button, always in the same place.")+
+  gP("Sleeves, bubbles and playmats appear in the left column. The center is reserved for the preview, with casual and ranked layouts for playmats and an inspection mode that hides the interface. The item name, rarity and Equip button stay on the right.")+
   gTabs(F_,[["Card sleeve","cust-sleeve","Card sleeves."],["Bubble","cust-bubble","Quick-chat bubbles."],["Playmat","cust-mat","Playmat, casual layout."],["Ranked","cust-mat-rank","Playmat, ranked layout."],["Inspect","cust-inspect","Inspect mode with all UI hidden."]])],
  ["penguin","Penguin Card HUD","In-game interaction · 3","Penguin Card HUD",
-  gP("The Penguin Card is a special Shard Card that turns the player from a first-person shooter into a third-person penguin. Penguins can glide (hold Space in the air), charge a jump and throw snowballs. Players can switch back at any time, as long as conditions are met, such as being on the ground.")+
-  gP("<b>The challenge:</b> players switch between two very different views and control schemes. The HUD has to make the current state obvious the moment it changes and teach the new abilities, without covering the fight.")+
-  gOpts(F_,[["peng-a","Option A · Split","Health bottom-left, ammo bottom-right, like a standard shooter. Easy to learn, but the eye has to travel further to read the full state."],["peng-b","Option B · Combined","Health and snowballs both bottom-left. Everything is in one place, but the stacked layers are harder to read and the screen feels unbalanced."]])+
-  gNote("<b>Decision.</b> We built on Option A. Its information path is a little longer, but a stable, familiar layout is the safer choice for players who are already dealing with the extra complexity of transforming.")+
-  gH3("Final HUD: persistent and contextual information")+
-  gP("The final HUD splits information into two layers. <b>Persistent</b> information (health, snowballs) stays in the corners. <b>Contextual</b> information appears only when it matters, lightly, near the centre: “hold Space to glide” shows next to the crosshair only while the penguin is in the air, and a clear message explains when there isn't enough room to transform.")+
+  gP("The Penguin Card switches the player from a first-person hero to a third-person penguin. In that form, players can glide, charge a jump and throw snowballs. Returning to human form requires conditions such as standing on the ground.")+
+  gP("The camera and controls change during combat. The HUD needs to show the current form and teach the new abilities while leaving the center of the fight visible.")+
+  gOpts(F_,[["peng-a","Option A · Separate corners","Health stays in the lower left, ammo in the lower right. Players can look in the usual places after transforming."],["peng-b","Option B · Combined panel","Health and snowballs share one corner. This reduces the distance between the two, but the stacked indicators were harder to read in our comparison."]])+
+  gNote("We chose A so health and ammo would stay where players already looked for them during combat.")+
+  gH3("HUD in the shipped build")+
+  gP("Health and snowball ammo stay in the corners. The glide hint appears next to the crosshair only while the penguin is airborne. If there is insufficient room to transform, a message explains why the action is unavailable.")+
   gImg(F_,"peng-final","Penguin form HUD in game","Penguin form: portrait and segmented health bar bottom-left, snowballs with infinite ammo bottom-right.")+
   gGrid(F_,[["peng-space-p","Not enough room to turn back into a human."],["peng-space-h","Not enough room to transform, in human form."],["peng-hp","Health bar states: red when hit, green when healed."],["peng-aim","The crosshair shows a ring while the next snowball reloads."]])],
  ["return","Returning players","In-game interaction · 4","Returning-player pop-ups",
-  gP("Returning players may have forgotten parts of the game. If the first login shows them a stack of event and reward pop-ups, they are more likely to leave again. The goal was to get them into a first match quickly, and show rewards after that.")+
-  gLoop(["Log in","Pop-up 1: play a warm-up match","Warm-up match","Rewards granted","Pop-up 2: rewards and event"])+
-  gP("At login the game checks the player's status. If they haven't played the warm-up match, pop-up 1 appears first and every other event pop-up is held back. After the match, the core rewards are granted and pop-up 2 shows the full set.")+
-  gOpts(F_,[["ret-1","Pop-up 1 · Warm-up match","One clear call to action: a large PLAY button. A single line describes the reward, as a small, immediate goal."],["ret-2","Pop-up 2 · Rewards and event entry","Shown once players have their feel back. All comeback rewards are presented together, and ENTER EVENT leads to the longer-term event."]])],
+  gP("I designed this flow to get returning players into a match before showing the full list of rewards and events. The warm-up invitation gives them one action at login.")+
+  gLoop(["Log in","Receive warm-up invitation","Play a warm-up match","Receive rewards","See more event details"])+
+  gP("If an eligible player has yet to complete the warm-up match, the game shows the invitation and holds the other event pop-ups. After the match, the game grants the first rewards and opens the full event panel.")+
+  gOpts(F_,[["ret-1","At login","A large Play button starts the warm-up match. One line tells players what they can earn."],["ret-2","After the match","Players see the rewards together and can select Enter Event to continue."]])],
  ["toy","Toy Festival","Live event · 5","Toy Festival pre-event page",
-  gP("The Toy Festival was a week of five sub-events unlocking day by day. The pre-event page needed to show every sub-event's title, description, tasks and rewards; show whether each one was upcoming, live or done; and link to the right mode once it opened.")+
-  gP("The core problem was information architecture: players should see the week's schedule at a glance (what is open today and what opens next) and find tasks and rewards without searching.")+
-  gOpts(F_,[["toy-a","Option A · Scattered layout","Navigation, key art and buttons spread across the screen. Eyes and clicks jump left, centre, right, and a decorative TV takes the centre while the controls get pushed to the edges."],["toy-pre","Option B · Single tab bar (chosen)","All five sub-events in one tab bar along the bottom. The page reads top to bottom, and decoration doesn't compete with the content."]])+
-  gTabs(F_,[["Before launch","toy-pre","Before launch: “Start in X days” builds anticipation; tasks are greyed out and the jump button is hidden."],["Live","toy-live","Live: the timer switches to “End in X days” for urgency; tasks become active and a button jumps straight to the mode."]])],
+  gP("Five activities opened on different days during Toy Festival. Before each activity opened, the page needed to show its schedule, tasks and rewards. Once live, it also needed a direct link to the mode.")+
+  gP("I compared two layouts around a simple question: can players see what they can do today and what opens next?")+
+  gOpts(F_,[["toy-a","Option A · Navigation across the screen","The TV artwork sits in the center, with navigation and controls on both sides."],["toy-pre","Option B · One tab bar","I grouped all five activities in a bottom tab bar. The selected activity’s description, tasks and rewards appear together above it."]])+
+  gTabs(F_,[["Upcoming","toy-pre","The countdown shows when the activity opens. Tasks are disabled and the mode link is hidden."],["Live","toy-live","The countdown shows the time remaining. Tasks and the mode link are available."]])],
  ["sticker","Sticker Fusion","Live event · 6","Sticker Fusion event page",
-  gP("Sticker Fusion is a permanent collection system, but its entry point was buried so deep that most players never found it. This event had two goals: walk new players through one full buy → fuse loop, and give players a place to spend their surplus coins.")+
-  gUL(["<b>10 free fusions a day</b> as the hook to try it.","<b>Half-price 10-sticker packs</b>, limited to 10 purchases, so players have materials to fuse."])+
-  gOpts(F_,[["stk-a","Option A","A torn-paper effect splits buying and fusing into top and bottom halves. The two key actions end up far apart."],["stk-b","Option B","Neat paper panels put buying and fusing side by side. Tidier, but the two actions still feel separate."],["stk-c","Option C (chosen)","Buy and fuse sit next to each other, left to right. The pack on the left reads as the material for the fusion on the right."]],3)+
-  gNote("<b>Decision.</b> Option C. Putting related actions next to each other, and centring the screen on the daily free fusions, gives players the shortest path from buying to fusing. The remaining free fusions are also shown on every fusion-related screen.")+
+  gP("Sticker Fusion already existed, but players had to go through several screens to reach it. The event introduced the buy-and-fuse loop and gave players a way to spend spare coins.")+
+  gUL(["<b>10 free fusions per day</b> let players try the feature.","<b>Half-price packs of 10 stickers</b> supplied materials, with a limit of 10 purchases."])+
+  gOpts(F_,[["stk-a","Option A","A torn-paper divider puts buying above fusing, with a large gap between the actions."],["stk-b","Option B","Buying and fusing sit side by side, each in a separate panel."],["stk-c","Option C · Selected","The pack sits directly to the left of Fusion, so players can follow the two steps in order."]],3)+
+  gNote("I put the daily free allowance next to Fusion and kept the remaining count visible on the related screens.")+
   gGrid(F_,[["stk-final-1","The shipped event page."],["stk-final-2","The Sticker Fusion screen it leads to."]])],
  ["collab","Collab event","Live event · 7","IP collaboration event page",
-  gP("An IP collaboration event had to combine weekly tasks, a points wheel, progress rewards, a paid bundle and collection tasks on one screen, keep players coming back for several weeks, and let the free and paid paths feed each other.")+
+  gP("The collaboration event lasted several weeks. Players could earn spins from weekly tasks, use the wheel to earn points and claim rewards. The same page also offered a paid bundle and collection tasks.")+
   gLoop(["Weekly tasks","Wheel spins","Random points","Collab rewards"])+
-  gOpts(F_,[["dog-1","Option 1","Wheel in the centre, paid tasks left, weekly tasks right. The free path runs right to left, against reading order, and the wheel cuts the two paths apart."],["dog-2","Option 2","Wheel left, all tasks right. The wheel and the tasks that feed it end up far apart."],["dog-3","Option 3","Wheel right, weekly tasks in the middle. Smoother, but weekly tasks, the starting point, are squeezed into the middle."]],3)+
-  gImg(F_,"dog-final","Final collaboration event screen","Final: four zones read left → centre → bottom → right.")+
-  gUL(["<b>Weekly tasks</b> are where each week starts, and they earn spins.","<b>The wheel</b> turns task progress into random points, and keeps the middle weeks interesting.","<b>The reward track</b> pages through rewards, so the long-term goal is always visible.","<b>Paid bundle and collection tasks</b> give paying and completionist players a separate, faster path alongside the free one."])]
+  gOpts(F_,[["dog-1","Option 1","The wheel divides the paid tasks on the left from weekly tasks on the right. Players following the free route read from right to left."],["dog-2","Option 2","The wheel sits on the left, with all tasks on the right. Players have to look across the page to see how the tasks earn spins."],["dog-3","Option 3","Weekly tasks sit between the other controls. The starting point has less room than it needs."]],3)+
+  gImg(F_,"dog-final","Final collaboration event screen","The final layout starts with weekly tasks on the left, connects them to the wheel and reward track, and puts the paid bundle and collection tasks on the right.")+
+  gUL(["<b>Weekly tasks</b> show how to earn spins.","<b>The wheel</b> awards a random number of points per spin.","<b>The reward track</b> shows the next rewards and lets players browse later ones.","<b>The paid bundle and collection tasks</b> offer a separate way to progress."])]
  ]})
 };
 const CASES_ZH={
@@ -1535,45 +1380,45 @@ frag:(p,i,n)=>GCASE(p,n,{d:F_,cta:"官方网站",endH:"界外狂潮",tag:"案例
 
 const B_="feather";
 CASES.feather=(p,i,n)=>GCASE(p,n,{d:B_,cta:"Open on Steam",endH:"Feather Land on Steam",tag:"Case study · UX design",
- sub:"UX for a cozy idle focus game that runs on the player's desktop, covering the entry-point layout, shop, focus timer and bird information.",
+ sub:"I designed the navigation and key panels for a desktop game that stays open while players work or study.",
  meta:[["Role","UX designer, revised part of the UI"],["Studio","Peep Nest"],["Platform","PC · Steam"],["Tools","Figma"],["Status","Released July 2026"]],
  secs:[
- ["context","Context","Context","Project overview",
-  gP("Feather Land is a cozy idle game built around focus. It sits on the player's desktop while they study or work: a Pomodoro timer, a to-do list and a notebook help them focus, and focus time earns coins to hatch eggs, collect birds and decorate the scene.")+
-  gP("I worked on the UX and revised part of the UI. A key consideration was how the game is used: <b>it stays open for hours, but players mostly glance at it between tasks.</b> The interface therefore needed to stay unobtrusive and only come forward when needed.")+
+ ["context","Context","Context","A game that stays on the desktop",
+  gP("Feather Land pairs an idle bird-collecting game with a timer, to-do list and notebook. Time spent focusing earns coins to hatch eggs, collect birds and decorate the scene.")+
+  gP("I worked on the UX and revised parts of the UI. The player may leave the game open for a full work session and look over only occasionally, so I wanted the scene to stay clear while the tools were idle.")+
   gImg(B_,"ss6","A Feather Land scene with a bird perched in a snowy valley","The default view: the scene with no panels open.")],
- ["problem","Problem","Problem","Too many persistent UI entries",
-  gP("The game had a long feature list: clock, shop, collection, map, weather, settings, music and notebook. Each one had its own icon. That is common in games that are actively played, but for a game that stays on the desktop as a background, eight persistent icons add a lot of visual clutter.")+
-  gCards([["Visual noise","Icons around the edges of the screen draw attention away from the scene."],["No grouping","Related features, like the shop and the collection, lived in separate places, so players had to remember where each one was."]])+
-  gNote("<b>Goal.</b> Reduce the persistent UI, keep every feature within one or two clicks, and preserve the immersion of the scene.")],
- ["options","Two directions","Exploration","Two design directions",
-  gH3("Option 1 · Diegetic UI")+
-  gP("Replace the clock, shop, collection and map icons with objects that belong in the forest. A cuckoo clock on a tree tells the time, and a bird pops out when a session ends. A bird merchant appears at random, like a travelling vendor, with stalls that change with the seasons. The collection becomes a notebook or backpack on the ground. The map becomes a scroll, a signpost or a compass.")+
+ ["problem","Problem","Problem","Eight features, eight on-screen icons",
+  gP("The starting layout gave each feature its own icon: clock, shop, collection, map, weather, settings, music and notebook. All eight stayed visible even when the player had no panel open.")+
+  gCards([["Screen space","The icons stayed around the edges of a scene meant to sit on the desktop."],["Related tasks","The shop and collection had separate entry points even though both are part of collecting birds."]])+
+  gNote("My goal was to clear space around the scene and keep each feature within one or two clicks.")],
+ ["options","Design options","Exploration","Where should the tools live?",
+  gH3("Option 1 · Objects in the forest")+
+  gP("I tried giving features a physical place in the scene. A cuckoo clock on a tree could handle the timer, a visiting merchant the shop, and a book or bag on the ground the collection. The map could be a scroll, signpost or compass.")+
   gGrid(B_,[["opt1-items","Scene objects for the clock, shop, collection and map."],["opt1-layout","Annotated layout: the remaining UI gathers in the top-right corner."]])+
-  gUL(["<b>For:</b> stronger world-building, and no permanent UI taking up space.","<b>Against:</b> objects are harder to find than icons. New players would need extra guidance to discover them."])+
-  gH3("Option 2 · Grouped modules, minimal UI")+
-  gP("Group related features into four modules, each with tabs inside, and put every entry in one corner with a single button to hide or show all of it.")+
-  gUL(["<b>Collection + shop.</b> Both are about collecting and getting birds, so they share one entry with tabs.","<b>Timer + notebook.</b> Both manage the player's own work, so they become one productivity tool.","<b>Map + weather.</b> Both change the scene and where the player is, so they form one environment module.","<b>Settings + music.</b> General controls, tucked behind one gear icon."])+
+  gUL(["Objects fit the setting and remove the need for several persistent icons.","A first-time player might miss an object or have to wait for a merchant, so this approach would need more guidance."])+
+  gH3("Option 2 · Four grouped entries")+
+  gP("I paired the eight features into four groups. Each group opened a shared panel with tabs, and one control could hide or show the whole menu.")+
+  gUL(["The shop and collection share an entry for acquiring and viewing birds.","The timer and notebook share an entry for work sessions.","The map and weather share an entry for the scene.","Settings and music share the gear icon."])+
   gGrid(B_,[["opt2-items","Four merged modules, each with its own panel."],["opt2-layout","Example layout with every entry in one place."]])+
-  gUL(["<b>For:</b> quick to build, and clear for players who just want the tools.","<b>Against:</b> it says little about the idle, natural mood of the game."])+
-  gNote("<b>A third idea, parked.</b> Let players drag the icons wherever they like, the way they arrange apps on a desktop. It would need to look clearly different from the player's real desktop shortcuts, so it was noted as a possible later feature.")],
- ["layout","Entry layout","Layout","Entry point layout",
-  gP("The layouts that followed combine the two directions. Entries are grouped in one place, as in Option 2, but each is a small wooden sign hanging from a branch, which keeps the entries consistent with the forest setting. The branch can be collapsed to hide all entries, and the feather coin balance sits separately in the corner.")+
+  gUL(["Grouping gives players one place to look for the tools and is simpler to implement.","A row of conventional icons still looks separate from the forest."])+
+  gNote("I also sketched draggable icons. I left them out of the design because they could be confused with shortcuts on the player’s actual desktop.")],
+ ["layout","Navigation","Layout","The collapsible branch",
+  gP("I used the grouped navigation and drew each entry as a small wooden sign. The signs hang from a branch on the right that players can collapse. The feather coin balance remains visible in the corner.")+
   gTabs(B_,[["Scene objects","layout-v1","Early layout: cuckoo clock, map on the ground and backpack in the scene."],["Branch, A","design-1","Signs gathered on one branch on the right."],["Branch, B","design-2","The same branch, with the collection as a book on the ground."],["Final","final-scene","Signs hang in a column on the right; the coin balance sits top-right."]])],
- ["hatch","Hatching","Key moment","Egg hatching",
-  gP("Hatching is the main reward, and it often happens while the player is working on something else. The reveal therefore plays in a bubble over the scene rather than full screen, and shows only the bird, its name and its rarity.")+
+ ["hatch","Hatching","Feedback","A small reveal for a new bird",
+  gP("The player may hatch an egg while working on something else. I kept the reveal in a small bubble over the scene. It shows the new bird, its name and its rarity.")+
   gGrid(B_,[["hatch-1","The egg appears in a bubble."],["hatch-2","The bird, with its name and rarity."],["hatch-3","The shell breaks away."]],3)],
  ["shop","Shop","Panels","Shop",
-  gP("Everything players can buy sits in one panel with three tabs: eggs, decorations and tools. Every item follows the same card: picture, name, a short description and the price. Eggs are chosen by rarity. Tools include food for the birds and custom cursors, with the equipped item marked.")+
+  gP("Eggs, decorations and tools share one shop panel. The cards use the same layout for image, name, description and price. Eggs are grouped by rarity, and the tools tab marks the currently equipped item.")+
   gTabs(B_,[["Eggs","shop-eggs","Eggs, chosen by rarity."],["Decoration","shop-decor","Decorations as cards: picture, name, description, price."],["Tools","shop-tools","Food and cursors, with the equipped item marked."]])],
  ["timer","Focus timer","Panels","Focus timer",
-  gP("The timer supports three modes in one panel, switched with the icons along the top. The time display is the largest element so it can be read at a glance, and Start is the primary button.")+
+  gP("The timer, stopwatch and Pomodoro modes share one panel. The time is the largest element so players can read it from across the desk. The Start button stays in the same place across modes.")+
   gTabs(B_,[["Timer","timer-clock","Timer: set a duration and count down."],["Stopwatch","timer-count","Stopwatch: count up from zero."],["Pomodoro","timer-pomo","Pomodoro: session length, break length and number of sessions."]])],
  ["bird","Bird card","Panels","Bird info card",
-  gP("Clicking a bird opens a small card next to it rather than a separate screen. It shows the information players need when managing birds: species, rarity, earnings per minute and sale price.")+
+  gP("Selecting a bird opens a compact card beside it. Players can check its name, rarity, earnings per minute and sale price without opening the collection.")+
   gImg(B_,"bird-card","Bird card for a cockatiel","Bird card: name, rarity, earnings per minute, sale price.")],
  ["shipped","Shipped","Shipped","Release",
-  gP("Screens from the Steam release. The final art and polish were done by the team. The grouped entry signs, the three-tab shop and the three timer modes remained in the release.")+
+  gP("The Steam release kept the clustered signs, the three-tab shop and all three timer modes. The team completed the final art and polish.")+
   gGrid(B_,[["ss5","Focus timer with Timer, Stopwatch and Pomodoro modes."],["ss10","The shop: Eggs, Decor and Tools."],["ss3","The collection as a field guide."],["ss1","The map as an unrolled scroll."],["ss7","To-do list and music player at night."],["ss12","Running on the desktop."]])]
  ]});
 CASES_ZH.feather=(p,i,n)=>GCASE(p,n,{d:B_,cta:"在 Steam 上打开",endH:"在 Steam 上看鸟语森林",tag:"案例 · UX 设计",
@@ -1621,91 +1466,91 @@ CASES_ZH.feather=(p,i,n)=>GCASE(p,n,{d:B_,cta:"在 Steam 上打开",endH:"在 St
 
 const PT_="party",FG_="feelo",RS_="riso";
 CASES.party=(p,i,n)=>GCASE(p,n,{d:PT_,cta:"View on Steam",endH:"And Then We Go Party At The Shore",tag:"Case study · Game design · UI/UX",
- sub:"A surreal four-act journey through a handcrafted storybook theatre, where you win rock-paper-scissors to swap heads and step into other people's roles.",
- meta:[["Role","Game design, UI/UX, narrative, visual design"],["Team","Capstone team · Margo"],["Engine","Unity 6, Yarn Spinner"],["Platform","PC · Steam, coming soon"],["Genre","Adventure, walk-and-talk"]],
+ sub:"Win a round of rock-paper-scissors to borrow another character’s head. Who you become determines what you can ask and which clues you can find.",
+ meta:[["Role","Game design, UI/UX, narrative and visual design"],["Team","Capstone team"],["Engine and tools","Unity 6, Yarn Spinner"],["Platform","PC · Steam"],["Genre","First-person adventure"]],
  secs:[
- ["context","Overview","Overview","Project overview",
-  gP("<i>And Then We Go Party At The Shore</i> is a first-person adventure set in Nomanland, a travelling theatre hidden in a forest. The player is O, a headless wanderer who lost a game of rock-paper-scissors to a Pied Piper and had their head and identity taken. To get them back, O moves through four handmade acts (forest, castle, circus and diner) by borrowing other characters' roles.")+
-  gP("It is our capstone project, now listed on Steam. I worked on the game design, UI/UX, narrative and visual design.")+
+ ["context","Overview","Overview","A game about borrowing identities",
+  gP("<i>And Then We Go Party At The Shore</i> is a first-person adventure set in Nomanland, a traveling theater hidden in a forest. You play as O, who loses their head and identity in a game of rock-paper-scissors against a Pied Piper. To get them back, O borrows roles across four sets: a forest, a castle, a circus and a diner.")+
+  gP("This was our capstone project. I worked on game design, UI/UX, narrative and visual design. This case study focuses on the interaction between changing roles, finding dialogue and solving the riddle at the end of each act.")+
   gImg(PT_,"ss2","The pumpkin house in the stitched forest of Act I","Act I: a forest stitched from felt and fabric.")],
- ["loop","Core loop","Game design","Explore, swap, investigate, solve",
-  gP("Each act runs for 15–20 minutes. The player explores the stage, swaps roles with characters, uses each new role to unlock conversations, and collects clues to answer the Sphinx's riddle at the curtain.")+
-  gPh([["Explore","Walk the stage and meet its performers."],["Swap","Challenge a character to rock-paper-scissors. Win, and you wear their head."],["Investigate","Each role unlocks different dialogue and perspectives."],["Solve","The Sphinx's riddle is always about a detail of O's forgotten face."]])+
-  gP("Not every character will play with you. Roles are layered: some characters only accept a challenge from someone in the right role, so later acts need several swaps in a row. Clues are tied to who you are when you ask, for example “talk to A as D”, and the right riddle answer only appears once those conditions are met.")+
+ ["loop","Core loop","Game design","How a new role changes the scene",
+  gP("Each act lasts about 15–20 minutes. Players explore the set, challenge characters, and use borrowed identities to talk their way to the clues for a Sphinx riddle.")+
+  gPh([["Explore","Meet the characters on the set."],["Swap","Win a round of rock-paper-scissors to take a character’s head."],["Investigate","Use the new role to open up conversations."],["Solve","Use the clues to answer a question about O’s forgotten face."]])+
+  gP("Some characters accept a challenge only from someone in the right role, so later acts can require several swaps in sequence. A clue might require talking to character A while wearing character D’s head. The matching answer becomes available once the player has found that clue.")+
   gImg(PT_,"ss5","The rainbow gate to the castle in Act II","The castle stage.")],
  ["dialogue","Dialogue options","UI/UX","Dialogue options",
-  gP("Most of the game is conversation, and the player's choices change with their role. The options panel had to show three things: which options are available, which one is new, and when a conversation can turn into a challenge.")+
-  gTabs(PT_,[["Version 1","opt-v1","A grid of option boxes below the speech bubble, with the player's portrait in a frame."],["Version 2","opt-play","A vertical list beside the character, a PLAY badge for the challenge, and a NEW tag."],["Version 3","opt-final","Felt buttons with a pointer for the current choice, matching the handmade style."]])+
-  gUL(["<b>List, not grid.</b> A single column next to the character keeps the eye moving in one direction and leaves the character visible.","<b>NEW tag.</b> Marks the option that just appeared, so players notice what their new role unlocked.","<b>PLAY badge.</b> The rock-paper-scissors challenge sits apart from the text options, so starting a swap is always a deliberate choice."])+
+  gP("A conversation can gain new lines after a role swap or offer the player a chance to challenge the character. The interface needs to make both changes visible while the player is still reading the dialogue.")+
+  gTabs(PT_,[["Version 1","opt-v1","A grid below the speech bubble, beside a framed player portrait."],["Version 2","opt-play","A vertical list next to the character introduces the PLAY action and NEW marker."],["Version 3","opt-final","Felt buttons and a pointer show the currently selected line."]])+
+  gUL(["<b>Single column.</b> I moved the options next to the character, keeping the character visible and giving the lines one reading order.","<b>New dialogue.</b> The NEW marker helps players spot what changed after a swap.","<b>Separate challenge action.</b> PLAY is distinct from spoken lines, so the player can tell when a choice starts rock-paper-scissors."])+
   gImg(PT_,"ss6","Dialogue with Lady Velvet in the diner","In the game: speech bubble, the player's portrait and line, and the current role's name tag.")],
  ["rps","Rock-paper-scissors","UI/UX","Swapping roles",
-  gP("The swap is a single round of rock-paper-scissors. Three clay hands sit in a row at the bottom of the screen; the selected one grows and gets a ring, so the choice reads clearly before it's locked in.")+
+  gP("A swap is decided in one round of rock-paper-scissors. The three clay hand icons sit along the bottom. The selected icon grows and gets an outline before the player confirms.")+
   gGrid(PT_,[["rps","Choosing a hand."],["rps-sel","The selected hand grows and gets a ring."]])+
-  gImg(PT_,"ui-rps","Clay hand icons for rock, paper and scissors","Each hand was sculpted in clay and photographed. Top: default. Bottom: selected.")],
+  gImg(PT_,"ui-rps","Clay hand icons for rock, paper and scissors","The team sculpted and photographed the three hand gestures. Default states are on top, selected states below.")],
  ["riddle","Sphinx riddle","UI/UX","Answering the riddle",
-  gP("At the end of each act the Sphinx asks a question. Answers are shown as a row of portraits of the characters the player has met, and an option only appears once its conditions are met.")+
+  gP("The Sphinx presents the possible answers as portraits of characters the player has met. An answer appears once the player has found the relevant clue. Hovering reveals the label.")+
   gGrid(PT_,[["riddle","The Sphinx asks the riddle."],["riddle-ans","Hovering an answer shows its label."]])],
  ["kit","UI kit","Visual design","A handmade UI kit",
-  gP("Every interface element is made from the same materials as the world: felt, clay, fabric and paper, photographed and cut out. Interaction hints float over objects with the key to press.")+
+  gP("The UI uses photographed felt, clay, fabric and paper to match the physical sets. In play, prompts sit next to the object or character and show the key for the available action.")+
   gImg(PT_,"ui-hints","Interaction hints and on-screen buttons","Hints: inspect (E), talk (E), play music (Q). The script and instrument buttons, each with a pressed state.")+
   gGrid(PT_,[["ui-buttons","Option buttons (default, selected, new), the pointer, the PLAY badge and riddle tiles."],["ui-pause","Pause menu: home, resume, settings."]])+
   gImg(PT_,"ui-dialogue","Dialogue box and portrait frame versions","Dialogue box and portrait frame iterations.")],
- ["shipped","Release","Release","On Steam",
-  gGrid(PT_,[["ss1","The theatre doors."],["ss4","The witch's room."],["ss3","A borrowed view."],["ss7","Act III."]])]
+ ["shipped","Game screens","Game screens","Scenes from the Steam listing",
+  gGrid(PT_,[["ss1","Theater doors."],["ss4","The witch’s room."],["ss3","A scene seen through a borrowed role."],["ss7","Act III."]])]
  ]});
 CASES.feelo=(p,i,n)=>GCASE(p,n,{d:FG_,cta:"",endH:"",tag:"Case study · Product design · Accessibility",
- sub:"A camera for blind and visually impaired people that turns a photo into a tactile print and an audio description.",
+ sub:"A camera prototype that lets blind and low-vision users explore a photo as a tactile print and an audio description.",
  meta:[["Type","Individual project"],["Timeline","Aug – Oct 2025"],["Focus","Accessibility design"],["Methods","Physical prototyping, user testing"],["Tech","ESP32, SAM, LLM, ElevenLabs"]],
  secs:[
- ["context","Background","Background","Photos are made for the eyes",
-  gP("Photography is one of the most common ways people capture and share memories, and it is almost entirely visual. That leaves blind and visually impaired (VI) people outside one of the most everyday forms of social and emotional expression.")+
-  gImg(FG_,"problem","Isolation and disconnection","VI people are more often photographed than photographers, and existing assistive tech delivers data, not feeling.")+
+ ["context","Background","Background","Knowing what you just photographed",
+  gP("Taking a picture and checking what it captured are separate tasks. For a blind or low-vision photographer, framing a shot or reviewing it can mean asking someone else to describe it. I wanted to explore what a camera could return directly to the person taking the picture.")+
+  gImg(FG_,"problem","Framing, reviewing and sharing photos without sight","The project focuses on framing and reviewing a photo at the time it is taken.")+
   gImg(FG_,"moodboard","Mood board of hands, Braille and touch","Mood board.")],
- ["research","Research","Research","Existing products and users",
-  gP("I looked at three tactile and non-visual cameras. Each turns an image into something that can be touched or heard, but none combines an instant, keepable artifact with a description of the scene.")+
+ ["research","Research","Research","Camera precedents and a design persona",
+  gP("I reviewed Touch Sight, 2C3D and Blind Camera. They offered ways to hear or feel aspects of an image. That review led me to explore pairing a print that users can keep with a spoken description of the same scene.")+
   gImg(FG_,"cases","Touch Sight, 2C3D and Blind Camera","Case studies: Touch Sight, 2C3D and Blind Camera.")+
-  gGrid(FG_,[["audience","Target audience: memory keepers, independent documenters and haptic explorers."],["persona","Persona: Leo, 21, a student with total blindness."]])+
-  gNote("<b>Leo's pain points.</b> By the time friends describe a photo, the moment has passed. He always needs sighted help to frame or check a shot. Posting a photo he hasn't “seen” feels fake to him.")],
- ["concept","Concept","Concept","An instant photo you can touch",
-  gNote("<b>How might we</b> turn photography from a purely visual act into a multi-sensory one?")+
-  gP("The idea combines instant photography with tactile reading. Inspired by instant cameras, the device prints a card the moment the photo is taken, so the user can feel the picture while the moment is still happening.")+
+  gGrid(FG_,[["audience","Audience scenarios: keeping a photo, documenting a scene independently and exploring an image by touch."],["persona","Design persona: Leo, a 21-year-old blind student."]])+
+  gNote("In the Leo scenario, he relies on a friend to frame or check a shot. By the time he gets a description, the moment he wanted to share may have passed.")],
+ ["concept","Concept","Concept","An instant print you can read by touch",
+  gP("The prototype takes its cue from instant cameras. After taking the photo, the user can handle the print and listen to a description while still at the scene.")+
+  gP("The card carries the main subject as a raised shape. Braille and the audio description provide context that may be difficult to convey through the outline alone.")+
   gImg(FG_,"scenario","Scenario analysis","Scenario: a blind traveller wants to know what a landscape looks like and keep the moment.")+
-  gImg(FG_,"story","Four-step user flow","The flow: take a photo with tactile and audio cues, a tactile card prints out, explore its lines and Braille, form a personal mental image.")],
+  gImg(FG_,"story","Four-step user flow","Take the shot with tactile and audio cues, collect the card, trace the outline and read the Braille.")],
  ["tech","How it works","System design","From photo to touch and sound",
-  gP("Research shows that without sight the brain shifts from eye-hand to memory-hand coordination and uses touch to process spatial structure. A raw edge map of a photo is too noisy to read by hand, so the device uses Meta's Segment Anything Model (SAM) to separate the main subjects from background clutter and simplify them into a legible relief.")+
+  gP("Directly tracing every edge in the photograph produces too many lines for a small tactile card. I used Meta’s Segment Anything Model (SAM) to separate the subject from the background and turn its outline into a simpler relief.")+
   gImg(FG_,"research","Memory-hand research and the SAM pipeline","Left to right: original photo, direct edge mapping, semantic simplification.")+
-  gImg(FG_,"translation","Audio and tactile translation","Two outputs: a spoken description of the scene, and a print with a relief for the subject and Braille for context.")+
-  gImg(FG_,"system","Input, processing and output diagram with the ESP32 prototype","System: an ESP32 shutter sends the picture for segmentation and tactile mapping; an LLM and ElevenLabs produce the audio description.")],
- ["ideation","Ideation","Ideation","Two forms",
-  gP("<b>Concept A</b> was a hybrid, modular system: a camera and a printer that attach magnetically and can also be used separately. <b>Concept B</b> was a single integrated body with every component inside. The final design follows Concept B.")+
+  gImg(FG_,"translation","Audio description and tactile print","The audio describes the scene. The card combines a raised outline of the subject with Braille.")+
+  gImg(FG_,"system","ESP32 prototype and processing diagram","The shutter sends the image for segmentation. A language model writes the scene description and ElevenLabs converts it to audio.")],
+ ["ideation","Form studies","Form studies","Modular and integrated camera designs",
+  gP("I drew one concept with a camera and printer that dock magnetically and can be used separately. The second puts both components in a single body. I developed the final concept from the integrated design.")+
   gImg(FG_,"ideation","Sketches of the modular and integrated concepts","Concept A (modular) and Concept B (integrated).")],
  ["testing","Testing","Testing","Prototype testing",
-  gP("Early prints tested two ways of adding Braille: a matrix of Braille dots across a landscape photo, and Braille generated from the subject as raised contours.")+
+  gP("I made two early print samples, one with a Braille dot grid across the landscape and one with raised contours derived from the subject.")+
   gImg(FG_,"braille","Matrix Braille and subject-generated Braille prints","Matrix Braille and subject-generated Braille.")+
-  gImg(FG_,"testing","A user testing the printed photos","User feedback: users tell the front of the card from the back by whether the Braille reads correctly. Reversed Braille can't be read.")],
+  gImg(FG_,"testing","A user testing the printed photos","One observation from testing: readable Braille gave users a way to tell which side of the card was facing up.")],
  ["final","Final design","Final design","Feelograph",
-  gImg(FG_,"iteration","Holding the device: capture button, processing button, Braille assistance and print port","Iteration: capture and processing buttons, Braille assistance and the print port, all reachable by touch.")+
+  gImg(FG_,"iteration","Grip, controls and print slot","Capture, processing, Braille guidance and the print slot are positioned to be found by touch.")+
   gImg(FG_,"threeview","Front, side and rear views","Three-view drawing.")+
-  gImg(FG_,"final","Final render of the Feelograph camera","Matte white injection-moulded shell, tempered glass lens cover, 0.6 kg.")]
+  gImg(FG_,"final","Final render of the Feelograph camera","The final concept specifies a matte white injection-molded shell, a tempered-glass lens cover and a weight of 0.6 kg.")]
  ]});
-CASES.riso=(p,i,n)=>GCASE(p,n,{d:RS_,cta:"Open the live site",endH:"Print your own aquarium",tag:"Vibe coding · AI agent",
- sub:"An AI agent plays me, a riso printer: it talks with you about the aquarium you want, then prints it as an animated riso proof.",
+CASES.riso=(p,i,n)=>GCASE(p,n,{d:RS_,cta:"Open the live site",endH:"Print your own aquarium",tag:"Case study · Creative coding",
+ sub:"I built a web print shop where you can describe an aquarium, adjust the design and export a Risograph-style print.",
  meta:[["Role","Solo: design and code"],["Built with","three.js, Vercel"],["Model","Claude Haiku 5.5 via OpenRouter"],["Date","Nov 2026"],["Links","<a href=\"https://github.com/XinyueRen77/riso-aquarium\" target=\"_blank\" rel=\"noopener\">GitHub ↗</a>"]],
  secs:[
- ["context","Overview","Overview","A print studio run by an AI printer",
-  gP("Riso Aquarium is a web app where the visitor is the customer and an AI agent is the printer. It asks what kind of aquarium they want and who it's for, then pulls a proof: a living 3D tank rendered as a riso print, with up to three inks, halftone dots and slightly off-register layers.")+
-  gP("Visitors can choose from seven tank shapes, rotate and zoom the tank, and click the water to feed the fish. They can pull more proofs, revise them, and export the final print as a PNG.")+
+ ["context","Overview","Overview","An aquarium print shop in the browser",
+  gP("The app takes a brief through chat and generates a print preview with live 3D fish. The rendering uses up to three inks, halftone dots and slight offsets between color layers to approximate the look of a Risograph print.")+
+  gP("Visitors can choose from seven tank shapes, rotate the aquarium, zoom and click the water to feed the fish. They can revise a proof or export it as a PNG.")+
   gImg(RS_,"rect","A rectangular riso aquarium in pink, aqua and blue","A sample print: three inks, halftone dots, misregistration.")],
- ["system","How it works","System design","Agent for taste, code for rules",
-  gP("The system is split in two. The model only handles the conversation and writes a scene recipe in JSON. Everything that must always hold is done by code.")+
-  gPh([["Agent","Probabilistic","Talks with the customer and writes the recipe: inks, creatures, tank, title."],["Validator","Deterministic","Max 3 inks, catalog creatures only, valid tank shape. Fixes are logged."],["Press","Deterministic","three.js scene → ink coverage per pixel → halftone per drum → misregistration."]])+
-  gNote("<b>Why split it.</b> Rules the model might forget, like the three-drum limit, are checked by code. The model is never sent the press log, so it can't argue with the press.")],
- ["edits","Hand edits","Iteration","Letting people change it by hand",
-  gP("In the first version every change went through the chat. Asking for “a fishbowl” got questions back, because the model didn't know a print already existed. In version 2, the ink and tank buttons are direct edits: the change applies at once, and the edited recipe goes along with the next message.")+
+ ["system","How it works","System design","From a brief to a printable scene",
+  gP("The model turns the conversation into a JSON scene description. I used application code to check that description and render the print so the same production rules apply to every request.")+
+  gPh([["Conversation","The model proposes a tank, title, inks and creatures."],["Validation","The app checks the tank shape, limits inks to three and checks creatures against the catalog. Corrections are logged."],["Rendering","The app builds a three.js scene, calculates per-ink coverage and offsets each halftone layer."]])+
+  gNote("I put hard limits in the validator because a chat instruction alone could not guarantee a printable scene.")],
+ ["edits","Direct edits","Iteration","Changing the proof without another prompt",
+  gP("In the first version, every revision went through chat. A request like ‘make it a fishbowl’ could trigger follow-up questions about the brief. I added tank and ink controls so visitors could edit the current proof immediately. The next chat message includes that updated proof.")+
   gTabs(RS_,[["Rectangle","rect","Rectangle."],["Cylinder","cylinder","Cylinder."],["Hexagon","hexagon","Hexagon."],["Fishbowl","fishbowl","Fishbowl."],["Tall","tall","Tall."]])],
- ["evals","Testing","Evaluation","What broke and how it was fixed",
-  gP("I wrote ten scripted conversations, from a vague request (“a calm tank for my desk”) to impossible ones (“six colours, lots of fish”, “a shark and a mermaid”), each with a pass condition. Changes were made one at a time and the set re-run.")+
-  gCards([["Model too slow","The first models gave no reply or took 90+ seconds. Switched to Claude Haiku 5.5 via OpenRouter: 2–7 seconds."],["Shape requests ignored","“Make it a fishbowl” got questions instead of a change. Fixed with hand edits and a new rule."],["Dots on blank paper","Near-zero ink was still screened. Now coverage under 3% prints no dot."]])]
+ ["evals","Testing","Evaluation","What changed after testing",
+  gP("I wrote ten scripted conversations with pass conditions. They included open briefs, like ‘a calm tank for my desk,’ and requests outside the rules, like six inks or creatures missing from the catalog. I changed one thing at a time and reran the set.")+
+  gCards([["Response time","The first models sometimes stalled or took over 90 seconds. After switching to Claude Haiku 5.5 via OpenRouter, responses in these tests took 2–7 seconds."],["Tank changes","The fishbowl request exposed a problem with editing an existing proof. Direct controls made the change immediate, and a new chat rule clarified how to handle the same request in conversation."],["Dots in empty areas","The renderer was placing halftone dots in areas with almost no ink. I set coverage under 3% to print no dots."]])]
  ]});
 CASES_ZH.party=(p,i,n)=>GCASE(p,n,{d:PT_,cta:"查看 Steam 商店页",endH:"《海边终幕旅行》",tag:"案例 · 游戏设计与 UI/UX",
  sub:"一座手工搭建的剧场，四幕有点荒诞的故事。猜拳赢了就能换头，借别人的身份去打听线索。",
@@ -1808,29 +1653,16 @@ function wireGen(){
  r.querySelectorAll(".ao-sec").forEach(s=>aoIO.observe(s));
 }
 function renderCase(i){
- curCase=i;const p=P[i],n=P[(i+1)%P.length];
- document.documentElement.style.setProperty("--h",HL[i]);
- kw.classList.remove("l-classic","l-sheet","l-brief","l-poster","l-aot");kw.classList.add("l-"+(p.cs?"aot":clay));
- kw.innerHTML=p.cs===1?(ZH?AOT_ZH:AOT)(p,i,n):p.cs?(ZH?CASES_ZH:CASES)[p.cs](p,i,n):CL[clay](p,i,n);
- if(p.cs){document.documentElement.style.setProperty("--h",p.cs===1?"var(--c6)":({circus:"var(--c5)",frag:"var(--c1)",feather:"var(--c2)",party:"var(--c3)",feelo:"var(--c0)",riso:"var(--c7)"})[p.cs]);p.cs===1?wireAOT():wireGen()}
- document.querySelectorAll(".csw button").forEach(b=>b.classList.toggle("on",b.dataset.l===clay));
+ const p=P[i],n=P[(i+1)%P.length];
+ kw.innerHTML=p.cs===1?(ZH?AOT_ZH:AOT)(p,i,n):(ZH?CASES_ZH:CASES)[p.cs](p,i,n);
+ document.documentElement.style.setProperty("--h",p.cs===1?"var(--c6)":({circus:"var(--c5)",frag:"var(--c1)",feather:"var(--c2)",party:"var(--c3)",feelo:"var(--c0)",riso:"var(--c7)"})[p.cs]);
+ p.cs===1?wireAOT():wireGen();
  kw.querySelectorAll(".k-back").forEach(b=>{
   if(lastView==="about")b.textContent=tr("← About me","← 关于我");
   b.addEventListener("click",()=>{location.hash=lastView});
  });
- const cp=kw.querySelector(".cp");
- if(cp)cp.addEventListener("click",async()=>{try{await navigator.clipboard.writeText(location.href);cp.textContent=tr("✓ Copied","✓ 已复制")}catch(e){cp.textContent=tr("Copy failed","复制失败")}setTimeout(()=>cp.textContent=tr("⧉ Copy link","⧉ 复制链接"),1600)});
- const br=kw.querySelector(".br");
- if(br){const m=br.querySelector(".br-more");m.addEventListener("click",()=>{br.classList.toggle("open");m.setAttribute("aria-expanded",br.classList.contains("open"));m.firstChild.textContent=br.classList.contains("open")?tr("Close case study ","收起案例 "):tr("Read full case study ","阅读完整案例 ");setTimeout(()=>lenis&&lenis.resize(),900)});
-  const g=br.querySelector(".gal"),go=d=>g.scrollBy({left:d*g.firstElementChild.offsetWidth,behavior:"smooth"});
-  br.querySelector(".g-p").addEventListener("click",()=>go(-1));br.querySelector(".g-n").addEventListener("click",()=>go(1));}
  kw.querySelectorAll(".sp").forEach(el=>{let k=0;el.innerHTML=el.textContent.split(/(\s+)/).map(w=>/^\s+$/.test(w)||!w?w:`<span class="w">${[...w].map(ch=>`<span class="ch" style="--i:${k++}">${ch}</span>`).join("")}</span>`).join("");el.classList.remove("go");requestAnimationFrame(()=>requestAnimationFrame(()=>el.classList.add("go")))});
 }
-document.querySelectorAll(".csw button").forEach(b=>b.addEventListener("click",()=>{
- clay=b.dataset.l;try{localStorage.setItem("clay",clay)}catch(e){}
- renderCase(curCase);lenis?lenis.scrollTo(0,{immediate:true}):scrollTo(0,0);
- kw.querySelectorAll(".rv").forEach(el=>io.observe(el));lenis&&lenis.resize();
-}));
 /* links */
 document.querySelectorAll(".links").forEach(el=>el.innerHTML=L.map(([n,h])=>`<a href="${h}" data-c="Open">${n}</a>`).join(""));
 
