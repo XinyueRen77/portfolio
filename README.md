@@ -92,3 +92,4 @@ Riso: `gCut` (one cut-out on a colour block) and `gShelf` (cut-outs side by side
 Home: Riso and Feelograph share one section, `ch:"side"` ("Beyond games").
 Loader (Block buddies): the italic letter swap pauses until the loader is done and the intro text no longer drops 6px while hidden, so the blocks land exactly where the highlights end up.
 Aotenjo screen map: `aoMap(z)` draws the redesigned screen hierarchy as a tree under the audit (leaf groups sit in a row). Built only from screens shown in the case; tags mark new and merged views.
+Launch prep: fonts (Geist, Instrument Serif italic; Latin + Latin Extended only, OFL) live in fonts/ with fonts/fonts.css, and Lenis in js/lenis.min.js, so the page loads no Google Fonts or unpkg (both unreliable in mainland China). The loader is always Block buddies; `?intro=<mode>` previews another, `?loaders` shows the old picker.

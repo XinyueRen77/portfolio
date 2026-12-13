@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Xinyue Ren portfolio</title>
 <meta name="description" content="Xinyue Ren’s game and UX design portfolio, featuring selected work, creative experiments, and an About page.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600&family=Instrument+Serif:ital@1&display=swap">
+<link rel="preload" href="fonts/Geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="fonts/fonts.css">
 <style>
 :root{--bg:#fff;--ink:#111;--mut:#8a8a8a;--acc:#2b4bff;--line:#e8e8e8;--e:cubic-bezier(.22,1,.36,1)}
 *{box-sizing:border-box;min-width:0}
@@ -802,7 +802,7 @@ html[lang=zh-CN] .ab h1{line-height:1.35;letter-spacing:-.01em}
 
 <div class="lang" role="group" aria-label="Language"><button data-lang="en" data-c="EN">EN</button><button data-lang="zh" data-c="中文">中文</button></div>
 
-<script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="js/lenis.min.js"></script>
 <script>
 {
 let LANG="en";try{LANG=localStorage.getItem("lang")||"en"}catch(e){}
@@ -960,7 +960,7 @@ function ldEnd(){
  ldTm.forEach(clearTimeout);ld.classList.add("drop");
  ldTm=[setTimeout(()=>document.querySelector(".d-intro")?.classList.add("go"),400),setTimeout(()=>ld.classList.add("done"),520)];
 }
-let introMode=new URLSearchParams(location.search).get("intro")||(()=>{try{return localStorage.getItem("intro")}catch(e){}})()||"print";
+let introMode=new URLSearchParams(location.search).get("intro")||"stack"; /* Block buddies is the loader; ?intro= still previews the others */
 const printPlates=[
  ["-8%","-3%","-5deg",950,"-1px","0px"],
  ["7%","-4%","4deg",1140,"1px","0px"],
@@ -1095,7 +1095,7 @@ function ldX(mode){
 const LD_MODES=[["print",tr("Photo","拍立得")],["sheet",tr("Sheet","印样")],["doors",tr("Doors","开门")],["flip",tr("Flipbook","翻页")],["type",tr("Type","字块")],["count",tr("Count","计数")],["mark",tr("Highlight","高亮")],["toro",tr("Toro walk","Toro 散步")],["jelly",tr("Jelly bar","果冻条")],["stack",tr("Block buddies","方块小队")]];
 const ldPick=document.createElement("div");ldPick.className="ldpick";ldPick.setAttribute("role","group");ldPick.setAttribute("aria-label",tr("Choose a loading screen","选择加载动画"));
 ldPick.innerHTML=`<span>${tr("Loader","加载页")}</span>`+LD_MODES.map(([m,n],i)=>`<button type="button" data-m="${m}" title="${n}" aria-pressed="${(introMode===m||(m==="flip"&&!LD_MODES.some(x=>x[0]===introMode)))}">${i+1} ${n}</button>`).join("");
-document.body.appendChild(ldPick);
+if(new URLSearchParams(location.search).has("loaders"))document.body.appendChild(ldPick); /* picker only with ?loaders */
 ldPick.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;e.stopPropagation();
  ldPick.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));ldReplay(b.dataset.m)});
 function ldReplay(m){
