@@ -539,57 +539,68 @@ body.v-about .sw{display:none}
 .film-print figcaption{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;padding:6px 3px;color:var(--film-ink);font-size:14px}
 .ao-wide img{display:block;border:9px solid var(--film-paper);border-bottom-width:23px;box-shadow:0 0 0 1px var(--film-edge)}
 #v-about .wrap{max-width:1190px}
-/* About: a short line, then a timeline of work and school as Morandi bars */
-.ab{padding:clamp(40px,6vw,80px) 0 clamp(80px,10vw,130px)}
-.ab-top{display:grid;grid-template-columns:200px minmax(0,1fr);gap:24px;align-items:baseline}
-.ab-k{margin:0;font-size:13px;font-weight:400;color:var(--mut)}
-.ab-text{margin:0;max-width:30ch;font-size:clamp(20px,2.1vw,26px);line-height:1.4;letter-spacing:-.015em;color:var(--film-ink)}
-.tl{margin-top:clamp(56px,8vw,100px)}
-.tl-hd{display:flex;justify-content:space-between;gap:16px;margin-bottom:14px}
-.tl-hd h2{margin:0;font-size:13px;font-weight:400;color:var(--mut)}
-.tl-hint{font-size:13px;color:var(--mut)}
-.tl-chart{position:relative;--lab:200px}
-.tl-yrs{display:grid;grid-template-columns:repeat(4,1fr);margin-left:var(--lab);border-bottom:1px solid var(--film-edge)}
-.tl-yrs span{padding:0 0 8px 8px;font-size:12px;color:var(--mut);font-variant-numeric:tabular-nums;border-left:1px solid var(--film-edge)}
-.tl-rows{list-style:none;margin:0;padding:0}
-.tl-rows li{display:grid;grid-template-columns:var(--lab) minmax(0,1fr);align-items:center;min-height:48px;border-bottom:1px solid var(--film-edge)}
-.tl-lab{font-size:14px;color:var(--film-ink);padding-right:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:color .25s}
-.tl-lab small{display:block;font-size:12px;color:var(--mut)}
-.tl-trk{position:relative;height:48px;background:repeating-linear-gradient(to right,transparent 0 calc(25% - 1px),var(--film-edge) calc(25% - 1px) 25%)}
-.tl-bar{position:absolute;top:14px;bottom:14px;left:calc(var(--a)/48*100%);width:calc((var(--b) - var(--a))/48*100%);background:var(--h);transform:scaleX(0);transform-origin:left;transition:transform .9s var(--e) var(--d),top .3s var(--e),bottom .3s var(--e),box-shadow .3s}
-.tl-bar.fi{-webkit-mask:linear-gradient(to right,transparent,#000 40%);mask:linear-gradient(to right,transparent,#000 40%)}
-.tl-bar.fo{-webkit-mask:linear-gradient(to right,#000 55%,transparent);mask:linear-gradient(to right,#000 55%,transparent)}
-.tl-bar.fi.fo{-webkit-mask:linear-gradient(to right,transparent,#000 25%,#000 70%,transparent);mask:linear-gradient(to right,transparent,#000 25%,#000 70%,transparent)}
-.tl-bar.ex::after{content:"";position:absolute;inset:0;left:calc(var(--n)*100%);background:#fff;opacity:.55}
-.tl.in .tl-bar{transform:none}
-.tl-rows li:hover .tl-bar,.tl-rows li.on .tl-bar,.tl-rows li:focus-visible .tl-bar{top:8px;bottom:8px;box-shadow:0 0 0 1px var(--film-ink)}
-.tl-rows li{cursor:pointer;outline:none}
-.tl-rows li:focus-visible .tl-lab{text-decoration:underline}
-.tl-rows.has-on li:not(.on) .tl-lab{color:var(--mut)}
-.tl-now{position:absolute;top:0;bottom:0;left:calc(var(--lab) + (100% - var(--lab))*var(--x));width:0;border-left:1px dashed var(--film-ink);pointer-events:none}
-.tl-now span{position:absolute;bottom:-22px;left:-14px;white-space:nowrap;font-size:12px;color:var(--film-ink);background:var(--bg);padding:0 4px}
-.tl-card{display:grid;grid-template-columns:var(--lab,200px) minmax(0,1fr) auto;gap:6px 24px;align-items:baseline;min-height:96px;margin-top:18px;padding:16px 0;border-top:3px solid var(--h,var(--film-edge));transition:border-color .3s}
-.tl-card>*{animation:abin .35s var(--e)}
-@keyframes abin{from{opacity:0;transform:translateY(5px)}}
-.tl-card h3{margin:0;font-size:16px;font-weight:500;color:var(--film-ink)}
-.tl-card .mt{color:var(--mut);font-size:14px}
-.tl-card p{grid-column:2;margin:0;max-width:62ch;line-height:1.5}
-.tl-card a{grid-column:3;grid-row:1;color:var(--film-ink);text-decoration:underline;text-decoration-color:#a799c6;text-underline-offset:4px;white-space:nowrap}
-.ab-idx{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px clamp(28px,4vw,56px);margin-top:clamp(56px,8vw,96px);padding-top:22px;border-top:1px solid var(--film-edge)}
-.ab-idx h2{margin:0 0 8px;font-size:13px;font-weight:400;color:var(--mut)}
-.ab-idx p{margin:0;line-height:1.6;color:var(--film-ink)}
-.ab-links{display:flex;flex-wrap:wrap;gap:0 16px}
-.ab-idx a{color:var(--film-ink);text-decoration:underline;text-decoration-color:#a799c6;text-underline-offset:4px}
-.ab-idx a:hover{text-decoration-color:var(--film-ink)}
-@media(max-width:760px){
- .ab-top{grid-template-columns:1fr;gap:12px}
- .tl-chart{--lab:0px}
- .tl-rows li{grid-template-columns:1fr;padding-top:10px}
- .tl-trk{height:34px}.tl-bar{top:9px;bottom:9px}
- .tl-rows li:hover .tl-bar,.tl-rows li.on .tl-bar{top:5px;bottom:5px}
- .tl-hint{display:none}
- .tl-card{grid-template-columns:1fr}.tl-card p,.tl-card a{grid-column:1;grid-row:auto}
- .ab-idx{grid-template-columns:1fr}
+/* About: statement + portrait, focus areas with proof, one-line experience, toolkit, outside-of-work tiles */
+.ab{padding:clamp(36px,6vw,80px) 0 clamp(70px,9vw,120px)}
+.ab-k{margin:0 0 18px;font-size:11px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:var(--mut)}
+html[lang=zh-CN] .ab-k{letter-spacing:.08em;font-size:12px}
+.ab-hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(240px,340px);gap:clamp(32px,6vw,90px);align-items:center}
+.ab h1{margin:0;max-width:18em;font-size:clamp(28px,3.4vw,44px);font-weight:500;line-height:1.14;letter-spacing:-.03em;color:var(--film-ink);text-wrap:balance}
+html[lang=zh-CN] .ab h1{line-height:1.35;letter-spacing:-.01em}
+.ab-sub{margin:22px 0 0;max-width:38em;font-size:16px;line-height:1.6;color:#4f4664}
+.ab-me{margin:0;position:relative;justify-self:end;width:100%}
+.ab-me img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;box-shadow:10px 10px 0 var(--c2)}
+.ab-sec{margin-top:clamp(64px,9vw,120px)}
+.ab-focus{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,3vw,36px)}
+.ab-focus a{display:flex;flex-direction:column;gap:10px;padding-top:16px;border-top:3px solid var(--h);color:var(--film-ink)}
+.ab-focus h3{margin:0;font-size:18px;font-weight:500;letter-spacing:-.01em}
+.ab-focus p{margin:0;flex:1;font-size:15px;line-height:1.55;color:#4f4664}
+.ab-focus span{font-size:14px;text-decoration:underline;text-decoration-color:transparent;text-underline-offset:4px;transition:text-decoration-color .25s}
+.ab-focus a:hover span{text-decoration-color:currentColor}
+.ab-two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(28px,5vw,72px)}
+.ab-list{list-style:none;margin:0;padding:0}
+.ab-list li{display:grid;grid-template-columns:72px minmax(0,1fr);gap:16px;padding:12px 0;border-top:1px solid var(--film-edge)}
+.ab-list li:last-child{border-bottom:1px solid var(--film-edge)}
+.ab-list>li>span{font-size:14px;color:var(--mut);font-variant-numeric:tabular-nums}
+.ab-list p{margin:0;color:var(--film-ink)}
+.ab-list i{font-style:normal;color:var(--mut)}
+.ab-kit{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:10px}
+.ab-kit li{display:flex;align-items:center;gap:10px;padding:6px 14px 6px 6px;background:#fff;box-shadow:0 0 0 1px var(--film-edge);font-size:14px;color:var(--film-ink);transition:transform .25s var(--e)}
+.ab-kit li:hover{transform:translateY(-3px)}
+.ab-kit b{display:grid;place-items:center;width:30px;height:30px;background:var(--h);font:italic 16px/1 "Instrument Serif",Georgia,serif}
+.ab-bento{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:minmax(150px,auto);gap:12px}
+.ab-bento>*{position:relative;display:flex;flex-direction:column;justify-content:space-between;gap:10px;margin:0;padding:18px;color:var(--film-ink);overflow:hidden}
+.ab-bento small{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#5d5470}
+.ab-bento b{font-weight:500;font-size:18px;line-height:1.3;letter-spacing:-.01em}
+.b-toro{grid-row:span 2;grid-column:span 2;background:var(--c3);cursor:pointer;min-height:320px}
+.b-toro img{position:absolute;right:4%;bottom:0;width:62%;height:auto;transform-origin:50% 100%;transition:transform .45s var(--e)}
+.b-toro:hover img{transform:rotate(-2deg) translateY(-2%)}
+.b-toro.hop img{animation:pmhop .55s cubic-bezier(.3,1.6,.5,1)}
+@keyframes pmhop{25%{transform:scale(1.05,.92)}55%{transform:translateY(-8%) scale(.97,1.04)}}
+.b-toro figcaption{position:relative;display:flex;flex-direction:column;gap:4px;max-width:45%}
+.b-toro figcaption span{font-size:14px;color:#5d5470}
+.b-pop{position:absolute;right:30%;top:22%;font:italic 26px/1 "Instrument Serif",Georgia,serif;opacity:0;pointer-events:none}
+.b-toro.hop .b-pop{animation:bpop .9s var(--e)}
+@keyframes bpop{0%{opacity:0;transform:translateY(10px)}25%{opacity:1}100%{opacity:0;transform:translateY(-40px)}}
+.b-cos{background:var(--c5)}.b-itch{background:var(--c1)}.b-photo{grid-column:span 1;background:var(--c4)}.b-links{background:#fff;box-shadow:inset 0 0 0 1px var(--film-edge)}
+.ab-bento a>span{position:absolute;top:16px;right:18px;transition:transform .3s var(--e)}
+.ab-bento a:hover>span{transform:translate(3px,-3px)}
+.ab-bento a{transition:transform .3s var(--e)}.ab-bento a:hover{transform:translateY(-3px)}
+.b-links p{margin:0;display:flex;flex-direction:column;gap:6px}
+.b-links a{color:var(--film-ink);text-decoration:underline;text-decoration-color:#a799c6;text-underline-offset:4px}
+.ab-end{margin-top:clamp(80px,11vw,150px);text-align:center}
+.ab-end p{margin:0 0 26px;font-size:clamp(32px,5.4vw,72px);font-weight:500;line-height:1.05;letter-spacing:-.045em;color:var(--film-ink)}
+.ab-end em{font-weight:400;letter-spacing:-.02em}
+.ab-btn{display:inline-flex;align-items:center;min-height:46px;padding:0 22px;background:var(--film-ink);color:#fff;font-size:15px;transition:transform .25s var(--e),background .25s}
+.ab-btn:hover{transform:translateY(-2px);background:#4a3c70}
+@media(max-width:860px){
+ .ab-hero{grid-template-columns:1fr;align-items:start}
+ .ab-me{max-width:360px}
+ .ab-focus,.ab-two{grid-template-columns:1fr}
+ .ab-bento{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:560px){
+ .ab-bento{grid-template-columns:1fr}
+ .b-toro{grid-column:auto;min-height:280px}
  body.v-about .lang{position:absolute;top:76px;bottom:auto;right:16px}
 }
 @media(max-width:420px){
@@ -650,24 +661,62 @@ body.v-about .sw{display:none}
     </header>
 
     <section class="ab" aria-labelledby="about-title">
-      <div class="ab-top">
-        <h1 id="about-title" class="ab-k" data-zh="关于我">About me</h1>
-        <p class="ab-text" data-zh="我做游戏，有时候也做点别的。平时拍照、打游戏、玩 cosplay，陪我家的猫 Toro。">I make games, and sometimes other things too. Off the clock I take photos, play games, cosplay, and hang out with my cat, Toro.</p>
-      </div>
-      <div class="tl" aria-labelledby="tl-h">
-        <div class="tl-hd"><h2 id="tl-h" data-zh="时间线">Timeline</h2><span class="tl-hint" data-zh="移到色条上看细节">Hover a bar for details</span></div>
-        <div class="tl-chart">
-          <div class="tl-yrs" aria-hidden="true"></div>
-          <ol class="tl-rows"></ol>
-          <div class="tl-now" aria-hidden="true"><span data-zh="现在">Now</span></div>
+      <div class="ab-hero">
+        <div class="ab-intro">
+          <p class="ab-k" data-zh="关于我">About me</p>
+          <h1 id="about-title" data-zh="我设计游戏里玩家会直接碰到的部分：菜单、HUD、新手引导，还有它们之间那些细小的反馈。">I design the parts of a game you touch: menus, HUDs, onboarding, and the small moments of feedback in between.</h1>
+          <p class="ab-sub" data-zh="本科在纽约大学 Tisch 学游戏设计，现在在伯克利读设计硕士。我喜欢把一个界面从 Figma 原型一路做进引擎里。">I studied game design at NYU Tisch and I’m now doing a Master of Design at UC Berkeley. I like taking an interface from a Figma prototype all the way into the engine.</p>
         </div>
-        <div class="tl-card" aria-live="polite"></div>
+        <figure class="ab-me"><img src="img/about/me.jpg" width="960" height="1200" alt="Xinyue Ren in a cap and glasses on a trail, red rocks behind her" data-zh-alt="任歆玥戴着帽子和眼镜站在步道上，身后是红色岩壁"></figure>
       </div>
-      <div class="ab-idx">
-        <section><h2 data-zh="工具">Tools</h2><p>Figma, Unity, Unreal, Blender, Illustrator, After Effects, C#, Python</p></section>
-        <section><h2 data-zh="其他地方">Elsewhere</h2><p class="ab-links"><a href="https://www.linkedin.com/in/xinyue-ren-18325a271/" target="_blank" rel="noopener">LinkedIn ↗</a><a href="https://xinyueren.itch.io/" target="_blank" rel="noopener">itch.io ↗</a><a href="https://github.com/XinyueRen77" target="_blank" rel="noopener">GitHub ↗</a><a href="https://rexidnyu.wixsite.com/cosplay-rxy" target="_blank" rel="noopener">Cosplay ↗</a></p></section>
-        <section><h2 data-zh="联系">Contact</h2><p><a class="ab-mail" href="mailto:Rexidnyu@gmail.com">Rexidnyu@gmail.com →</a></p></section>
-      </div>
+
+      <section class="ab-sec" aria-labelledby="ab-focus">
+        <h2 id="ab-focus" class="ab-k" data-zh="我关注的事">What I focus on</h2>
+        <div class="ab-focus">
+          <a href="#w-fragpunk" style="--h:var(--c1)"><h3 data-zh="游戏 UI 与 HUD">Game UI and HUDs</h3><p data-zh="在网易给《界外狂潮》做反作弊巡查、卡牌装饰和战斗 HUD，从 Figma 一直做到 UE4。在 Aotenjo 里重新安排了对局界面，让玩家出牌前就能看到预计得分。">Anti-cheat review, card customization and the combat HUD for FragPunk at NetEase, from Figma through UE4. In Aotenjo, a reworked table layout that shows the score before players commit.</p><span data-zh="《界外狂潮》、Aotenjo →">FragPunk, Aotenjo →</span></a>
+          <a href="#w-circus-mania" style="--h:var(--c5)"><h3 data-zh="新手引导与反馈">Onboarding and feedback</h3><p data-zh="在 Circus Mania 里，把一个模糊的总分拆成「欢乐、技巧、新奇」三个目标，引导出现在情境里，没有一个打断游戏的教学弹窗。">In Circus Mania, one vague score became three targets, Joy, Skill and Novelty, and guidance shows up in context with no blocking tutorial pop-ups.</p><span>Circus Mania →</span></a>
+          <a href="#w-party-at-the-shore" style="--h:var(--c3)"><h3 data-zh="叙事里的交互">Interaction in narrative</h3><p data-zh="在《海边终幕旅行》里设计对话选项、用石头剪刀布换身份的交互，还有一整套用毛毡、黏土和纸做的手工 UI。">Dialogue options, a rock-paper-scissors role swap, and a handmade UI kit of felt, clay and paper for And Then We Go Party At The Shore.</p><span data-zh="海边终幕旅行 →">Party At The Shore →</span></a>
+        </div>
+      </section>
+
+      <section class="ab-sec ab-two">
+        <div>
+          <h2 class="ab-k" data-zh="经历">Experience</h2>
+          <ol class="ab-list">
+            <li><span>2026</span><p><span data-zh="平面设计师">Graphic Designer</span> <i data-zh="·">at</i> NYU CREATE Lab</p></li>
+            <li><span>2025</span><p><span data-zh="UX 设计实习生，《界外狂潮》">UX Design Intern, FragPunk</span> <i data-zh="·">at</i> <span data-zh="网易游戏">NetEase Games</span></p></li>
+            <li><span>2024</span><p><span data-zh="市场活动实习生，《无畏契约》">Marketing Intern, VALORANT</span> <i data-zh="·">at</i> <span data-zh="拳头游戏">Riot Games</span></p></li>
+          </ol>
+        </div>
+        <div>
+          <h2 class="ab-k" data-zh="学习">Education</h2>
+          <ol class="ab-list">
+            <li><span data-zh="2027 届">2027</span><p><span data-zh="设计硕士（在读）">Master of Design (in progress)</span> <i data-zh="·">at</i> UC Berkeley</p></li>
+            <li><span>2026</span><p><span data-zh="游戏设计本科">BFA, Game Design</span> <i data-zh="·">at</i> NYU Tisch</p></li>
+          </ol>
+        </div>
+      </section>
+
+      <section class="ab-sec" aria-labelledby="ab-kit">
+        <h2 id="ab-kit" class="ab-k" data-zh="常用工具">Toolkit</h2>
+        <ul class="ab-kit"></ul>
+      </section>
+
+      <section class="ab-sec" aria-labelledby="ab-off">
+        <h2 id="ab-off" class="ab-k" data-zh="工作之外">Outside of work</h2>
+        <div class="ab-bento">
+          <figure class="b-toro"><img src="img/about/toro-cutout.png" width="768" height="768" alt="Toro, my silver-beige cat" data-zh-alt="我家的猫 Toro" loading="lazy"><figcaption><b>Toro</b><span data-zh="我家的猫，点一下打个招呼">My cat. Tap to say hi.</span></figcaption><i class="b-pop" aria-hidden="true"></i></figure>
+          <a class="b-cos" href="https://rexidnyu.wixsite.com/cosplay-rxy" target="_blank" rel="noopener"><small>Cosplay</small><b data-zh="服装和拍摄作品">Costumes and shoots</b><span>↗</span></a>
+          <a class="b-itch" href="https://xinyueren.itch.io/" target="_blank" rel="noopener"><small>itch.io</small><b data-zh="可以玩的小游戏">Small games you can play</b><span>↗</span></a>
+          <div class="b-photo"><small data-zh="拍照">Photos</small><b data-zh="不做设计的时候就在拍照、打游戏。">When I’m not designing, I’m taking photos or playing games.</b></div>
+          <div class="b-links"><small data-zh="其他地方">Elsewhere</small><p><a href="https://www.linkedin.com/in/xinyue-ren-18325a271/" target="_blank" rel="noopener">LinkedIn ↗</a><a href="https://github.com/XinyueRen77" target="_blank" rel="noopener">GitHub ↗</a></p></div>
+        </div>
+      </section>
+
+      <section class="ab-end">
+        <p data-zh="一起做点&lt;em&gt;好玩的&lt;/em&gt;东西吧 →">Let’s make something <em>fun to play</em> →</p>
+        <a class="ab-btn" href="mailto:Rexidnyu@gmail.com" data-zh="给我发邮件">Email me</a>
+      </section>
     </section>
   </div>
 </main>
@@ -1795,33 +1844,10 @@ let lenis=null;
 try{if(!still&&window.Lenis){lenis=new Lenis({duration:1.15,smoothWheel:true});const raf=t=>{lenis.raf(t);requestAnimationFrame(raf)};requestAnimationFrame(raf)}}catch(e){lenis=null}
 document.querySelectorAll("[data-to]").forEach(b=>b.addEventListener("click",()=>{const t=document.querySelector(b.dataset.to);lenis?lenis.scrollTo(t,{offset:-20}):t.scrollIntoView({behavior:"smooth"})}));
 
-/* ---- About: timeline. Months counted from Jan 2024 (0) to Dec 2027 (47). ---- */
-const TL_NOW=35.4; /* Dec 2026 */
-const TL=[
- {h:"var(--c3)",a:24,b:29,t:"NYU CREATE Lab",s:tr("Graphic Designer","平面设计师"),m:tr("Jan–May 2026","2026 年 1–5 月"),p:tr("Designed avatar UI and interface components for a WebXR platform where students run STEM experiments and reflect on what they tried.","给一个用 WebXR 做的 STEM 学习平台设计头像界面和组件，让学生能在里面做实验、回顾过程。")},
- {h:"var(--c1)",a:16,b:20,t:tr("NetEase Games","网易游戏"),s:tr("FragPunk · UX Design Intern","《界外狂潮》UX 设计实习生"),m:tr("May–Aug 2025","2025 年 5–8 月"),p:tr("Designed interactions for anti-cheat review, card customization, the combat HUD, and live events, from Figma prototypes through implementation in UE4.","做了反作弊巡查、卡牌装饰、战斗 HUD 和运营活动的交互设计，从 Figma 原型做到 UE4 里的界面。"),a2:["#w-fragpunk",tr("Case study →","看案例 →")]},
- {h:"var(--c5)",a:4,b:8,t:tr("Riot Games","拳头游戏"),s:tr("VALORANT · Marketing Intern","《无畏契约》市场活动实习生"),m:tr("May–Aug 2024","2024 年 5–8 月"),p:tr("Helped adapt VALORANT content for players in China and worked on tournament campaigns and interactive web projects.","参与《无畏契约》在中国的内容本地化、赛事推广和互动网页项目。")},
- {h:"var(--c4)",a:24,b:48,fi:1,fo:1,ex:1,t:"UC Berkeley",s:tr("Master of Design","设计硕士"),m:tr("Expected 2027","预计 2027 年毕业"),p:tr("In progress.","在读。")},
- {h:"var(--c0)",a:0,b:36,fi:1,fo:1,t:"NYU Tisch",s:tr("BFA, Game Design","游戏设计本科"),m:"2026",p:tr("Graduated in 2026.","2026 年毕业。")}
-];
-const tlRows=document.querySelector(".tl-rows"),tlCard=document.querySelector(".tl-card"),tlEl=document.querySelector(".tl");
-document.querySelector(".tl-yrs").innerHTML=[2024,2025,2026,2027].map(y=>`<span>${y}</span>`).join("");
-document.querySelector(".tl-now").style.setProperty("--x",TL_NOW/48);
-tlRows.innerHTML=TL.map((r,i)=>`<li tabindex="0" data-i="${i}" aria-label="${r.t}, ${r.s}, ${r.m}"><span class="tl-lab">${r.t}<small>${r.s}</small></span><span class="tl-trk"><i class="tl-bar${r.fi?" fi":""}${r.fo?" fo":""}${r.ex?" ex":""}" style="--h:${r.h};--a:${r.a};--b:${r.b};--d:${i*110}ms;--n:${r.ex?((TL_NOW-r.a)/(r.b-r.a)).toFixed(3):1}"></i></span></li>`).join("");
-let tlOn=-1;
-function tlShow(i){
- if(i===tlOn)return;tlOn=i;
- tlRows.classList.toggle("has-on",i>=0);
- tlRows.querySelectorAll("li").forEach(li=>li.classList.toggle("on",+li.dataset.i===i));
- if(i<0){tlCard.style.removeProperty("--h");tlCard.innerHTML=`<span class="mt">${tr("Work and school, 2024–2027.","2024–2027 年的工作和学习。")}</span>`;return}
- const r=TL[i];tlCard.style.setProperty("--h",r.h);
- tlCard.innerHTML=`<h3>${r.t}</h3><span class="mt">${r.s} · ${r.m}</span>${r.a2?`<a href="${r.a2[0]}">${r.a2[1]}</a>`:""}<p>${r.p}</p>`;
-}
-tlShow(-1);
-tlRows.querySelectorAll("li").forEach(li=>{const i=+li.dataset.i;["mouseenter","focus","click"].forEach(ev=>li.addEventListener(ev,()=>tlShow(i)))});
-tlRows.addEventListener("mouseleave",()=>{if(!tlRows.contains(document.activeElement))tlShow(-1)});
-tlRows.addEventListener("focusout",e=>{if(!tlRows.contains(e.relatedTarget))tlShow(-1)});
-new IntersectionObserver((es,o)=>es.forEach(e=>{if(e.isIntersecting){tlEl.classList.add("in");o.disconnect()}}),{threshold:.3}).observe(tlEl);
+/* ---- About: toolkit chips and Toro tile ---- */
+document.querySelector(".ab-kit").innerHTML=[["Figma","Fi"],["Unity","Un"],["Unreal","Ue"],["Blender","Bl"],["Illustrator","Ai"],["After Effects","Ae"],["C#","C#"],["Python","Py"]].map(([n,g],i)=>`<li><b style="--h:var(--c${i%8})" aria-hidden="true">${g}</b>${n}</li>`).join("");
+const bToro=document.querySelector(".b-toro"),bPop=bToro.querySelector(".b-pop");let bPets=0;
+bToro.addEventListener("click",()=>{bPop.textContent=["purr","mrrp","♡","mew"][bPets++%4];bToro.classList.remove("hop");void bToro.offsetWidth;bToro.classList.add("hop")});
 
 /* ---- reveal ---- */
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.12});
