@@ -40,7 +40,7 @@ Everything lives in one file: CSS at the top, markup, then one big `<script>`.
 | Scroll "fly-in" intro (thumbnails on a curved strip fly into the card grid; inspired by joshuabaker.com) | `function flyBuild`, `function flyTick` |
 | Loader (illustrated instant camera and three-ink print by default; use `?intro=flipbook`, `?intro=sheet` or `?intro=doors` to preview the other variants) | `function loader`, `ldEnd` |
 | Routing | hash: `#marker` = index, `#about` = About, `#w-<slug>` = a case page (slug = `u` field) |
-| About page (text only: one big sentence with numbered highlights; hover/tap shows a side note, sticky at the bottom on phones; then an Experience / Education / Tools / Elsewhere index) | markup `class="ab"`, styles `.ab-*`, script `AB_N` (notes), `AB_S`/`AB_W` (sentence, EN and ZH), `abRows` |
+| About page (one short line, then a 2024–2027 timeline of work and school as Morandi bars with a "Now" line; hover/tap a row for details; then Tools / Elsewhere / Contact) | markup `class="ab"`, styles `.ab-*` `.tl-*`, script `TL` (rows, months from Jan 2024), `tlShow` |
 | Aotenjo case (custom code) | `function AOT`, `AOT_ZH`, `wireAOT` |
 | Generic case template | `function GCASE(p, n, o)` and helpers `gP gH gUL gImg gGrid gBA gTabs gCards gOpts gNote gLoop gPh` |
 | Case registry | `const CASES={…}` (circus, frag, …) then `CASES.feather=`, `CASES.party=`, `CASES.feelo=`, `CASES.riso=`; Chinese versions in `CASES_ZH` |

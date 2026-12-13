@@ -249,6 +249,43 @@ body.v-marker,body.v-case{--acc:var(--c3);--bg:#ffffff}
 .ld[data-intro="print"].drop .fr>*{transform:translateY(-16%);opacity:0}
 .ld[data-intro="sheet"].drop .fr>*{transform:scale(1.12);opacity:0}
 .ld[data-intro="doors"].drop .fr>*{transform:translateY(-8%) scale(1.04);opacity:0}
+/* Extra loader studies, full screen: type, count, mark */
+.ld[data-intro=type] .bx,.ld[data-intro=count] .bx,.ld[data-intro=mark] .bx{display:none}
+.ld-x{position:absolute;inset:0;display:grid;place-items:center}
+.ld-type .w{display:flex;flex-wrap:wrap;justify-content:center;gap:0 .02em;font-size:clamp(52px,10vw,140px);font-weight:500;letter-spacing:-.05em;line-height:1;color:var(--film-ink,#362a54)}
+.ld-type .c{position:relative;display:inline-block;min-width:.28em}
+.ld-type .c b{font-weight:inherit;display:inline-block;opacity:0;transform:translateY(.15em);transition:opacity .3s var(--e) var(--r),transform .5s var(--e) var(--r)}
+.ld-type .c::after{content:"";position:absolute;left:.02em;right:.02em;top:.12em;bottom:.08em;background:var(--h);transform:scale(0);transition:transform .45s cubic-bezier(.34,1.56,.64,1) var(--p)}
+.ld-type.s1 .c::after{transform:none}
+.ld-type.s2 .c::after{transform:scaleY(0);transform-origin:top;transition:transform .4s var(--e) var(--r)}
+.ld-type.s2 .c b{opacity:1;transform:none}
+.ld-type small{position:absolute;left:50%;top:calc(50% + clamp(50px,7vw,100px));transform:translateX(-50%);font-size:13px;color:var(--mut);opacity:0;transition:opacity .4s}
+.ld-type.s3 small{opacity:1}
+.ld.drop .ld-type .c b{opacity:0;transform:translateY(-.3em);transition-delay:calc(var(--i)*25ms)}
+.ld.drop .ld-type small{opacity:0}
+.ld[data-intro=count].drop{background:transparent}
+.ld-count{place-items:stretch}
+.ld-count .cols{position:absolute;inset:0;display:grid;grid-template-columns:repeat(8,1fr)}
+.ld-count .cols i{align-self:end;height:calc(var(--v,0)*100%);background:var(--h);transition:transform .6s cubic-bezier(.7,0,.3,1) calc(var(--i)*45ms)}
+.ld-count .num{position:absolute;left:clamp(16px,4vw,48px);bottom:clamp(10px,3vw,30px);font-size:clamp(90px,17vw,240px);font-weight:500;letter-spacing:-.06em;line-height:.8;font-variant-numeric:tabular-nums;color:var(--film-ink,#362a54);mix-blend-mode:multiply}
+.ld-count .nm{position:absolute;left:clamp(16px,4vw,48px);top:clamp(16px,3vw,30px);font-size:13px;color:var(--film-ink,#362a54)}
+.ld.drop .ld-count .cols i{transform:translateY(-101%)}
+.ld.drop .ld-count .num,.ld.drop .ld-count .nm{opacity:0;transition:opacity .2s}
+.ld-mark{align-content:center;gap:6px}
+.ld-mark span{justify-self:center;padding:0 .14em;font-size:clamp(30px,5vw,64px);letter-spacing:-.035em;line-height:1.15;color:var(--film-ink,#362a54);background:linear-gradient(var(--h),var(--h)) 0 85%/0 38% no-repeat;opacity:0;transform:translateY(8px);transition:opacity .35s var(--e) var(--t),transform .5s var(--e) var(--t),background-size .55s var(--e) calc(var(--t) + .25s)}
+.ld-mark span:first-child{font:italic clamp(44px,8vw,104px)/1 "Instrument Serif",Georgia,serif}
+html[lang=zh-CN] .ld-mark span:first-child{font:500 clamp(40px,7vw,90px)/1.1 inherit;font-family:inherit}
+.ld-mark.go span{opacity:1;transform:none;background-size:100% 38%}
+.ld.drop .ld-mark span{background-position:100% 85%;background-size:0 38%;opacity:0;transition:background-size .35s var(--e),background-position 0s,opacity .3s .15s}
+/* temporary loader picker on the index */
+.ldpick{position:fixed;left:16px;top:50%;transform:translateY(-50%);z-index:61;display:flex;flex-direction:column;align-items:stretch;gap:2px;padding:4px;background:#fff;box-shadow:0 0 0 1px var(--line),0 8px 24px #0000000f;font-size:12px}
+.ldpick span{padding:6px 8px;color:var(--mut)}
+.ldpick button{min-height:30px;padding:0 10px;color:var(--ink);text-align:left}
+.ldpick button:hover{background:#f3f0f7}
+.ldpick button[aria-pressed=true]{background:var(--c3)}
+body:not(.v-marker) .ldpick{display:none}
+@media(max-width:700px){.ldpick{top:auto;bottom:64px;left:8px;right:8px;transform:none;flex-direction:row;overflow-x:auto}.ldpick button{flex:none}}
+
 @media(max-width:760px){.d-main{grid-template-columns:1fr;grid-template-areas:"in" "pv" "toc";padding-top:8vh}.pvw{position:static;margin-top:36px}.toc{margin-top:20px}}
 /* ===== case study ===== */
 body.v-case .sw{opacity:0;pointer-events:none}
@@ -453,53 +490,57 @@ body.v-about .sw{display:none}
 .film-print figcaption{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;padding:6px 3px;color:var(--film-ink);font-size:14px}
 .ao-wide img{display:block;border:9px solid var(--film-paper);border-bottom-width:23px;box-shadow:0 0 0 1px var(--film-edge)}
 #v-about .wrap{max-width:1190px}
-/* About: one sentence with footnoted highlights, a side note that changes, then a plain index */
-.ab{padding:clamp(40px,7vw,90px) 0 clamp(80px,10vw,130px)}
-.ab-k{margin:0 0 clamp(20px,3vw,34px);font-size:13px;font-weight:400;color:var(--mut)}
-.ab-top{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:clamp(28px,5vw,72px);align-items:start}
-.ab-text{margin:0;font-size:clamp(28px,3.6vw,50px);line-height:1.22;letter-spacing:-.03em;color:var(--film-ink);text-wrap:pretty}
-html[lang=zh-CN] .ab-text{letter-spacing:-.02em;line-height:1.4}
-.ab-text em{letter-spacing:-.01em}
-.ab-hl{padding:0 .1em;cursor:pointer;background:linear-gradient(var(--h),var(--h)) 0 100%/100% .36em no-repeat;box-decoration-break:clone;-webkit-box-decoration-break:clone;transition:background-size .35s var(--e)}
-.ab-hl sup{font-size:.36em;font-weight:500;margin-left:.12em;vertical-align:.95em;color:var(--mut);font-variant-numeric:tabular-nums}
-.ab-hl:hover,.ab-hl:focus-visible,.ab-hl.on{background-size:100% 100%}
-.ab-hl:focus-visible{outline:2px solid var(--film-ink);outline-offset:2px}
-.ab-text.dim .ab-plain{color:#a49cb3}
-.ab-plain{transition:color .4s}
-.ab-note{position:sticky;top:100px;min-height:180px;padding:18px 20px 20px;border-top:4px solid var(--h,var(--film-edge));background:#fff;box-shadow:0 0 0 1px var(--film-edge);transition:border-color .3s}
-.ab-note>*{animation:abin .35s var(--e)}
-@keyframes abin{from{opacity:0;transform:translateY(6px)}}
-.ab-note .no{font-size:12px;color:var(--mut);font-variant-numeric:tabular-nums}
-.ab-note h3{margin:6px 0 2px;font-size:19px;font-weight:500;letter-spacing:-.015em;color:var(--film-ink)}
-.ab-note .mt{margin:0 0 10px;font-size:14px;color:var(--mut)}
-.ab-note p{margin:0;line-height:1.5}
-.ab-note a{display:inline-flex;align-items:center;min-height:36px;margin-top:8px;color:var(--film-ink);text-decoration:underline;text-decoration-color:#a799c6;text-underline-offset:4px}
-.ab-note .hint{color:var(--mut)}
-.ab-idx{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(30px,4vw,56px) clamp(28px,5vw,72px);margin-top:clamp(70px,10vw,130px);padding-top:28px;border-top:1px solid var(--film-edge)}
-.ab-idx h2{margin:0 0 10px;font-size:13px;font-weight:400;color:var(--mut)}
-.ab-rows{list-style:none;margin:0;padding:0}
-.ab-rows li{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;padding:12px 0;border-bottom:1px solid var(--film-edge)}
-.ab-rows li::before{content:"";position:absolute;left:0;top:-1px;height:2px;width:100%;background:var(--h);transform:scaleX(0);transform-origin:left;transition:transform .45s var(--e)}
-.ab-rows li:hover::before,.ab-rows li.on::before{transform:none}
-.ab-rows b{font-weight:500;color:var(--film-ink)}
-.ab-rows span{color:var(--mut);font-size:14px;font-variant-numeric:tabular-nums;text-align:right}
-.ab-rows small{grid-column:1/-1;color:var(--mut);font-size:14px}
-.ab-links a{display:contents;color:inherit}
-.ab-links li{cursor:pointer}
-.ab-tools{margin:0;padding:12px 0;border-bottom:1px solid var(--film-edge);line-height:1.6;color:var(--film-ink)}
-.ab-hi{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 18px;margin-top:clamp(60px,8vw,110px);font-size:clamp(28px,4.6vw,64px);letter-spacing:-.035em;color:var(--film-ink)}
-.ab-hi span{font:italic 1em/1 "Instrument Serif",Georgia,serif}
-html[lang=zh-CN] .ab-hi span{font-family:inherit;font-style:normal}
-.ab-hi b{font-weight:400;background:linear-gradient(var(--c3),var(--c3)) 0 100%/0 .32em no-repeat;transition:background-size .45s var(--e)}
-.ab-hi i{font-style:normal;transition:transform .35s var(--e)}
-.ab-hi:hover b{background-size:100% .32em}.ab-hi:hover i{transform:translateX(8px)}
-@media(max-width:860px){
- .ab-top{grid-template-columns:1fr}
- .ab-note{top:auto;bottom:12px;min-height:0;box-shadow:0 0 0 1px var(--film-edge),0 10px 30px #362a5418}
+/* About: a short line, then a timeline of work and school as Morandi bars */
+.ab{padding:clamp(40px,6vw,80px) 0 clamp(80px,10vw,130px)}
+.ab-top{display:grid;grid-template-columns:200px minmax(0,1fr);gap:24px;align-items:baseline}
+.ab-k{margin:0;font-size:13px;font-weight:400;color:var(--mut)}
+.ab-text{margin:0;max-width:30ch;font-size:clamp(20px,2.1vw,26px);line-height:1.4;letter-spacing:-.015em;color:var(--film-ink)}
+.tl{margin-top:clamp(56px,8vw,100px)}
+.tl-hd{display:flex;justify-content:space-between;gap:16px;margin-bottom:14px}
+.tl-hd h2{margin:0;font-size:13px;font-weight:400;color:var(--mut)}
+.tl-hint{font-size:13px;color:var(--mut)}
+.tl-chart{position:relative;--lab:200px}
+.tl-yrs{display:grid;grid-template-columns:repeat(4,1fr);margin-left:var(--lab);border-bottom:1px solid var(--film-edge)}
+.tl-yrs span{padding:0 0 8px 8px;font-size:12px;color:var(--mut);font-variant-numeric:tabular-nums;border-left:1px solid var(--film-edge)}
+.tl-rows{list-style:none;margin:0;padding:0}
+.tl-rows li{display:grid;grid-template-columns:var(--lab) minmax(0,1fr);align-items:center;min-height:48px;border-bottom:1px solid var(--film-edge)}
+.tl-lab{font-size:14px;color:var(--film-ink);padding-right:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:color .25s}
+.tl-lab small{display:block;font-size:12px;color:var(--mut)}
+.tl-trk{position:relative;height:48px;background:repeating-linear-gradient(to right,transparent 0 calc(25% - 1px),var(--film-edge) calc(25% - 1px) 25%)}
+.tl-bar{position:absolute;top:14px;bottom:14px;left:calc(var(--a)/48*100%);width:calc((var(--b) - var(--a))/48*100%);background:var(--h);transform:scaleX(0);transform-origin:left;transition:transform .9s var(--e) var(--d),top .3s var(--e),bottom .3s var(--e),box-shadow .3s}
+.tl-bar.fi{-webkit-mask:linear-gradient(to right,transparent,#000 40%);mask:linear-gradient(to right,transparent,#000 40%)}
+.tl-bar.fo{-webkit-mask:linear-gradient(to right,#000 55%,transparent);mask:linear-gradient(to right,#000 55%,transparent)}
+.tl-bar.fi.fo{-webkit-mask:linear-gradient(to right,transparent,#000 25%,#000 70%,transparent);mask:linear-gradient(to right,transparent,#000 25%,#000 70%,transparent)}
+.tl-bar.ex::after{content:"";position:absolute;inset:0;left:calc(var(--n)*100%);background:#fff;opacity:.55}
+.tl.in .tl-bar{transform:none}
+.tl-rows li:hover .tl-bar,.tl-rows li.on .tl-bar,.tl-rows li:focus-visible .tl-bar{top:8px;bottom:8px;box-shadow:0 0 0 1px var(--film-ink)}
+.tl-rows li{cursor:pointer;outline:none}
+.tl-rows li:focus-visible .tl-lab{text-decoration:underline}
+.tl-rows.has-on li:not(.on) .tl-lab{color:var(--mut)}
+.tl-now{position:absolute;top:0;bottom:0;left:calc(var(--lab) + (100% - var(--lab))*var(--x));width:0;border-left:1px dashed var(--film-ink);pointer-events:none}
+.tl-now span{position:absolute;bottom:-22px;left:-14px;white-space:nowrap;font-size:12px;color:var(--film-ink);background:var(--bg);padding:0 4px}
+.tl-card{display:grid;grid-template-columns:var(--lab,200px) minmax(0,1fr) auto;gap:6px 24px;align-items:baseline;min-height:96px;margin-top:18px;padding:16px 0;border-top:3px solid var(--h,var(--film-edge));transition:border-color .3s}
+.tl-card>*{animation:abin .35s var(--e)}
+@keyframes abin{from{opacity:0;transform:translateY(5px)}}
+.tl-card h3{margin:0;font-size:16px;font-weight:500;color:var(--film-ink)}
+.tl-card .mt{color:var(--mut);font-size:14px}
+.tl-card p{grid-column:2;margin:0;max-width:62ch;line-height:1.5}
+.tl-card a{grid-column:3;grid-row:1;color:var(--film-ink);text-decoration:underline;text-decoration-color:#a799c6;text-underline-offset:4px;white-space:nowrap}
+.ab-idx{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px clamp(28px,4vw,56px);margin-top:clamp(56px,8vw,96px);padding-top:22px;border-top:1px solid var(--film-edge)}
+.ab-idx h2{margin:0 0 8px;font-size:13px;font-weight:400;color:var(--mut)}
+.ab-idx p{margin:0;line-height:1.6;color:var(--film-ink)}
+.ab-links{display:flex;flex-wrap:wrap;gap:0 16px}
+.ab-idx a{color:var(--film-ink);text-decoration:underline;text-decoration-color:#a799c6;text-underline-offset:4px}
+.ab-idx a:hover{text-decoration-color:var(--film-ink)}
+@media(max-width:760px){
+ .ab-top{grid-template-columns:1fr;gap:12px}
+ .tl-chart{--lab:0px}
+ .tl-rows li{grid-template-columns:1fr;padding-top:10px}
+ .tl-trk{height:34px}.tl-bar{top:9px;bottom:9px}
+ .tl-rows li:hover .tl-bar,.tl-rows li.on .tl-bar{top:5px;bottom:5px}
+ .tl-hint{display:none}
+ .tl-card{grid-template-columns:1fr}.tl-card p,.tl-card a{grid-column:1;grid-row:auto}
  .ab-idx{grid-template-columns:1fr}
-}
-@media(max-width:560px){
- .ab-hi b{font-size:.55em;word-break:break-all}
  body.v-about .lang{position:absolute;top:76px;bottom:auto;right:16px}
 }
 @media(max-width:420px){
@@ -560,18 +601,24 @@ html[lang=zh-CN] .ab-hi span{font-family:inherit;font-style:normal}
     </header>
 
     <section class="ab" aria-labelledby="about-title">
-      <h1 id="about-title" class="ab-k" data-zh="关于我">About me</h1>
       <div class="ab-top">
-        <p class="ab-text"></p>
-        <aside class="ab-note" aria-live="polite"></aside>
+        <h1 id="about-title" class="ab-k" data-zh="关于我">About me</h1>
+        <p class="ab-text" data-zh="我做游戏，有时候也做点别的。平时拍照、打游戏、玩 cosplay，陪我家的猫 Toro。">I make games, and sometimes other things too. Off the clock I take photos, play games, cosplay, and hang out with my cat, Toro.</p>
+      </div>
+      <div class="tl" aria-labelledby="tl-h">
+        <div class="tl-hd"><h2 id="tl-h" data-zh="时间线">Timeline</h2><span class="tl-hint" data-zh="移到色条上看细节">Hover a bar for details</span></div>
+        <div class="tl-chart">
+          <div class="tl-yrs" aria-hidden="true"></div>
+          <ol class="tl-rows"></ol>
+          <div class="tl-now" aria-hidden="true"><span data-zh="现在">Now</span></div>
+        </div>
+        <div class="tl-card" aria-live="polite"></div>
       </div>
       <div class="ab-idx">
-        <section><h2 data-zh="经历">Experience</h2><ol class="ab-rows" data-rows="exp"></ol></section>
-        <section><h2 data-zh="学习">Education</h2><ol class="ab-rows" data-rows="edu"></ol></section>
-        <section><h2 data-zh="工具">Tools</h2><p class="ab-tools">Figma, Unity, Unreal, Blender, Illustrator, After Effects, C#, Python</p></section>
-        <section><h2 data-zh="其他地方">Elsewhere</h2><ul class="ab-rows ab-links" data-rows="links"></ul></section>
+        <section><h2 data-zh="工具">Tools</h2><p>Figma, Unity, Unreal, Blender, Illustrator, After Effects, C#, Python</p></section>
+        <section><h2 data-zh="其他地方">Elsewhere</h2><p class="ab-links"><a href="https://www.linkedin.com/in/xinyue-ren-18325a271/" target="_blank" rel="noopener">LinkedIn ↗</a><a href="https://xinyueren.itch.io/" target="_blank" rel="noopener">itch.io ↗</a><a href="https://github.com/XinyueRen77" target="_blank" rel="noopener">GitHub ↗</a><a href="https://rexidnyu.wixsite.com/cosplay-rxy" target="_blank" rel="noopener">Cosplay ↗</a></p></section>
+        <section><h2 data-zh="联系">Contact</h2><p><a class="ab-mail" href="mailto:Rexidnyu@gmail.com">Rexidnyu@gmail.com →</a></p></section>
       </div>
-      <a class="ab-hi" href="mailto:Rexidnyu@gmail.com"><span data-zh="打个招呼">Say hi</span><b>Rexidnyu@gmail.com</b><i aria-hidden="true">→</i></a>
     </section>
   </div>
 </main>
@@ -717,10 +764,9 @@ let ldT=0,ldTm=[];
 function ldEnd(){
  if(ld.classList.contains("drop"))return;
  ldTm.forEach(clearTimeout);ld.classList.add("drop");
- setTimeout(()=>document.querySelector(".d-intro")?.classList.add("go"),400);
- setTimeout(()=>ld.classList.add("done"),520);
+ ldTm=[setTimeout(()=>document.querySelector(".d-intro")?.classList.add("go"),400),setTimeout(()=>ld.classList.add("done"),520)];
 }
-const introMode=new URLSearchParams(location.search).get("intro")||"print";
+let introMode=new URLSearchParams(location.search).get("intro")||(()=>{try{return localStorage.getItem("intro")}catch(e){}})()||"print";
 const printPlates=[
  ["-8%","-3%","-5deg",950,"-1px","0px"],
  ["7%","-4%","4deg",1140,"1px","0px"],
@@ -800,12 +846,57 @@ function loaderStudy(mode){
   `<i style="--h:var(--c${[3,5,6][i]});--delay:${230+i*280}ms">${cover(slug)}</i>`
  ).join("")}</div>`;
 }
+
+/* three full-screen studies */
+function ldX(mode){
+ ld.querySelector(".ld-x")?.remove();
+ const x=document.createElement("div");x.className="ld-x ld-"+mode;ld.appendChild(x);
+ if(mode==="type"){
+  const word=tr("Xinyue Ren","任歆玥");let k=0;
+  x.innerHTML=`<div class="w">${[...word].map((c,i)=>c===" "?`<span class="c" style="min-width:.3em"></span>`:`<span class="c" style="--h:${HL[(k++)*3%8]};--i:${i};--p:${i*55}ms;--r:${i*45}ms"><b>${c}</b></span>`).join("")}</div><small>${tr("Game & UX designer · Portfolio","游戏 & UX 设计师 · 作品集")}</small>`;
+  ldTm.push(setTimeout(()=>x.classList.add("s1"),80),setTimeout(()=>x.classList.add("s2"),900),setTimeout(()=>x.classList.add("s3"),1300));
+  return 2400;
+ }
+ if(mode==="count"){
+  x.innerHTML=`<div class="cols">${Array.from({length:8},(_,i)=>`<i style="--h:var(--c${i});--i:${i}"></i>`).join("")}</div><span class="nm">${tr("Xinyue Ren — Portfolio","任歆玥 — 作品集")}</span><span class="num">0</span>`;
+  const cols=[...x.querySelectorAll("i")],num=x.querySelector(".num"),sp=cols.map(()=>.55+Math.random()*.9),D=1500,t0=performance.now();
+  const tick=now=>{const p=Math.min(1,(now-t0)/D),e=1-Math.pow(1-p,3);num.textContent=Math.round(e*100);
+   cols.forEach((c,i)=>c.style.setProperty("--v",Math.min(1,Math.pow(e,sp[i])).toFixed(3)));
+   if(p<1&&!ld.classList.contains("drop"))requestAnimationFrame(tick)};
+  requestAnimationFrame(tick);
+  return 2300;
+ }
+ const L=ZH?["任歆玥","游戏 & UX 设计师","作品集"]:["Xinyue Ren","game & UX designer","portfolio"];
+ x.innerHTML=L.map((l,i)=>`<span style="--h:var(--c${[3,1,5][i]});--t:${120+i*300}ms">${l}</span>`).join("");
+ requestAnimationFrame(()=>requestAnimationFrame(()=>x.classList.add("go")));
+ return 2400;
+}
+const LD_MODES=[["print",tr("Photo","拍立得")],["sheet",tr("Sheet","印样")],["doors",tr("Doors","开门")],["flip",tr("Flipbook","翻页")],["type",tr("Type","字块")],["count",tr("Count","计数")],["mark",tr("Highlight","高亮")]];
+const ldPick=document.createElement("div");ldPick.className="ldpick";ldPick.setAttribute("role","group");ldPick.setAttribute("aria-label",tr("Choose a loading screen","选择加载动画"));
+ldPick.innerHTML=`<span>${tr("Loader","加载页")}</span>`+LD_MODES.map(([m,n],i)=>`<button type="button" data-m="${m}" title="${n}" aria-pressed="${(introMode===m||(m==="flip"&&!LD_MODES.some(x=>x[0]===introMode)))}">${i+1} ${n}</button>`).join("");
+document.body.appendChild(ldPick);
+ldPick.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;e.stopPropagation();
+ ldPick.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));ldReplay(b.dataset.m)});
+function ldReplay(m){
+ introMode=m;try{localStorage.setItem("intro",m)}catch(e){}
+ ldTm.forEach(clearTimeout);ldTm=[];
+ delete ld.dataset.intro;ld.querySelector(".ld-x")?.remove();ldFr.innerHTML="";ldFr.className="fr";ldB.textContent="";ldN.textContent="";
+ lenis?lenis.scrollTo(0,{immediate:true}):scrollTo(0,0);
+ const di=document.querySelector(".d-intro");di.classList.remove("go");
+ loader();setTimeout(()=>di.classList.add("go"),Math.max(200,ldT-300));
+}
 function loader(){
  if(still){ld.classList.add("done");return}
  ld.className="ld";
  ld.addEventListener("click",ldEnd,{once:true});
  addEventListener("keydown",ldEnd,{once:true});
  requestAnimationFrame(()=>requestAnimationFrame(()=>ld.classList.add("on")));
+ if(["type","count","mark"].includes(introMode)){
+  ld.dataset.intro=introMode;
+  ldT=ldX(introMode);
+  ldTm.push(setTimeout(ldEnd,ldT-520));
+  return;
+ }
  if(["print","sheet","doors"].includes(introMode)){
   ld.dataset.intro=introMode;
   ldFr.innerHTML=loaderStudy(introMode);
@@ -1631,48 +1722,33 @@ let lenis=null;
 try{if(!still&&window.Lenis){lenis=new Lenis({duration:1.15,smoothWheel:true});const raf=t=>{lenis.raf(t);requestAnimationFrame(raf)};requestAnimationFrame(raf)}}catch(e){lenis=null}
 document.querySelectorAll("[data-to]").forEach(b=>b.addEventListener("click",()=>{const t=document.querySelector(b.dataset.to);lenis?lenis.scrollTo(t,{offset:-20}):t.scrollIntoView({behavior:"smooth"})}));
 
-/* ---- About: footnoted sentence + changing side note ---- */
-const AB_N=[
- {h:"var(--c0)",t:tr("Game & UX designer","游戏 & UX 设计师"),m:tr("Tools","常用工具"),p:"Figma, Unity, Unreal, Blender, Illustrator, After Effects, C#, Python"},
- {h:"var(--c2)",t:tr("Touch and play","好摸、好玩"),p:tr("Most of my work is interfaces for games: menus, HUDs, onboarding, feedback.","大部分作品是游戏里的界面：菜单、HUD、新手引导、反馈。"),a:["#marker",tr("See the work →","看作品 →")]},
- {h:"var(--c4)",t:"UC Berkeley",m:tr("Master of Design · expected 2027","设计硕士 · 预计 2027 年毕业")},
- {h:"var(--c6)",t:"NYU Tisch",m:tr("BFA, Game Design · 2026","游戏设计本科 · 2026 年毕业")},
- {h:"var(--c1)",t:tr("NetEase Games","网易游戏"),m:tr("FragPunk · UX Design Intern · May–Aug 2025","《界外狂潮》UX 设计实习生 · 2025 年 5–8 月"),p:tr("Anti-cheat review, card customization, the combat HUD and live events, from Figma prototypes to UE4.","反作弊巡查、卡牌装饰、战斗 HUD 和运营活动的交互设计，从 Figma 原型做到 UE4。"),a:["#w-fragpunk",tr("Read the case study →","看案例 →")]},
- {h:"var(--c5)",t:tr("Riot Games","拳头游戏"),m:tr("VALORANT · Marketing Intern · May–Aug 2024","《无畏契约》市场活动实习生 · 2024 年 5–8 月"),p:tr("Adapted VALORANT content for players in China, and worked on tournament campaigns and interactive web projects.","参与《无畏契约》在中国的内容本地化、赛事推广和互动网页项目。")},
- {h:"var(--c3)",t:"NYU CREATE Lab",m:tr("Graphic Designer · Jan–May 2026","平面设计师 · 2026 年 1–5 月"),p:tr("Avatar UI and interface components for a WebXR platform where students run STEM experiments.","给一个 WebXR 的 STEM 学习平台设计头像界面和组件，学生在里面做实验。")},
- {h:"var(--c7)",t:"Cosplay",p:tr("Costumes and shoots.","服装和拍摄作品。"),a:["https://rexidnyu.wixsite.com/cosplay-rxy",tr("See them ↗","去看看 ↗")]},
- {h:"var(--c4)",t:"Toro",p:tr("A silver-beige cat.","一只银米色的猫。")}
+/* ---- About: timeline. Months counted from Jan 2024 (0) to Dec 2027 (47). ---- */
+const TL_NOW=35.4; /* Dec 2026 */
+const TL=[
+ {h:"var(--c3)",a:24,b:29,t:"NYU CREATE Lab",s:tr("Graphic Designer","平面设计师"),m:tr("Jan–May 2026","2026 年 1–5 月"),p:tr("Designed avatar UI and interface components for a WebXR platform where students run STEM experiments and reflect on what they tried.","给一个用 WebXR 做的 STEM 学习平台设计头像界面和组件，让学生能在里面做实验、回顾过程。")},
+ {h:"var(--c1)",a:16,b:20,t:tr("NetEase Games","网易游戏"),s:tr("FragPunk · UX Design Intern","《界外狂潮》UX 设计实习生"),m:tr("May–Aug 2025","2025 年 5–8 月"),p:tr("Designed interactions for anti-cheat review, card customization, the combat HUD, and live events, from Figma prototypes through implementation in UE4.","做了反作弊巡查、卡牌装饰、战斗 HUD 和运营活动的交互设计，从 Figma 原型做到 UE4 里的界面。"),a2:["#w-fragpunk",tr("Case study →","看案例 →")]},
+ {h:"var(--c5)",a:4,b:8,t:tr("Riot Games","拳头游戏"),s:tr("VALORANT · Marketing Intern","《无畏契约》市场活动实习生"),m:tr("May–Aug 2024","2024 年 5–8 月"),p:tr("Helped adapt VALORANT content for players in China and worked on tournament campaigns and interactive web projects.","参与《无畏契约》在中国的内容本地化、赛事推广和互动网页项目。")},
+ {h:"var(--c4)",a:24,b:48,fi:1,fo:1,ex:1,t:"UC Berkeley",s:tr("Master of Design","设计硕士"),m:tr("Expected 2027","预计 2027 年毕业"),p:tr("In progress.","在读。")},
+ {h:"var(--c0)",a:0,b:36,fi:1,fo:1,t:"NYU Tisch",s:tr("BFA, Game Design","游戏设计本科"),m:"2026",p:tr("Graduated in 2026.","2026 年毕业。")}
 ];
-const AB_S=ZH
- ?["我是任歆玥，一名",0,"，喜欢做",1,"的界面。现在在读",2,"，本科在",3,"。在网易给《界外狂潮》做过",4,"，在拳头参与过",5,"，也给一个 WebXR 实验室做过",6,"。平时拍照、打游戏、玩",7,"，还有一只猫叫",8,"。"]
- :["I’m Xinyue, a ",0," who likes making interfaces that are fun to ",1,". I’m doing a ",2,", after ",3,". I’ve designed ",4," at NetEase, worked on ",5," at Riot, and made ",6,". Off the clock: photos, games, ",7,", and my cat ",8,"."];
-const AB_W=ZH?["游戏 & UX 设计师","好摸、好玩","伯克利的设计硕士","NYU Tisch 学游戏设计","反作弊和 HUD 的交互","《无畏契约》在中国的市场活动","头像界面","cosplay","Toro"]
- :["game & UX designer","touch and play","Master of Design at UC Berkeley","Game Design at NYU Tisch","anti-cheat and HUD flows for FragPunk","VALORANT campaigns for China","avatar UI for a WebXR lab","cosplay","Toro"];
-const abText=document.querySelector(".ab-text"),abNote=document.querySelector(".ab-note");
-abText.innerHTML=AB_S.map(x=>typeof x==="number"?`<span role="button" tabindex="0" class="ab-hl" data-n="${x}" style="--h:${AB_N[x].h}">${AB_W[x]}<sup>${x+1}</sup></span>`:`<span class="ab-plain">${x}</span>`).join("");
-const abHint=()=>{abNote.style.removeProperty("--h");abNote.innerHTML=`<p class="hint">${tr("Hover or tap a highlighted phrase for the details.","把鼠标移到高亮的词上，或者点一下，看看细节。")}</p>`};
-let abOn=-1;
-function abShow(i){
- if(i===abOn)return;abOn=i;
- abText.querySelectorAll(".ab-hl").forEach(b=>b.classList.toggle("on",+b.dataset.n===i));
- abText.classList.toggle("dim",i>=0);
- if(i<0)return abHint();
- const n=AB_N[i];abNote.style.setProperty("--h",n.h);
- abNote.innerHTML=`<span class="no">${String(i+1).padStart(2,"0")} / ${String(AB_N.length).padStart(2,"0")}</span><h3>${n.t}</h3>${n.m?`<p class="mt">${n.m}</p>`:""}${n.p?`<p>${n.p}</p>`:""}${n.a?`<a href="${n.a[0]}"${n.a[0][0]==="#"?"":` target="_blank" rel="noopener"`}>${n.a[1]}</a>`:""}`;
+const tlRows=document.querySelector(".tl-rows"),tlCard=document.querySelector(".tl-card"),tlEl=document.querySelector(".tl");
+document.querySelector(".tl-yrs").innerHTML=[2024,2025,2026,2027].map(y=>`<span>${y}</span>`).join("");
+document.querySelector(".tl-now").style.setProperty("--x",TL_NOW/48);
+tlRows.innerHTML=TL.map((r,i)=>`<li tabindex="0" data-i="${i}" aria-label="${r.t}, ${r.s}, ${r.m}"><span class="tl-lab">${r.t}<small>${r.s}</small></span><span class="tl-trk"><i class="tl-bar${r.fi?" fi":""}${r.fo?" fo":""}${r.ex?" ex":""}" style="--h:${r.h};--a:${r.a};--b:${r.b};--d:${i*110}ms;--n:${r.ex?((TL_NOW-r.a)/(r.b-r.a)).toFixed(3):1}"></i></span></li>`).join("");
+let tlOn=-1;
+function tlShow(i){
+ if(i===tlOn)return;tlOn=i;
+ tlRows.classList.toggle("has-on",i>=0);
+ tlRows.querySelectorAll("li").forEach(li=>li.classList.toggle("on",+li.dataset.i===i));
+ if(i<0){tlCard.style.removeProperty("--h");tlCard.innerHTML=`<span class="mt">${tr("Work and school, 2024–2027.","2024–2027 年的工作和学习。")}</span>`;return}
+ const r=TL[i];tlCard.style.setProperty("--h",r.h);
+ tlCard.innerHTML=`<h3>${r.t}</h3><span class="mt">${r.s} · ${r.m}</span>${r.a2?`<a href="${r.a2[0]}">${r.a2[1]}</a>`:""}<p>${r.p}</p>`;
 }
-abHint();
-abText.querySelectorAll(".ab-hl").forEach(b=>{const i=+b.dataset.n;
- b.addEventListener("mouseenter",()=>abShow(i));b.addEventListener("focus",()=>abShow(i));b.addEventListener("click",()=>abShow(i));b.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();abShow(i)}})});
-abText.addEventListener("mouseleave",()=>{if(!abText.contains(document.activeElement))abShow(-1)});
-abText.addEventListener("focusout",e=>{if(!abText.contains(e.relatedTarget)&&!abText.matches(":hover"))abShow(-1)});
-/* the index below: rows light up their matching footnote colour */
-const abRows={
- exp:[[4,tr("NetEase Games","网易游戏"),tr("2025","2025"),tr("FragPunk · UX Design Intern","《界外狂潮》UX 设计实习生")],[6,"NYU CREATE Lab","2026",tr("Graphic Designer","平面设计师")],[5,tr("Riot Games","拳头游戏"),"2024",tr("VALORANT · Marketing Intern","《无畏契约》市场活动实习生")]],
- edu:[[2,"UC Berkeley",tr("2027","2027"),tr("Master of Design · in progress","设计硕士 · 在读")],[3,"NYU Tisch","2026",tr("BFA, Game Design","游戏设计本科")]],
- links:[[0,"LinkedIn","↗","","https://www.linkedin.com/in/xinyue-ren-18325a271/"],[1,"itch.io","↗","","https://xinyueren.itch.io/"],[3,"GitHub","↗","","https://github.com/XinyueRen77"],[7,"Cosplay","↗","","https://rexidnyu.wixsite.com/cosplay-rxy"]]
-};
-abRows.exp.sort((a,b)=>b[2]-a[2]);
-document.querySelectorAll(".ab-rows").forEach(ol=>{ol.innerHTML=abRows[ol.dataset.rows].map(([i,b,y,s,u])=>`<li style="--h:${AB_N[i].h}">${u?`<a href="${u}" target="_blank" rel="noopener">`:""}<b>${b}</b><span>${y}</span>${s?`<small>${s}</small>`:""}${u?"</a>":""}</li>`).join("")});
+tlShow(-1);
+tlRows.querySelectorAll("li").forEach(li=>{const i=+li.dataset.i;["mouseenter","focus","click"].forEach(ev=>li.addEventListener(ev,()=>tlShow(i)))});
+tlRows.addEventListener("mouseleave",()=>{if(!tlRows.contains(document.activeElement))tlShow(-1)});
+tlRows.addEventListener("focusout",e=>{if(!tlRows.contains(e.relatedTarget))tlShow(-1)});
+new IntersectionObserver((es,o)=>es.forEach(e=>{if(e.isIntersecting){tlEl.classList.add("in");o.disconnect()}}),{threshold:.3}).observe(tlEl);
 
 /* ---- reveal ---- */
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.12});
