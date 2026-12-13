@@ -1,0 +1,1515 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Xinyue Ren portfolio</title>
+<meta name="claude:search" content="Four layout drafts for a minimal game and UX design portfolio, switchable from a bar at the bottom: a numbered index list with a floating preview, a dark stacked case-study scroll, a game-style level-select grid, and a white page with soft Morandi colour flat colour highlighted words, a table of contents of projects with a live preview card, and a dot loader. Each project opens a case study page with sections for overview, problem, process, UX decisions and outcome, then a link to play it. Featured is a full UI/UX case study of Aotenjo, a mahjong roguelike, with a before and after slider, annotated HUD and tabbed info hub; the case study can be shown in four layouts (classic, sheet, brief, poster). It has a small dot cursor that grows over links and smooth scrolling. Similar to minimal designer portfolio sites.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600&family=Instrument+Serif:ital@1&display=swap">
+<style>
+:root{--bg:#fff;--ink:#111;--mut:#8a8a8a;--acc:#2b4bff;--line:#e8e8e8;--e:cubic-bezier(.22,1,.36,1)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:auto}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Geist,system-ui,sans-serif;overflow-x:clip;transition:background .6s var(--e),color .6s var(--e)}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+em{font-family:"Instrument Serif",serif;font-style:italic;font-weight:400}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+.view{display:none}.view.on{display:block}
+body.v-stack{--bg:#0e0e0e;--ink:#f2f2f2;--mut:#777;--line:#262626;--acc:#e8ff59}
+body.v-levels{--bg:#1f2bff;--ink:#fff;--mut:rgba(255,255,255,.6);--line:rgba(255,255,255,.2);--acc:#e8ff59}
+
+/* cursor */
+@media(hover:hover) and (pointer:fine){body,a,button{cursor:none}}
+.cur{position:fixed;left:0;top:0;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;background:var(--ink);pointer-events:none;z-index:99;display:grid;place-items:center;transition:width .45s var(--e),height .45s var(--e),margin .45s var(--e),background .3s;opacity:0}
+.cur span{font-size:12px;font-weight:500;color:var(--bg);opacity:0;transition:opacity .2s;white-space:nowrap}
+.cur.big{width:76px;height:76px;margin:-38px 0 0 -38px;background:var(--acc)}
+.cur.big span{opacity:1;color:#111}
+.v-index .cur.big span{color:#fff}
+@media(hover:none){.cur,.pv{display:none!important}}
+
+/* switcher */
+.sw{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:50;display:flex;gap:4px;padding:5px;border-radius:99px;background:rgba(20,20,20,.82);backdrop-filter:blur(12px);color:#fff;font-size:14px}
+.sw a{padding:9px 16px;border-radius:99px;min-height:40px;display:flex;align-items:center;gap:8px;transition:background .3s}
+.sw a.on{background:#fff;color:#111}
+.sw b{font-weight:500;opacity:.5}
+
+/* split letters */
+.sp .ch{display:inline-block;transform:translateY(110%);transition:transform 1s var(--e);transition-delay:calc(var(--i)*22ms)}
+.sp .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.08em}
+.on .sp.go .ch{transform:none}
+.rv{opacity:0;transform:translateY(40px);transition:opacity 1s var(--e),transform 1.2s var(--e)}
+.rv.in{opacity:1;transform:none}
+
+/* top bar */
+.top{display:flex;justify-content:space-between;align-items:center;padding:22px 0;font-size:15px}
+.top nav{display:flex;gap:22px}
+.top nav button,.top nav a{color:var(--mut);transition:color .3s}
+.top nav button:hover,.top nav a:hover{color:var(--ink)}
+.dotname{display:flex;align-items:center;gap:10px;font-weight:500}
+.dotname i{width:9px;height:9px;border-radius:50%;background:var(--acc);animation:pulse 2.4s infinite}
+@keyframes pulse{50%{transform:scale(.55)}}
+
+/* ===== A: index ===== */
+.a-hero{padding:14vh 0 10vh}
+.a-hero h1{font-size:clamp(34px,5.2vw,72px);line-height:1;font-weight:400;letter-spacing:-.04em;margin:0}
+.a-hero p{max-width:36ch;font-size:clamp(17px,1.6vw,20px);color:var(--mut);margin:24px 0 0}
+.a-hero p b{color:var(--ink);font-weight:400}
+.a-hd{display:flex;justify-content:space-between;color:var(--mut);font-size:14px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.a-list a{display:grid;grid-template-columns:48px minmax(0,1fr) auto;align-items:baseline;gap:16px;padding:22px 0;border-bottom:1px solid var(--line);transition:opacity .4s var(--e),transform 1.2s var(--e)}
+.a-list:hover a{opacity:.22}.a-list a:hover{opacity:1}
+.a-list .n{color:var(--mut);font-size:14px}
+.roll{display:block;overflow:hidden;font-size:clamp(22px,3.2vw,40px);line-height:1.1;letter-spacing:-.03em;height:1.1em}
+.roll span{display:block;transition:transform .6s var(--e)}
+a:hover .roll span{transform:translateY(-100%)}
+.roll span+span em{color:var(--acc)}
+.a-list .g{color:var(--mut);font-size:14px;text-align:right}
+.pv{position:fixed;left:0;top:0;width:300px;aspect-ratio:4/3;border-radius:14px;overflow:hidden;pointer-events:none;z-index:40;opacity:0;transform:scale(.6);transition:opacity .35s var(--e);box-shadow:0 30px 60px -20px rgba(0,0,0,.35)}
+.pv.on{opacity:1}
+.pv svg{width:100%;height:100%;display:block}
+.a-about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:40px;padding:22vh 0 10vh}
+.a-about h2{font-size:15px;font-weight:400;color:var(--mut);margin:0}
+.a-about p{font-size:clamp(20px,2.4vw,30px);line-height:1.3;letter-spacing:-.015em;margin:0 0 .8em}
+.foot{padding:8vh 0 120px;border-top:1px solid var(--line)}
+.mail{display:inline-block;font-size:clamp(26px,4.4vw,60px);letter-spacing:-.04em;line-height:1.05;position:relative}
+.mail::after{content:"";position:absolute;left:0;right:0;bottom:2px;height:2px;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .7s var(--e)}
+.mail:hover::after{transform:scaleX(1);transform-origin:left}
+.links{display:flex;flex-wrap:wrap;gap:12px 28px;margin-top:28px;color:var(--mut)}
+.links a:hover{color:var(--ink)}
+@media(max-width:700px){.a-about{grid-template-columns:1fr}.a-list a{grid-template-columns:32px minmax(0,1fr)}.a-list .g{grid-column:2;text-align:left;margin-top:-8px}}
+
+/* ===== B: stack ===== */
+.b-hero{padding:14vh 0 10vh;display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:40px;align-items:end}
+.b-hero h1{font-size:clamp(30px,4.2vw,58px);line-height:1;font-weight:300;letter-spacing:-.04em;margin:0}
+.b-hero h1 em{color:var(--acc)}
+.b-hero p{color:var(--mut);margin:0;max-width:36ch}
+.b-p{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:clamp(20px,4vw,60px);padding:12vh 0;border-top:1px solid var(--line)}
+.b-meta{position:sticky;top:40px;align-self:start}
+.b-meta .y{color:var(--acc);font-size:14px}
+.b-meta h3{font-size:clamp(30px,3.6vw,48px);line-height:1.05;letter-spacing:-.03em;font-weight:400;margin:10px 0 18px}
+.b-meta dl{display:grid;grid-template-columns:90px minmax(0,1fr);gap:8px 12px;font-size:15px;margin:0 0 26px}
+.b-meta dt{color:var(--mut)}.b-meta dd{margin:0}
+.chip{display:inline-flex;align-items:center;gap:10px;padding:12px 20px;border:1px solid var(--line);border-radius:99px;transition:background .35s,color .35s,border-color .35s;min-height:44px}
+.chip:hover{background:var(--acc);color:#111;border-color:var(--acc)}
+.ph{border-radius:18px;overflow:hidden;aspect-ratio:4/3}
+.ph svg{width:100%;height:100%;display:block;transform-origin:center;will-change:transform}
+.b-p .ph+.ph{margin-top:16px;aspect-ratio:16/7}
+@media(max-width:760px){.b-hero,.b-p{grid-template-columns:1fr}.b-meta{position:static}}
+
+/* ===== C: levels ===== */
+.hud{display:flex;flex-wrap:wrap;gap:14px 40px;align-items:center;justify-content:space-between;padding:22px 0;font-size:15px}
+.hud .hp{display:flex;align-items:center;gap:10px;color:var(--mut)}
+.bar{width:120px;height:6px;border-radius:9px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--acc);transition:width 1.8s var(--e) .4s}
+.on .bar i{width:100%}
+.c-hero{padding:8vh 0 5vh}
+.c-hero h1{font-size:clamp(32px,4.8vw,64px);line-height:.98;font-weight:400;letter-spacing:-.045em;margin:0}
+.c-hero p{color:var(--mut);margin:20px 0 0}
+.kbd{display:inline-grid;place-items:center;min-width:26px;height:26px;padding:0 6px;border:1px solid var(--line);border-radius:6px;font-size:13px;color:var(--ink);margin:0 2px}
+.c-main{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:28px;padding-bottom:12vh}
+.grid{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.tile{position:relative;aspect-ratio:1;border-radius:16px;overflow:hidden;background:rgba(255,255,255,.08);transition:transform .5s var(--e)}
+.tile svg{width:100%;height:100%;display:block;opacity:.85;transition:opacity .4s,transform .8s var(--e)}
+.tile.sel svg{opacity:1;transform:scale(1.06)}
+.tile .lv{position:absolute;left:10px;top:8px;font-size:13px;color:#fff;mix-blend-mode:difference}
+.frame{position:absolute;left:0;top:0;border:2px solid var(--acc);border-radius:20px;pointer-events:none;transition:transform .55s cubic-bezier(.34,1.56,.64,1),width .55s var(--e),height .55s var(--e)}
+.frame::before{content:"";position:absolute;left:50%;top:-12px;width:8px;height:8px;margin-left:-4px;border-radius:50%;background:var(--acc);animation:bob 1.2s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-5px)}}
+.panel{position:sticky;top:30px;align-self:start;border:1px solid var(--line);border-radius:20px;padding:26px;min-height:340px;display:flex;flex-direction:column}
+.panel .n{color:var(--acc);font-size:14px}
+.panel h3{font-size:clamp(28px,3vw,40px);line-height:1.05;letter-spacing:-.03em;font-weight:400;margin:8px 0 12px}
+.panel p{color:var(--mut);margin:0 0 20px}
+.panel .stats{display:grid;gap:8px;font-size:14px;margin-bottom:auto}
+.panel .stats div{display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:8px}
+.panel .go{margin-top:24px;display:flex;justify-content:space-between;align-items:center;padding:14px 20px;border-radius:12px;background:var(--acc);color:#111;font-weight:500;min-height:48px}
+.panel .go .blink{animation:blink 1s steps(2) infinite}
+@keyframes blink{50%{opacity:0}}
+.swap{animation:swap .5s var(--e)}
+@keyframes swap{from{opacity:0;transform:translateY(10px)}}
+.c-about{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;padding-bottom:6vh}
+.c-about div{border-top:1px solid var(--line);padding-top:14px}
+.c-about h4{margin:0 0 6px;font-weight:400;color:var(--mut);font-size:14px}
+.c-about p{margin:0;font-size:18px;line-height:1.35}
+.v-levels .foot{border-color:var(--line)}
+@media(max-width:860px){.c-main{grid-template-columns:1fr}.panel{position:static;min-height:0}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.c-about{grid-template-columns:1fr}}
+
+/* ===== D: marker ===== */
+:root{--grain:linear-gradient(transparent,transparent);--edge:linear-gradient(transparent,transparent)}
+/* highlight: flat colour */
+.crayon{border-radius:0!important;background-color:transparent!important;background-image:var(--grain),var(--edge),linear-gradient(var(--h),var(--h))!important;background-size:140px 70px,100% 100%,100% 100%!important;background-repeat:repeat,no-repeat,no-repeat!important;-webkit-box-decoration-break:clone;box-decoration-break:clone;mix-blend-mode:multiply}
+:root{--c0:#c9dbe8;--c1:#d6e2bd;--c2:#f5d3bd;--c3:#ddcfe6;--c4:#f4e4ad;--c5:#f0cbc9;--c6:#c3e0d8;--c7:#e8c8b4}
+.d-top{display:flex;gap:12px;align-items:center}
+
+body.v-marker,body.v-case{--acc:var(--c3);--bg:#ffffff}
+.d-intro p .hl,.toc a::before{mix-blend-mode:multiply}
+/* slight misregistration, like a second riso pass */
+.toc a.sel::after{content:"";position:absolute;inset:0;border:1.5px solid var(--h);transform:translate(3px,3px);filter:saturate(1.6) brightness(.8);opacity:.7;z-index:-1}
+.d-ct{padding:10px 18px;border-radius:0;background:var(--c3);color:#111!important;min-height:44px;display:inline-flex;align-items:center}
+.d-main{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);grid-template-areas:"in pv" "toc pv";column-gap:clamp(28px,6vw,88px);padding:12vh 0 14vh;align-items:start}
+.d-intro{grid-area:in}
+.d-intro p{font-size:clamp(20px,2.1vw,27px);line-height:1.38;letter-spacing:-.012em;margin:0}
+.d-intro p .hl{padding:.02em .16em;margin:0 -.06em;background-image:var(--grain),var(--edge),linear-gradient(var(--h),var(--h));background-size:140px 70px,100% 100%,0 100%;background-repeat:repeat,no-repeat,no-repeat;-webkit-box-decoration-break:clone;box-decoration-break:clone;transition:background-size 1.1s var(--e)}
+.on .d-intro.go .hl{background-size:140px 70px,100% 100%,100% 100%}
+.d-intro .it{font-family:"Instrument Serif",serif;font-style:italic}
+.d-intro small{display:block;margin-top:18px;font-size:14px;color:var(--mut)}
+.toc{grid-area:toc;margin-top:48px}
+.toc h4{display:flex;justify-content:space-between;font-size:14px;font-weight:400;color:var(--mut);margin:26px 0 4px}
+.toc a{position:relative;display:flex;align-items:baseline;gap:10px;padding:10px 8px;margin:0 -8px;font-size:17px;min-height:44px;isolation:isolate;transition:padding .45s var(--e)}
+.toc a::before{content:"";position:absolute;inset:0;background-color:var(--h);background-image:var(--grain),var(--edge);background-size:140px 70px,100% 100%;transform:scaleX(0);transform-origin:left;transition:transform .55s var(--e);z-index:-1}
+.toc a.sel{padding-left:18px}
+.toc a.sel::before{transform:scaleX(1)}
+.toc .gn{font-size:13px;color:var(--mut)}
+.toc .lead{flex:1;border-bottom:1.5px dotted currentColor;opacity:.25;transform:translateY(-5px)}
+.toc .pg{font-variant-numeric:tabular-nums;color:var(--mut);font-size:14px}
+.toc a.sel .gn,.toc a.sel .pg{color:#111}
+.pvw{grid-area:pv;position:sticky;top:40px}
+.card{border-radius:0;overflow:hidden;background:#f5f5f4}
+.card .im{position:relative;aspect-ratio:4/3;overflow:hidden}
+.card .im svg{width:100%;height:100%;display:block}
+.card .pgno{position:absolute;right:12px;top:12px;padding:3px 9px;border-radius:0;background:var(--h);font-size:13px;color:#111}
+.card .tx{padding:18px 20px 20px}
+.card h3{margin:0 0 6px;font-size:24px;font-weight:400;letter-spacing:-.02em;line-height:1.15}
+.card p{margin:0 0 14px;color:var(--mut);font-size:15px}
+.card .row{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:14px}
+.card .row a{padding:10px 16px;border-radius:0;background:var(--h);color:#111;min-height:44px;display:inline-flex;align-items:center}
+.pvn{display:flex;justify-content:space-between;align-items:center;margin-top:12px;font-size:14px;color:var(--mut)}
+.pvn div{display:flex;gap:6px}
+.pvn button{width:44px;height:44px;border-radius:0;border:1px solid var(--line);transition:background .3s}
+.pvn button:hover{background:#f0f0f0}
+.ld{position:fixed;inset:0;z-index:60;background:#fff;display:grid;place-items:center;align-content:center;gap:18px;pointer-events:none;transition:opacity .6s var(--e)}
+.ld.done{opacity:0}
+.ld .rw{display:flex;gap:10px;transition:gap .6s var(--e)}
+.ld i{width:12px;height:12px;border-radius:50%;background:var(--h);transform:scale(0);transition:transform .5s cubic-bezier(.34,1.56,.64,1) calc(var(--i)*80ms),width .6s var(--e),height .6s var(--e),border-radius .6s var(--e)}
+.ld.pop i{transform:scale(1)}
+.ld.merge .rw{gap:0}
+.ld.merge i{width:clamp(24px,5vw,48px);height:8px;border-radius:0;transition-delay:0s}
+.ld.merge i:first-child{border-radius:4px 0 0 4px}.ld.merge i:last-child{border-radius:0 4px 4px 0}
+.ld small{font-size:13px;color:var(--mut);font-variant-numeric:tabular-nums}
+@media(max-width:760px){.d-main{grid-template-columns:1fr;grid-template-areas:"in" "pv" "toc";padding-top:8vh}.pvw{position:static;margin-top:36px}.toc{margin-top:20px}}
+/* ===== case study ===== */
+body.v-case .sw{opacity:0;pointer-events:none}
+.sw{transition:opacity .4s}
+.cw{position:fixed;inset:0;z-index:70;pointer-events:none;background:var(--h);transform:translateY(100%)}
+.cw.run{animation:wipe 1.1s var(--e) forwards}
+@keyframes wipe{0%{transform:translateY(100%)}45%{transform:translateY(0)}100%{transform:translateY(-100%)}}
+.k-top{display:flex;justify-content:space-between;align-items:center;padding:22px 0}
+.k-top button{display:inline-flex;align-items:center;gap:8px;min-height:44px;color:var(--mut);transition:color .3s,gap .4s var(--e)}
+.k-top button:hover{color:var(--ink);gap:14px}
+.k-hero{padding:10vh 0 6vh;max-width:860px}
+.k-hero .tag{display:inline-block;padding:3px 10px;border-radius:5px;background:var(--h);mix-blend-mode:multiply;font-size:14px}
+.k-hero h1{font-size:clamp(32px,4.6vw,60px);line-height:1.05;letter-spacing:-.035em;font-weight:400;margin:18px 0 16px}
+.k-hero p{font-size:clamp(18px,1.8vw,22px);color:var(--mut);margin:0;max-width:44ch}
+.k-meta{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;border-top:1px solid var(--line);padding:18px 0 36px;font-size:15px}
+.k-meta span{display:block;color:var(--mut);font-size:13px}
+.k-cover{border-radius:12px;overflow:hidden;aspect-ratio:16/8}
+.k-cover svg{width:100%;height:100%;display:block}
+.k-sec{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:clamp(20px,5vw,72px);padding:9vh 0 0;align-items:start}
+.k-sec h2{font-size:15px;font-weight:400;color:var(--mut);margin:0;display:flex;gap:10px;align-items:center}
+.k-sec h2 i{width:9px;height:9px;border-radius:50%;background:var(--h)}
+.k-sec .bd{font-size:clamp(18px,1.7vw,21px);line-height:1.5}
+.k-sec .bd p{margin:0 0 1em}
+.todo{border:1.5px dashed var(--line);border-radius:10px;padding:16px 18px;color:var(--mut);font-size:16px;line-height:1.5}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px}
+.steps div{aspect-ratio:4/3;border-radius:10px;background:#f5f5f4;display:flex;align-items:flex-end;padding:12px;font-size:14px;position:relative;overflow:hidden}
+.steps div::before{content:"";position:absolute;left:14px;top:14px;right:40%;height:10px;background-color:var(--h);background-image:var(--grain),var(--edge);background-size:140px 70px,100% 100%;mix-blend-mode:multiply}
+.k-play{margin:12vh 0 0;background-color:var(--h);background-image:var(--grain);background-size:140px 70px;padding:clamp(28px,5vw,56px);display:flex;flex-wrap:wrap;gap:20px;justify-content:space-between;align-items:center}
+.k-play h3{margin:0;font-size:clamp(24px,3vw,38px);font-weight:400;letter-spacing:-.025em}
+.k-play a{padding:14px 22px;border-radius:8px;background:#111;color:#fff;min-height:48px;display:inline-flex;align-items:center}
+.k-next{display:flex;justify-content:space-between;align-items:baseline;gap:20px;padding:10vh 0 14vh;border-bottom:1px solid var(--line)}
+.k-next span{color:var(--mut);font-size:14px}
+.k-next b{font-weight:400;font-size:clamp(26px,4vw,52px);letter-spacing:-.035em;transition:transform .6s var(--e);display:inline-block}
+.k-next:hover b{transform:translateX(-12px)}
+.k-note{font-size:13px;color:var(--mut);margin:14px 0 0}
+@media(max-width:760px){.k-meta{grid-template-columns:repeat(2,minmax(0,1fr))}.k-sec{grid-template-columns:1fr}.steps{grid-template-columns:1fr 1fr}}
+
+/* ===== case layouts ===== */
+.csw{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:50;display:none;gap:4px;padding:5px;border-radius:99px;background:rgba(20,20,20,.82);backdrop-filter:blur(12px);color:#fff;font-size:14px}
+body.v-case .csw{display:flex}
+.csw span{padding:9px 6px 9px 12px;opacity:.5;display:flex;align-items:center}
+.csw button{padding:9px 16px;border-radius:99px;min-height:40px;color:#fff;transition:background .3s}
+.csw button.on{background:#fff;color:#111}
+.hl2{background:var(--h);padding:0 .15em;margin:0 -.05em}
+/* sheet */
+#v-case.l-sheet{background:#ecebe8;min-height:100vh;padding:20px clamp(8px,3vw,32px) 120px}
+.sh-card{max-width:1120px;margin:0 auto;background:#fff;border-radius:22px;overflow:hidden;animation:rise .9s var(--e)}
+@keyframes rise{from{transform:translateY(80px);opacity:0}}
+.sh-hero{position:relative;aspect-ratio:16/8}
+.sh-hero svg{width:100%;height:100%;display:block}
+.sh-tt{position:absolute;left:clamp(14px,3vw,28px);top:clamp(14px,3vw,24px);background:#fff;padding:12px 16px;max-width:70%}
+.sh-tt h1{margin:0;font-size:clamp(20px,2.4vw,30px);font-weight:400;letter-spacing:-.02em;line-height:1.1}
+.sh-tt span{color:var(--mut);font-size:14px}
+.sh-x{position:fixed;top:30px;right:clamp(20px,4vw,52px);z-index:55;width:48px;height:48px;border-radius:10px;background:#fff;box-shadow:0 6px 20px rgba(0,0,0,.12);font-size:22px;display:grid;place-items:center;transition:transform .4s var(--e)}
+.sh-x:hover{transform:rotate(90deg)}
+.sh-ic{display:flex;gap:8px;padding:18px clamp(16px,4vw,40px)}
+.sh-ic a,.sh-ic button{min-width:48px;height:48px;padding:0 14px;border-radius:10px;background:#f3f3f1;display:inline-flex;align-items:center;gap:8px;font-size:14px;transition:background .3s}
+.sh-ic a:hover,.sh-ic button:hover{background:var(--h)}
+.sh-body{max-width:640px;margin:0 auto;padding:7vh 20px 10vh}
+.sh-body h2{font-size:clamp(22px,2.4vw,30px);font-weight:400;letter-spacing:-.02em;line-height:1.15;margin:0 0 16px}
+.sh-body h3{font-size:17px;font-weight:500;margin:52px 0 12px}
+.sh-body p{font-size:17px;line-height:1.65;margin:0 0 14px}
+.sh-body .steps{margin-top:14px}
+.sh-next{display:flex;justify-content:space-between;align-items:baseline;padding:28px clamp(16px,4vw,40px);border-top:1px solid #eee;font-size:clamp(20px,2.4vw,28px);letter-spacing:-.02em}
+.sh-next span{font-size:14px;color:var(--mut);letter-spacing:0}
+/* brief */
+.br{max-width:680px;margin:0 auto;padding:0 20px 140px}
+.br h1{font-size:clamp(26px,3vw,36px);font-weight:400;letter-spacing:-.025em;margin:9vh 0 10px;line-height:1.1}
+.br .lede{font-size:clamp(18px,1.8vw,21px);color:var(--mut);line-height:1.45;margin:0 0 36px}
+.br-cov{aspect-ratio:1;border-radius:12px;overflow:hidden}
+.br-cov svg{width:100%;height:100%;display:block}
+.br-meta{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 20px;padding:32px 0;font-size:16px}
+.br-meta span{display:block;color:var(--mut);font-size:14px;margin-bottom:2px}
+.br-more{width:100%;min-height:52px;margin:26px 0;border-radius:99px;border:1px solid var(--line);display:flex;justify-content:center;align-items:center;gap:10px;transition:background .3s}
+.br-more:hover{background:#f3f3f1}
+.br-more i{font-style:normal;transition:transform .5s var(--e)}
+.br.open .br-more i{transform:rotate(180deg)}
+.br-full{display:grid;grid-template-rows:0fr;transition:grid-template-rows .8s var(--e)}
+.br.open .br-full{grid-template-rows:1fr}
+.br-full>div{overflow:hidden}
+.br-full h3{font-size:17px;font-weight:500;margin:36px 0 10px}
+.br-full p{margin:0 0 12px;font-size:17px;line-height:1.65}
+.gal{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:10px max(20px,calc(50vw - 340px)) 20px;margin:20px calc(50% - 50vw) 0;scrollbar-width:none}
+.gal::-webkit-scrollbar{display:none}
+.gal>div{flex:none;width:min(78vw,620px);aspect-ratio:4/3;border-radius:12px;overflow:hidden;scroll-snap-align:center}
+.gal svg{width:100%;height:100%;display:block}
+.gal-n{display:flex;gap:6px;justify-content:flex-end}
+.gal-n button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line)}
+.br .k-next{padding:8vh 0 0;border:0}
+/* poster */
+.po{padding:0 clamp(16px,4vw,40px) 140px;max-width:1240px;margin:0 auto}
+.po-back{position:fixed;top:22px;left:clamp(16px,4vw,40px);z-index:55;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;margin-left:-14px;border-radius:99px;background:rgba(255,255,255,.85);backdrop-filter:blur(10px);font-size:17px}
+.po h1{font-size:clamp(46px,9.5vw,140px);line-height:.9;letter-spacing:-.05em;font-weight:500;margin:15vh 0 0;position:relative;z-index:1}
+.po-cov{width:min(720px,82%);aspect-ratio:4/3;margin:-4vw 0 0 auto;border-radius:18px;overflow:hidden;transform:rotate(-3deg);box-shadow:0 40px 80px -30px rgba(0,0,0,.35);position:relative;z-index:2;transition:transform 1.4s var(--e)}
+.po-cov.rv{opacity:1;transform:rotate(6deg) translateY(80px)}
+.po-cov.rv.in{transform:rotate(-3deg)}
+.po-cov svg{width:100%;height:100%;display:block}
+.po-meta{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin:10vh 0 0;font-size:16px}
+.po-meta div{border-top:1px solid var(--line);padding-top:12px}
+.po-meta span{display:block;color:var(--mut);font-size:14px}
+.po-col{max-width:640px;margin-top:9vh}
+.po-col p{font-size:clamp(17px,1.6vw,19px);line-height:1.6;margin:0 0 14px}
+.po-col hr{border:0;border-top:1px solid var(--line);margin:9vh 0}
+.po-col h3{font-size:17px;font-weight:500;margin:0 0 14px}
+.po-col ul{margin:0;padding-left:20px;font-size:18px;line-height:1.55}
+.po-col li{margin-bottom:10px;color:var(--mut)}
+@media(max-width:700px){.po-meta{grid-template-columns:1fr 1fr}.po-cov{width:100%;margin-top:24px}.sh-hero{aspect-ratio:4/3}}
+
+/* ===== Aotenjo case study ===== */
+#v-case.l-aot ~ .csw{display:none!important}
+.ao{--w:1120px;padding-bottom:140px}
+.ao img,.ao video{display:block;width:100%;height:auto;border-radius:10px}
+.ao video{aspect-ratio:16/9;object-fit:cover;background:#eef3f1}
+.ao-bar{position:fixed;inset:0 0 auto 0;z-index:55;display:flex;justify-content:space-between;align-items:center;padding:14px clamp(16px,4vw,40px);background:rgba(255,255,255,.86);backdrop-filter:blur(12px);border-bottom:1px solid #f0f0f0}
+.ao-bar button,.ao-bar a{min-height:44px;display:inline-flex;align-items:center;gap:8px}
+.ao-bar a{padding:0 16px;background:var(--h)}
+.ao-prog{position:absolute;left:0;bottom:-1px;height:2px;width:100%;background:#111;transform-origin:left;transform:scaleX(0)}
+.ao-hero{max-width:var(--w);margin:0 auto;padding:clamp(110px,16vh,170px) clamp(16px,4vw,40px) 40px;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:end}
+.ao-hero .tag{display:inline-block;padding:3px 10px;background:var(--h);font-size:14px}
+.ao-hero h1{font-size:clamp(48px,8vw,108px);line-height:.92;letter-spacing:-.05em;font-weight:500;margin:22px 0 22px}
+.ao-hero p{font-size:clamp(19px,1.9vw,24px);line-height:1.4;letter-spacing:-.01em;margin:0;max-width:30ch}
+.ao-key{aspect-ratio:313/565;max-height:62vh;justify-self:end;overflow:hidden;border-radius:12px}
+.ao-key img{height:100%;object-fit:cover;border-radius:0}
+.ao-meta{max-width:var(--w);margin:0 auto;padding:0 clamp(16px,4vw,40px);display:grid;grid-template-columns:repeat(var(--n,5),minmax(0,1fr));gap:18px;font-size:15px}
+.ao-meta div{border-top:1px solid #111;padding-top:10px}
+.ao-meta span{display:block;color:var(--mut);font-size:13px;margin-bottom:2px}
+.ao-glance{max-width:var(--w);margin:56px auto 0;padding:0 clamp(16px,4vw,40px);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.ao-glance div{background:#f5f5f4;padding:22px}
+.ao-glance b{display:block;font-weight:400;font-size:clamp(30px,3.4vw,44px);letter-spacing:-.04em;line-height:1}
+.ao-glance b i{font-style:normal;background:var(--h);padding:0 .1em}
+.ao-glance span{display:block;margin-top:10px;color:var(--mut);font-size:15px;line-height:1.4}
+.ba{position:relative;max-width:var(--w);margin:56px auto 0;padding:0 clamp(16px,4vw,40px)}
+.ba-in{position:relative;overflow:hidden;border-radius:12px;aspect-ratio:16/9;--x:50%;user-select:none}
+.ba-in img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:0}
+.ba-in .old{clip-path:inset(0 calc(100% - var(--x)) 0 0)}
+.ba-in .ln{position:absolute;top:0;bottom:0;left:var(--x);width:2px;margin-left:-1px;background:#fff;pointer-events:none}
+.ba-in .ln::after{content:"↔";position:absolute;top:50%;left:50%;width:44px;height:44px;margin:-22px;border-radius:50%;background:#fff;display:grid;place-items:center;font-size:16px;box-shadow:0 4px 16px rgba(0,0,0,.2)}
+.ba-in input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+.ba-in input:focus-visible+.ln::after{outline:2px solid #111}
+.ba-l{position:absolute;top:12px;padding:3px 10px;background:#fff;font-size:13px;pointer-events:none}
+.ba-l.a{left:12px}.ba-l.b{right:12px}
+.cap{font-size:14px;color:var(--mut);margin:10px 0 0;line-height:1.45}
+.ao-body{max-width:var(--w);margin:0 auto;padding:0 clamp(16px,4vw,40px);display:grid;grid-template-columns:200px minmax(0,1fr);gap:clamp(24px,5vw,72px)}
+.ao-toc{position:sticky;top:96px;align-self:start;margin-top:12vh;font-size:14px}
+.ao-toc a{position:relative;display:block;padding:6px 8px;margin:0 -8px;color:var(--mut);isolation:isolate;transition:color .3s}
+.ao-toc a::before{content:"";position:absolute;inset:0;background:var(--h);transform:scaleX(0);transform-origin:left;transition:transform .5s var(--e);z-index:-1}
+.ao-toc a.on{color:#111}.ao-toc a.on::before{transform:scaleX(1)}
+.ao-sec{padding-top:12vh;scroll-margin-top:80px}
+.ao-sec .k{font-size:14px;color:var(--mut);margin:0 0 10px}
+.ao-sec h2{font-size:clamp(26px,2.8vw,38px);line-height:1.12;letter-spacing:-.03em;font-weight:400;margin:0 0 22px;max-width:22ch}
+.ao-sec h3{font-size:18px;font-weight:500;margin:48px 0 12px;max-width:40ch}
+.ao-sec p,.ao-sec li{font-size:17px;line-height:1.65;max-width:62ch}
+.ao-sec p{margin:0 0 14px}
+.ao-sec ul{padding-left:20px;margin:0 0 14px}
+.ao-sec li{margin-bottom:8px}
+.ao-sec figure{margin:30px 0 0}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.g6{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+.g6 img{border-radius:6px}
+.note{background:#f5f5f4;padding:20px 22px;margin:22px 0 0}
+.note b{font-weight:500}
+.loop{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:18px 0 14px;font-size:14px}
+.loop span{padding:6px 10px;background:#f2f2f0}
+.loop i{font-style:normal;color:var(--mut)}
+.loop span.x{background:var(--h)}
+.ph3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin:24px 0 0;border-top:1px solid #111}
+.ph3 div{padding:16px 18px 18px 0}
+.ph3 div+div{padding-left:18px;border-left:1px solid #e6e6e6}
+.ph3 b{display:block;font-weight:500;font-size:19px;margin-bottom:6px}
+.ph3 p{font-size:15px!important;margin:0 0 10px!important}
+.ph3 em{font-family:inherit;font-style:normal;font-size:14px;background:var(--h);padding:2px 6px}
+.pr{counter-reset:pr;display:grid;gap:10px;margin-top:8px}
+.pr div{display:grid;grid-template-columns:36px minmax(0,1fr);gap:8px;align-items:baseline;font-size:17px;line-height:1.5}
+.pr div::before{counter-increment:pr;content:counter(pr);width:28px;height:28px;display:grid;place-items:center;background:var(--h);font-size:14px}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:20px}
+.cards div{border:1px solid #e6e6e6;padding:20px}
+.cards h4{margin:0 0 8px;font-weight:500;font-size:17px}
+.cards p{font-size:15px!important;margin:0 0 8px!important}
+.cards p b{font-weight:500}
+.opt h4{margin:14px 0 6px;font-size:16px;font-weight:500}
+.opt p{font-size:15px!important}
+.hs{position:relative}
+.hs button{position:absolute;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;background:#111;color:#fff;font-size:14px;box-shadow:0 0 0 6px rgba(255,255,255,.55);transition:transform .35s var(--e),background .3s}
+.hs button.on,.hs button:hover{transform:scale(1.15);background:var(--h);color:#111}
+.hs-t{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:14px}
+.hs-t button{text-align:left;padding:12px;border-top:2px solid #e6e6e6;font-size:14px;line-height:1.4;color:var(--mut);transition:border-color .3s,color .3s;min-height:44px}
+.hs-t button b{display:block;color:#111;font-weight:500;margin-bottom:4px}
+.hs-t button.on{border-color:#111;color:#111}
+.tabs{display:flex;gap:4px;margin:24px 0 12px;flex-wrap:wrap}
+.tabs button{padding:10px 16px;min-height:44px;font-size:15px;background:#f2f2f0;transition:background .3s}
+.tabs button.on{background:var(--h)}
+.tabs button small{font-size:12px;margin-left:6px;opacity:.7}
+.tabv img{transition:opacity .35s}
+.flow{display:grid;gap:8px;margin-top:10px}
+.flow .lab{font-size:14px;color:var(--mut);margin:22px 0 6px;display:flex;justify-content:space-between}
+.flow .row{display:grid;gap:8px}
+.flow figure{margin:0!important}
+.flow figcaption{font-size:12px;color:var(--mut);margin-top:6px;line-height:1.3}
+.flow img{border-radius:4px}
+.refl{display:grid;gap:0;margin-top:10px;border-top:1px solid #111}
+.refl div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:20px;padding:18px 0;border-bottom:1px solid #e6e6e6}
+.refl b{font-weight:500;font-size:18px}
+.refl p{margin:0!important;font-size:16px!important}
+.ao-hero.wide{grid-template-columns:1fr}
+.ao-hero.wide h1{margin-bottom:18px}
+.ao-hero.wide p{max-width:44ch}
+.ao-wide{max-width:var(--w);margin:48px auto 0;padding:0 clamp(16px,4vw,40px)}
+.ao-wide img{aspect-ratio:16/10;object-fit:cover;border-radius:12px}
+.ao img,.ao video,.ba-in,.ao-key,.ao-wide img,.g6 img,.flow img,.k-cover,.k-hero .tag,.k-play a,.todo,.steps div,.sw,.sw a{border-radius:0!important}
+.ao figure.rv{margin:28px 0 0}
+.ao figure.ao-wide{margin:48px auto 0}
+.gg{margin-top:28px}.gg figure{margin:0!important}
+.gt{margin-top:28px}
+.ao-sec .ba-in{aspect-ratio:16/9}
+.ao-end{max-width:var(--w);margin:14vh auto 0;padding:0 clamp(16px,4vw,40px)}
+@media(max-width:900px){.ao-body{grid-template-columns:1fr}.ao-toc{display:none}.ao-meta{grid-template-columns:repeat(2,minmax(0,1fr))}.ao-hero{grid-template-columns:1fr}.ao-key{justify-self:start;max-height:50vh}.hs-t{grid-template-columns:1fr 1fr}.g6{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:600px){.ao-glance,.cards,.g3,.ph3{grid-template-columns:1fr}.ph3 div+div{padding-left:0;border-left:0;border-top:1px solid #e6e6e6}.refl div{grid-template-columns:1fr;gap:6px}.flow .row{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.sp .ch{transform:none}.rv{opacity:1;transform:none}}
+html[lang=zh-CN] body{font-family:Geist,"PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",system-ui,sans-serif}
+html[lang=zh-CN] .ao p,html[lang=zh-CN] .ao li,html[lang=zh-CN] .ao figcaption{line-height:1.8}
+html[lang=zh-CN] .ao-hero h1,html[lang=zh-CN] .k-hero h1{letter-spacing:0}
+.lang{position:fixed;right:clamp(16px,3vw,32px);bottom:18px;z-index:51;display:flex;gap:2px;padding:4px;background:rgba(20,20,20,.82);backdrop-filter:blur(12px);color:#fff;font-size:13px}
+.lang button{padding:0 12px;min-height:36px;min-width:44px;color:inherit;transition:background .3s,color .3s}
+.lang button.on{background:var(--c3);color:#111}
+.lang button:not(.on):hover{background:rgba(255,255,255,.12)}
+@media (max-width:760px){.lang{bottom:74px}}
+body{transition:opacity .3s}body.lsw{opacity:0}
+.sw button{padding:9px 16px;min-height:40px;display:flex;align-items:center;gap:8px;color:inherit;transition:background .3s,color .3s}
+.sw button.on{background:#fff;color:#111}.sw button:not(.on):hover{background:rgba(255,255,255,.12)}
+#v-marker:not([data-toc="list"]) .d-main{grid-template-columns:1fr;grid-template-areas:"in" "toc"}
+#v-marker:not([data-toc="list"]) .pvw{display:none}
+#v-marker:not([data-toc="list"]) .d-intro{max-width:780px}
+.pv,.pv *{border-radius:0!important}
+#v-marker[data-toc="cards"] .d-main{padding-top:0}
+#v-marker[data-toc="cards"].fly-on .d-intro{min-height:calc(100vh - 80px);display:flex;flex-direction:column;justify-content:center;padding-bottom:30vh;box-sizing:border-box}
+#v-marker.fly-on .tc-im{opacity:0}
+#v-marker.fly-done .tc-im{opacity:1;transition:none}
+.fly{position:fixed;inset:0;pointer-events:none;z-index:6;display:none}
+.fly.on{display:block}
+.fly i{position:absolute;left:0;top:0;overflow:hidden;background:#f5f5f4;will-change:transform;box-shadow:0 10px 30px -18px rgba(0,0,0,.35)}
+.fly i img,.fly i svg{width:100%;height:100%;object-fit:cover;display:block}
+.tc-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:26px 18px;margin:14px 0 10px}
+.toc a.tc{display:block;padding:0;margin:0;min-height:0}
+.toc a.tc::before,.toc a.tc::after{display:none}
+.tc-im{display:block;aspect-ratio:4/3;overflow:hidden;background:#f5f5f4}
+.tc-im img,.tc-im svg{width:100%;height:100%;object-fit:cover;display:block;transition:transform .7s var(--e)}
+.tc:hover .tc-im img,.tc:hover .tc-im svg{transform:scale(1.05)}
+.tc-n{display:block;margin-top:10px;font-size:12px;color:var(--mut);font-variant-numeric:tabular-nums}
+.tc b{display:block;font-weight:400;font-size:19px;line-height:1.25;margin:2px 0 3px}
+.tc b span{background-image:linear-gradient(var(--h),var(--h));background-size:0 100%;background-repeat:no-repeat;transition:background-size .5s var(--e);mix-blend-mode:multiply;padding:0 .1em;margin:0 -.1em}
+.tc:hover b span{background-size:100% 100%}
+.tc .gn{display:block}
+.tch{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.6fr);gap:28px;border-top:1px solid var(--line);padding:26px 0 34px}
+.tch:first-child{margin-top:8px}
+.tch-h{display:flex;flex-direction:column;gap:2px;font-size:14px;color:var(--mut)}
+.tch-no{font-family:"Instrument Serif",serif;font-style:italic;font-size:clamp(44px,5vw,68px);line-height:.9;color:var(--ink);margin-bottom:10px}
+.tch-h b{font-weight:400;color:var(--ink);font-size:16px}
+.toc .tch-l a{display:grid;grid-template-columns:minmax(0,1fr) auto 36px;align-items:baseline;gap:18px;padding:6px 10px;margin:0 -10px;font-size:clamp(24px,3.2vw,40px);letter-spacing:-.02em;line-height:1.2}
+.toc .tch-l a::after{display:none}
+.toc .tch-l a:hover::before{transform:scaleX(1)}
+.toc .tch-l a:hover .gn,.toc .tch-l a:hover .pg{color:#111}
+.tch-l .pg{text-align:right}
+@media(max-width:900px){.tc-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.tch{grid-template-columns:1fr;gap:10px}.toc .tch-l a{grid-template-columns:minmax(0,1fr) 32px}.tch-l .gn{display:none}.tch-no{font-size:44px}}
+</style>
+</head>
+<body class="v-marker">
+<div class="cur"><span></span></div>
+<div class="pv"></div>
+
+<!-- ============ D · MARKER ============ -->
+<main class="view" id="v-marker">
+  <div class="ld"><div class="rw"></div><small data-zh="正在打开目录">Opening the index</small></div>
+  <div class="wrap">
+    <div class="top"><span class="dotname"><i></i>Xinyue Ren</span><nav class="d-top"><a class="d-ct crayon" style="--h:var(--c3)" href="mailto:Rexidnyu@gmail.com" data-c="Write" data-zh="联系我">Contact</a></nav></div>
+    <section class="d-main">
+      <div class="d-intro">
+        <p data-zh="我是&lt;span class=&quot;hl&quot; style=&quot;--h:var(--c0)&quot;&gt;任欣悦&lt;/span&gt;，一名&lt;span class=&quot;hl&quot; style=&quot;--h:var(--c1)&quot;&gt;游戏&lt;/span&gt;与&lt;span class=&quot;hl&quot; style=&quot;--h:var(--c2)&quot;&gt;UX&lt;/span&gt; 设计师，本科在&lt;span class=&quot;hl&quot; style=&quot;--h:var(--c4)&quot;&gt;纽约大学&lt;/span&gt;读游戏设计，现在在&lt;span class=&quot;hl&quot; style=&quot;--h:var(--c3)&quot;&gt;加州大学伯克利分校&lt;/span&gt;读设计硕士。我设计&lt;span class=&quot;hl&quot; style=&quot;--h:var(--c5)&quot;&gt;上手就想玩&lt;/span&gt;的界面。">I&#39;m <span class="hl" style="--h:var(--c0)">Xinyue Ren</span>, a <span class="hl" style="--h:var(--c1)">game</span> &amp; <span class="hl" style="--h:var(--c2)">UX</span> designer studying for a Master of Design at <span class="hl" style="--h:var(--c3)">UC Berkeley</span>, after Game Design at <span class="hl" style="--h:var(--c4)">NYU</span>. I design interfaces that are fun to <span class="hl" style="--h:var(--c5)">touch and play</span>.</p>
+        <small data-zh="同时也是：视觉艺术家、平面设计师、七年 cosplayer。">Also: visual artist, graphic designer, cosplayer of seven years.</small>
+      </div>
+      <nav class="toc"></nav>
+      <aside class="pvw"><div class="card"></div>
+        <div class="pvn"><span class="cnt"></span><div><button class="pv-p" aria-label="Previous project / 上一个" data-c="Prev">←</button><button class="pv-n" aria-label="Next project" data-c="Next">→</button></div></div>
+      </aside>
+    </section>
+  </div>
+  <footer class="foot"><div class="wrap">
+    <p style="color:var(--mut);margin:0 0 10px" data-zh="打个招呼">Say hello</p>
+    <a class="mail" href="mailto:Rexidnyu@gmail.com" data-c="Write">Rexidnyu@gmail.com</a>
+    <div class="links"></div>
+  </div></footer>
+</main>
+
+<!-- ============ CASE STUDY ============ -->
+<main class="view" id="v-case"></main>
+<nav class="csw" aria-label="Case study layout"><span>Case layout</span><button data-l="classic">Classic</button><button data-l="sheet">Sheet</button><button data-l="brief">Brief</button><button data-l="poster">Poster</button></nav>
+<div class="cw"></div>
+<div class="fly" aria-hidden="true"></div>
+
+<nav class="sw" aria-label="Contents layout"></nav>
+
+<div class="lang" role="group" aria-label="Language"><button data-lang="en" data-c="EN">EN</button><button data-lang="zh" data-c="中文">中文</button></div>
+
+<script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+<script>
+{
+let LANG="en";try{LANG=localStorage.getItem("lang")||"en"}catch(e){}
+const ZH=LANG==="zh",tr=(e,z)=>ZH?z:e;
+document.documentElement.lang=ZH?"zh-CN":"en";
+if(ZH){document.querySelectorAll("[data-zh]").forEach(el=>el.innerHTML=el.dataset.zh);document.title="任欣悦 · 作品集"}
+document.querySelectorAll(".lang button").forEach(b=>{b.classList.toggle("on",b.dataset.lang===LANG);b.setAttribute("aria-pressed",b.dataset.lang===LANG);b.addEventListener("click",()=>{
+ if(b.dataset.lang===LANG)return;
+ try{localStorage.setItem("lang",b.dataset.lang);sessionStorage.setItem("lsw",String(scrollY))}catch(e){}
+ document.body.classList.add("lsw");setTimeout(()=>location.reload(),300);
+})});
+const P=[
+ {t:"Fragpunk",tz:"界外狂潮",gz:"5v5 英雄射击",dz:"网易 UX 设计实习：为一款 5v5 英雄射击游戏设计了七个已上线的系统与运营活动。",pz:"PC · 网易",g:"5v5 hero shooter",k:"Team",ch:"case",plat:"PC · NetEase",d:"UX design internship at NetEase: seven shipped systems and live events for a 5v5 hero shooter.",u:"fragpunk",link:"https://jwkc.163.com/index.html#/",img:"img/frag/cover.jpg",c:["#d6e2bd","#3c5a1e"],m:"mad",web:0,cs:"frag"},
+ {t:"Aotenjo",tz:"青天井",gz:"麻将肉鸽",dz:"一款麻将 × 肉鸽构筑游戏。我主导了它 Steam 版本的 UI/UX 全面改版。",g:"Mahjong roguelike",k:"Team",ch:"case",plat:"Steam",d:"A mahjong \u00d7 roguelike deck-builder. I led the full UI/UX overhaul for its Steam release.",u:"aotenjo",link:"https://store.steampowered.com/app/3066570/",img:"img/aotenjo/cover.jpg",c:["#c3e0d8","#2f6f62"],m:"bubble",web:0,cs:1},
+ {t:"And Then We Go Party At The Shore",tz:"海边终幕旅行",gz:"叙事冒险 · UI/UX",dz:"一段在手工童话剧场里的四幕超现实旅程：用石头剪刀布换头，扮演别人的角色。我负责游戏设计、UI/UX、叙事与视觉。",g:"Narrative adventure · UI/UX",k:"Team",ch:"case",plat:"Steam",d:"A surreal four-act journey through a handcrafted theatre, where you swap heads to play other roles. Game design, UI/UX, narrative and visuals.",u:"party-at-the-shore",link:"https://store.steampowered.com/app/4461390/",img:"img/party/cover.jpg",c:["#e6f0d8","#3d6b2e"],m:"bubble",web:0,cs:"party"},
+ {t:"Circus Mania",tz:"马戏团大师",gz:"轻策略",dz:"一款关于动物传球的策略游戏，由八人团队在两个月内完成。我负责它的交互与 HUD 设计。",g:"Light strategy",k:"Team",ch:"case",plat:"itch.io",d:"A strategy game about animals passing a ball, made by eight people in two months. I designed its interaction and HUD.",u:"circus-mania",link:"https://emexo.itch.io/circus-mania-mss-page",img:"img/circus/cover.jpg",c:["#f0cbc9","#8a2b57"],m:"bubble",web:1,cs:"circus"},
+ {t:"Feather Land",tz:"鸟语森林",gz:"治愈放置",dz:"一款常驻桌面的治愈系专注放置游戏。我负责 UX，并修改了部分 UI。",g:"Cozy idle",k:"Team",ch:"case",plat:"Steam",d:"A cozy idle focus game that lives on your desktop. I worked on its UX and revised part of the UI.",u:"feather-land",link:"https://store.steampowered.com/app/3661430/",img:"img/feather/cover.jpg",c:["#d9ecd2","#3f7a4a"],m:"bubble",web:0,cs:"feather"},
+ {t:"Riso Aquarium",tz:"Riso Aquarium",gz:"AI 智能体 · 网页",dz:"一个由 AI 扮演印刷师的网页：聊天了解你想要的鱼缸，再把它印成会动的 riso 版画。",g:"AI agent",k:"Solo",ch:"code",plat:"Web",pz:"网页",d:"An AI agent plays a riso printer: it asks what aquarium you want, then prints it as an animated riso proof.",u:"riso-aquarium",link:"https://riso-aquarium.vercel.app/",img:"img/riso/cover.jpg",c:["#f3eee3","#ff48b0"],m:"bubble",web:1,cs:"riso"},
+ {t:"Feelograph",tz:"Feelograph",gz:"无障碍产品设计",dz:"为视障人群设计的相机：把照片变成可触摸的打印卡片和语音描述。",g:"Accessibility · Hardware",k:"Solo",ch:"product",plat:"Physical prototype",pz:"实体原型",d:"A camera for blind and visually impaired people that turns a photo into a tactile print and an audio description.",u:"feelograph",link:"",img:"img/feelo/cover.jpg",c:["#f2ebe4","#c8553d"],m:"bubble",web:0,cs:"feelo"},
+ {t:"Leave me in my bubble!",gz:"动作",dz:"四个外星人，四种信念，一个问题：泡泡到底是什么？",g:"Action",k:"Team",d:"Four aliens. Four beliefs. One question: what is a bubble?",u:"leave-me-in-my-bubble",c:["#ffd6e0","#ff4f81"],m:"bubble",web:0},
+ {t:"The Art of Failure",gz:"平台跳跃",dz:"利用你的“前世”跨越障碍，到达新的高度。",g:"Platformer",k:"Solo",d:"Use your past lives to overcome obstacles and reach new heights.",u:"the-art-of-failure",c:["#dfe5ff","#2b4bff"],m:"fail",web:1},
+ {t:"Focus on Madness 2.0",gz:"动作",g:"Action",k:"Team",d:"",u:"focus-on-madness-20",c:["#161616","#e8ff59"],m:"mad",web:1},
+ {t:"Lighting Up",gz:"平台跳跃",dz:"骑行穿过一片梦幻森林。",g:"Platformer",k:"Solo",d:"Ride through an enchanting forest.",u:"lighting-up",c:["#0f2a22","#ffe27a"],m:"light",web:1},
+ {t:"What's the Control?",gz:"解谜",g:"Puzzle",k:"Solo",d:"",u:"whats-the-control",c:["#fff1c9","#ff7a1a"],m:"ctrl",web:1},
+ {t:"Dreams of the Departed",gz:"视觉小说",g:"Visual novel",k:"Solo",d:"",u:"dreams-of-the-departed",c:["#221a3a","#b9a6ff"],m:"dream",web:1},
+ {t:"MadLibs Leap'n'Fill",gz:"动作",g:"Action",k:"Solo",d:"",u:"madlibs-leapnfill",c:["#e3f6ec","#0aa36b"],m:"lib",web:1},
+ {t:"Auction of Jewels",gz:"卡牌",g:"Card game",k:"Solo",d:"",u:"auction-of-jewels",c:["#f2e8ff","#8a2be2"],m:"jewel",web:0}
+];
+const L=[["itch.io","https://xinyueren.itch.io/"],["LinkedIn","https://www.linkedin.com/in/xinyue-ren-18325a271/"],["Cosplay","https://rexidnyu.wixsite.com/cosplay-rxy"],["Rexidnyu@gmail.com","mailto:Rexidnyu@gmail.com"]];
+const T=p=>ZH&&p.tz||p.t,G=p=>ZH&&p.gz||p.g,K=p=>ZH?(p.k==="Team"?"团队":"个人"):p.k;
+const plat=p=>(ZH&&p.pz)||p.plat||(p.web?tr("Browser","浏览器"):tr("Download","下载")),url=p=>p.link||"https://xinyueren.itch.io/"+p.u,cs=p=>"#w-"+p.u;
+const desc=p=>(ZH?p.dz:p.d)||(ZH?G(p)+"游戏"+(p.web?"，可在浏览器中直接游玩。":"。"):p.g+" game"+(p.web?", playable in the browser.":"."));
+const pad=i=>String(i+1).padStart(2,"0");
+
+/* generative cover art: one motif per game */
+function art(p){
+ if(p.img)return `<img src="${p.img}" alt="${p.t} screenshot" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block">`;
+ const [b,a]=p.c,W=400,H=300;let s="";
+ const R=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join("");
+ switch(p.m){
+  case"bubble":s=R(7,i=>`<circle cx="${80+i*45%260}" cy="${70+(i*67)%170}" r="${18+(i*13)%46}" fill="none" stroke="${a}" stroke-width="3"/>`)+`<circle cx="200" cy="150" r="60" fill="${a}" opacity=".9"/>`;break;
+  case"fail":s=R(5,i=>`<rect x="${60+i*60}" y="${230-i*40}" width="70" height="14" rx="3" fill="${a}"/>`)+R(3,i=>`<rect x="${100+i*55}" y="${170-i*38}" width="18" height="30" rx="9" fill="${a}" opacity="${.25+i*.25}"/>`);break;
+  case"mad":s=R(8,i=>`<rect x="${200-i*20}" y="${150-i*15}" width="${i*40}" height="${i*30}" fill="none" stroke="${a}" stroke-width="2" transform="rotate(${i*7} 200 150)"/>`);break;
+  case"light":s=R(9,i=>`<path d="M${20+i*45} 270 L${45+i*45} ${130+(i*37)%70} L${70+i*45} 270Z" fill="#1d4a3b"/>`)+R(14,i=>`<circle cx="${30+(i*53)%340}" cy="${40+(i*71)%150}" r="${2+i%3}" fill="${a}"/>`);break;
+  case"ctrl":s=`<rect x="110" y="95" width="180" height="110" rx="55" fill="${a}"/><rect x="148" y="140" width="40" height="12" rx="3" fill="${b}"/><rect x="162" y="126" width="12" height="40" rx="3" fill="${b}"/><circle cx="240" cy="135" r="9" fill="${b}"/><circle cx="258" cy="160" r="9" fill="${b}"/><text x="200" y="75" text-anchor="middle" font-size="36" fill="${a}" font-family="Geist">?</text>`;break;
+  case"dream":s=`<circle cx="280" cy="100" r="44" fill="${a}"/><circle cx="298" cy="88" r="40" fill="${b}"/>`+R(6,i=>`<line x1="40" x2="360" y1="${200+i*14}" y2="${200+i*14}" stroke="${a}" opacity="${1-i*.15}" stroke-width="2"/>`);break;
+  case"lib":s=R(5,i=>`<rect x="60" y="${60+i*40}" width="${120+(i*70)%160}" height="12" rx="6" fill="${a}" opacity=".35"/><rect x="${200+(i*30)%80}" y="${72+i*40}" width="80" height="3" fill="${a}"/>`)+`<circle cx="320" cy="70" r="14" fill="${a}"/>`;break;
+  case"jewel":s=R(3,i=>`<g transform="translate(${110+i*90} ${150+(i%2?-30:20)})"><path d="M-30 -10 L-15 -30 L15 -30 L30 -10 L0 32Z" fill="${a}" opacity="${.5+i*.25}"/><path d="M-30 -10 L30 -10" stroke="${b}" stroke-width="2"/></g>`);break;
+ }
+ return `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid slice"><rect width="${W}" height="${H}" fill="${b}"/>${s}</svg>`;
+}
+
+/* ---- render D: table of contents + live preview ---- */
+const HL=Array.from({length:16},(_,i)=>`var(--c${i%8})`);
+const toc=document.querySelector(".toc"),card=document.querySelector(".card"),cnt=document.querySelector(".cnt");
+const ch=ZH?[["精选","UI/UX 案例","case"],["实验","创意编程","code"],["物件","产品设计","product"],["游戏","个人作品","Solo"],["游戏","团队作品","Team"]]:[["Featured","UI/UX case studies","case"],["Experiments","Creative coding","code"],["Objects","Product design","product"],["Games","Solo","Solo"],["Games","Team","Team"]];
+let tstyle="cards";try{tstyle=localStorage.getItem("toc")||"cards"}catch(e){}
+if(!["list","cards","chapters"].includes(tstyle))tstyle="cards";
+const TOCS=[["cards","Cards","卡片"],["list","Contents","目录"],["chapters","Sections","分区"]];
+const sw=document.querySelector(".sw");
+sw.innerHTML=TOCS.map(([k,e,z],j)=>`<button data-toc="${k}" data-c="${tr(e,z)}"><b>${"ABC"[j]}</b>${tr(e,z)}</button>`).join("");
+const inCh=k=>P.map((p,i)=>[p,i]).filter(([p])=>(p.ch||p.k)===k);
+let rows=[],order=[],dsel=-1;
+function buildTOC(){
+ const vm=document.getElementById("v-marker");vm.dataset.toc=tstyle;
+ sw.querySelectorAll("button").forEach(b=>{b.classList.toggle("on",b.dataset.toc===tstyle);b.setAttribute("aria-pressed",b.dataset.toc===tstyle)});
+ if(tstyle==="cards")toc.innerHTML=ch.map(([a,b,k])=>`<h4><span>${a} · ${b}</span><span>${inCh(k).length}</span></h4><div class="tc-grid">`+inCh(k).map(([p,i])=>`<a class="tc" href="${cs(p)}" data-i="${i}" style="--h:${HL[i]}" data-c="Read"><span class="tc-im">${art(p)}</span><span class="tc-n">p. ${pad(i)}</span><b><span>${T(p)}</span></b><span class="gn">${G(p)} · ${plat(p)}</span></a>`).join("")+`</div>`).join("");
+ else if(tstyle==="chapters")toc.innerHTML=ch.map(([a,b,k],ci)=>`<section class="tch"><div class="tch-h"><span class="tch-no">${String(ci+1).padStart(2,"0")}</span><span>${a}</span><b>${b}</b></div><div class="tch-l">`+inCh(k).map(([p,i])=>`<a href="${cs(p)}" data-i="${i}" style="--h:${HL[i]}" data-c="Read"><span class="t">${T(p)}</span><span class="gn">${G(p)}</span><span class="pg">${pad(i)}</span></a>`).join("")+`</div></section>`).join("");
+ else toc.innerHTML=ch.map(([a,b,k])=>`<h4><span>${a} · ${b}</span><span>p.</span></h4>`+inCh(k).map(([p,i])=>`<a href="${cs(p)}" data-i="${i}" style="--h:${HL[i]}" data-c="Read">${T(p)}<span class="gn">${G(p)}</span><span class="lead"></span><span class="pg">${pad(i)}</span></a>`).join("")).join("");
+ rows=[...toc.querySelectorAll("a")];order=rows.map(r=>+r.dataset.i);
+ toc.classList.remove("swap");void toc.offsetWidth;toc.classList.add("swap");
+ if(tstyle==="list"){
+  rows.forEach(r=>{
+   r.addEventListener("pointerenter",e=>{if(e.pointerType==="mouse")dshow(+r.dataset.i)});
+   r.addEventListener("click",e=>{if(+r.dataset.i!==dsel){e.preventDefault();dshow(+r.dataset.i)}});
+  });
+  dshow(order.includes(dsel)?dsel:order[0]);
+ }
+ lenis&&lenis.resize();
+ flyBuild();
+}
+/* intro: thumbnails sit as a curved strip at the bottom of the first screen, then fly into the card grid on scroll */
+const fly=document.querySelector(".fly");let flyEls=[],flyT0=0,flyDone=false;
+function flyBuild(){
+ const vm=document.getElementById("v-marker");
+ const ok=tstyle==="cards"&&!still;
+ vm.classList.toggle("fly-on",ok);vm.classList.remove("fly-done");flyDone=false;
+ fly.innerHTML="";flyEls=[];if(!ok)return;
+ const ims=[...toc.querySelectorAll(".tc-im")];
+ flyEls=ims.map(im=>{const e=document.createElement("i");e.innerHTML=im.innerHTML;fly.appendChild(e);return{e,im}});
+}
+const clamp=(v,a,b)=>Math.min(b,Math.max(a,v)),ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2,eOut=t=>1-Math.pow(1-t,3);
+function flyTick(now){
+ requestAnimationFrame(flyTick);
+ const vm=document.getElementById("v-marker");
+ const act=flyEls.length&&document.body.className==="v-marker"&&vm.classList.contains("fly-on")&&document.querySelector(".ld.done");
+ if(!act){fly.classList.remove("on");flyT0=0;return}
+ if(!flyT0)flyT0=now;
+ const W=innerWidth,H=innerHeight,n=flyEls.length,mob=W<760;
+ const p=clamp(scrollY/(H*.75),0,1);
+ if(p>=1){if(!flyDone){flyDone=true;vm.classList.add("fly-done");fly.classList.remove("on")}return}
+ if(flyDone){flyDone=false;vm.classList.remove("fly-done")}
+ fly.classList.add("on");
+ const cw=mob?104:clamp(W*.11,120,170),chh=cw*.75,gap=mob?10:16;
+ const total=n*cw+(n-1)*gap,drift=Math.sin((now-flyT0)/5200)*Math.min(60,W*.04);
+ const x0=(W-total)/2+drift,base=H-chh/2-(mob?92:96),R=W*2.4;
+ flyEls.forEach(({e,im},j)=>{
+  const cx=x0+j*(cw+gap)+cw/2,dx=cx-W/2;
+  const sy=base+(R-Math.sqrt(Math.max(R*R-dx*dx,0)));
+  const rot=Math.asin(clamp(dx/R,-1,1))*180/Math.PI;
+  const intro=eOut(clamp((now-flyT0-j*45)/900,0,1));
+  const r=im.getBoundingClientRect();
+  const s=j/Math.max(n-1,1)*.3,q=ease(clamp((p-s*.6)/(1-.3*.6),0,1));
+  const w=cw+(r.width-cw)*q,h=chh+(r.height-chh)*q;
+  const x=(cx-cw/2)+(r.left-(cx-cw/2))*q;
+  const y=(sy-chh/2+(1-intro)*H*.45)+(r.top-(sy-chh/2+(1-intro)*H*.45))*q;
+  e.style.width=w+"px";e.style.height=h+"px";
+  e.style.transform=`translate3d(${x}px,${y}px,0) rotate(${rot*(1-q)}deg)`;
+  e.style.opacity=q>0?1:intro;
+ });
+}
+requestAnimationFrame(flyTick);
+function dshow(i){
+ dsel=i;const p=P[i];
+ rows.forEach(r=>r.classList.toggle("sel",+r.dataset.i===i));
+ card.style.setProperty("--h",HL[i]);
+ card.innerHTML=`<div class="swap"><div class="im">${art(p)}<span class="pgno crayon">p. ${pad(i)}</span></div><div class="tx"><h3>${T(p)}</h3><p>${desc(p)}</p><div class="row"><span style="color:var(--mut)">${G(p)} · ${K(p)} · ${plat(p)}</span><a class="crayon" href="${cs(p)}" data-c="Read">${tr("Case study →","查看案例 →")}</a></div></div></div>`;
+ cnt.textContent=`${order.indexOf(i)+1} / ${order.length}`;
+}
+const step=d=>dshow(order[(order.indexOf(dsel)+d+order.length)%order.length]);
+document.querySelector(".pv-p").addEventListener("click",()=>step(-1));
+document.querySelector(".pv-n").addEventListener("click",()=>step(1));
+sw.querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>{
+ if(b.dataset.toc===tstyle)return;tstyle=b.dataset.toc;try{localStorage.setItem("toc",tstyle)}catch(e){}
+ document.querySelector(".pv").classList.remove("on");buildTOC();
+}));
+/* letters drift into italic serif and back */
+const swl=document.querySelector(".d-intro p");
+(function wrapLetters(n){[...n.childNodes].forEach(c=>{if(c.nodeType===3){const fr=document.createDocumentFragment();[...c.textContent].forEach(ch=>{const sp=document.createElement("span");sp.textContent=ch;if(/\w/.test(ch))sp.className="l";fr.appendChild(sp)});c.replaceWith(fr)}else wrapLetters(c)})})(swl);
+const letters=[...swl.querySelectorAll(".l")];
+setInterval(()=>{if(document.body.className!=="v-marker"||still)return;const l=letters[Math.random()*letters.length|0];l.classList.add("it");setTimeout(()=>l.classList.remove("it"),1200)},300);
+/* loader: one dot per project pops in, then they join into a striped bar */
+const ld=document.querySelector(".ld");
+ld.querySelector(".rw").innerHTML=P.map((p,i)=>`<i style="--h:${HL[i]};--i:${i}"></i>`).join("");
+function loader(){
+ if(still){ld.classList.add("done");return}
+ ld.className="ld";
+ requestAnimationFrame(()=>requestAnimationFrame(()=>ld.classList.add("pop")));
+ setTimeout(()=>ld.classList.add("merge"),1000);
+ setTimeout(()=>ld.classList.add("done"),1600);
+}
+/* ---- Aotenjo: full case study ---- */
+const A="img/aotenjo/";
+const fig=(f,alt,cap)=>`<figure><img src="${A}${f}.jpg" alt="${alt}" loading="lazy"><figcaption class="cap">${cap}</figcaption></figure>`;
+const HS_E=[
+ ["Status","top-left",12,14,"Stage progress and target score in one place, so the big goal is always in view."],
+ ["Decision aid","top-centre",49,12,"The hand-type and score calculator sits at the visual centre and updates live as tiles are selected, so every choice shows its payoff before you commit."],
+ ["Info hub","top-right",88,12,"Coins, settings, Patterns and Wall share one quiet corner. Any secondary information is one click away."],
+ ["Consumables","bottom-left",16,91,"Right next to the hand, following proximity. In playtests, this placement made players use their items more often."],
+ ["Core actions","bottom-centre",66,91,"Play is centred and dominant; Discard and mode sit to the right in a clear, hard-to-misread order."]];
+const TABS_E=[["Level overview","hub-level","New. Current stage, target score and upcoming bosses: context for planning the whole run.",1],["Patterns","hub-pattern","Every scoring pattern in one list, so hands are easy to compare while building.",0],["Wall","hub-wall","Remaining tiles, now one tab away from what has already been discarded.",0],["River","hub-river","New. Every tile discarded this round, so players can trace and rethink their reads.",1]];
+const OLDF_E=[[10,"Item reward"],[11,"Settlement"],[12,"Pattern pack"],[13,"Pack upgrade"],[14,"Shop"],[15,"Choose path"],[17,"Path reward"]];
+const NEWF_E=["Settlement + rewards","Pattern pack","Shop","Choose path","Path reward"];
+const SECS_E=[["context","Context"],["audit","Audit"],["problems","Problems"],["loop","Turn loop"],["research","Research"],["visual","Visual direction"],["wireframes","Wireframes"],["hifi","Hi-fi testing"],["hud","Final HUD"],["hub","Info hub"],["between","Between rounds"],["collections","Collections"],["shipped","Shipped"],["reflection","Reflection"]];
+/* ---- Aotenjo: Chinese version ---- */
+const HS_Z=[
+ ["状态区","左上",12,14,"关卡进度与目标分数集中在一处，玩家随时知道这一局要打到多少分。"],
+ ["决策辅助","顶部居中",49,12,"番型与分数计算器放在视觉中心，选牌时实时更新：每一次出牌前，玩家都能先看到收益。"],
+ ["信息枢纽","右上",88,12,"金币、设置、番型和牌山收在同一个安静的角落，所有次要信息都只需一次点击。"],
+ ["消耗品","左下",16,91,"按照就近原则放在手牌旁边。测试中，这个位置让玩家使用道具的频率明显提高。"],
+ ["核心操作","底部居中",66,91,"「出牌」居中且最醒目，「弃牌」和模式切换排在右侧，顺序清楚、不易误触。"]];
+const TABS_Z=[["关卡概览","hub-level","新增。当前关卡、目标分数和接下来的 Boss，帮玩家规划整局。",1],["番型","hub-pattern","所有计分番型集中在一个列表里，组牌时方便对比。",0],["牌山","hub-wall","剩余牌张，和已打出的牌只隔一个标签页。",0],["牌河","hub-river","新增。本轮打出的每一张牌，方便玩家回看、修正自己的判断。",1]];
+const OLDF_Z=[[10,"道具奖励"],[11,"结算"],[12,"番型包"],[13,"番型包升级"],[14,"商店"],[15,"选择路线"],[17,"路线奖励"]];
+const NEWF_Z=["结算 + 奖励","番型包","商店","选择路线","路线奖励"];
+const SECS_Z=[["context","项目背景"],["audit","现状梳理"],["problems","问题定义"],["loop","回合拆解"],["research","竞品分析"],["visual","视觉方向"],["wireframes","线框方案"],["hifi","高保真测试"],["hud","最终界面"],["hub","信息枢纽"],["between","局间流程"],["collections","收藏系统"],["shipped","上线成果"],["reflection","复盘"]];
+function AOT_ZH(p,i,n){
+ const sec=(id,k,h)=>`<section class="ao-sec" id="s-${id}" data-s="${id}"><p class="k rv">${k}</p><h2 class="rv">${h}</h2>`;
+ return `<div class="ao">
+ <div class="ao-bar"><button class="k-back" data-c="Back">← 目录</button><a href="${url(p)}" data-c="Play">在 Steam 上游玩 ↗</a><i class="ao-prog"></i></div>
+ <header class="ao-hero">
+  <div><span class="tag rv">案例 · UI/UX 改版</span><h1 class="sp">${T(p)}</h1>
+  <p class="rv">一款麻将 × 肉鸽构筑游戏的 UI/UX 全面改版：从视觉风格，到局内布局，再到局间流程。</p></div>
+  <div class="ao-key rv"><img src="${A}keyart.jpg" alt="《青天井》主视觉"></div>
+ </header>
+ <div class="ao-meta rv"><div><span>角色</span>UI/UX 设计师，主导视觉与交互改版</div><div><span>团队</span>5 人独立团队</div><div><span>周期</span>2024–2025</div><div><span>工具</span>Adobe XD、Photoshop、Unity</div><div><span>状态</span>已在 Steam 发售</div></div>
+ <div class="ao-glance">
+  <div class="rv"><b><i>7 → 5</i></b><span>局间界面数量，通过合并相关步骤实现</span></div>
+  <div class="rv"><b><i>2 → 1</i></b><span>两个参考弹窗合并为一个信息枢纽，并新增两个标签页</span></div>
+  <div class="rv"><b><i>3 → 1</i></b><span>三个收藏入口统一为一个分栏式收藏中心</span></div>
+ </div>
+ <div class="ba rv"><div class="ba-in"><img src="${A}final-hud.jpg" alt="改版后的局内界面"><img class="old" src="${A}old-hud.jpg" alt="原版局内界面"><input type="range" min="0" max="100" value="50" aria-label="对比改版前后的局内界面"><span class="ln"></span><span class="ba-l a">改版前</span><span class="ba-l b">改版后</span></div><p class="cap">拖动滑块，对比原版与上线版本的局内界面。</p></div>
+
+ <div class="ao-body">
+ <nav class="ao-toc" aria-label="章节">${SECS.map(([id,t])=>`<a href="#s-${id}" data-go="${id}">${t}</a>`).join("")}</nav>
+ <article>
+ ${sec("context","项目背景","项目从哪里开始")}
+  <p class="rv">《青天井》（Aotenjo）把麻将规则和肉鸽构筑结合在一起。一局游戏中，玩家收集、升级牌张，搭配道具和遗物，击败 Boss 关卡，不断冲击更高的分数。</p>
+  <p class="rv">我加入这支五人团队时，核心玩法已经完成，界面却没有跟上。反复出现的问题有三类：</p>
+  <ul class="rv"><li><b>风格。</b>扁平、通用的界面和麻将题材毫无关联，游戏缺少自己的气质。</li><li><b>层级。</b>操作和信息的视觉权重一样，玩家每次出牌前都要先在屏幕上“筛选”一遍。</li><li><b>流程。</b>简单的任务要经过过多的界面和弹窗，打断了一局游戏的节奏。</li></ul>
+  <p class="rv">我的工作是重建整套 UI/UX：视觉方向、局内布局，以及局内与局间的流程。</p>
+ </section>
+ ${sec("audit","现状梳理","梳理现有版本")}
+  <p class="rv">动手修改之前，我先把现有版本的每个界面都截了下来：菜单、收藏、局内面板，以及局间的每一步。并排摆在一起，问题一目了然：几乎每个界面都有同一条拥挤的底栏，一个界面只承担一个功能，关键信息被拆散在不同的窗口里。</p>
+  <figure class="rv"><div class="g6">${[0,1,2,3,4,7,8,9,10,11,12,13,14,15,17,18,19,22].map(k=>`<img src="${A}audit-${k}.jpg" alt="原版界面" loading="lazy">`).join("")}</div><figcaption class="cap">原版界面清单（部分）。</figcaption></figure>
+ </section>
+ ${sec("problems","问题定义","哪些地方挡住了玩家")}
+  <figure class="rv hs" id="old-hs"><img src="${A}old-hud.jpg" alt="原版局内界面" loading="lazy"><button style="left:88%;top:16%" aria-label="问题 1">1</button><button style="left:46%;top:92%" aria-label="问题 2">2</button></figure>
+  <div class="cards">
+   <div class="rv"><h4>1 · 消耗品离手牌太远</h4><p>一次性道具放在右上角。要使用时，玩家得抬眼、找图标、再低头回到手牌。这段绕路打断了思考，道具常常被遗忘，一整层策略因此被浪费。</p></div>
+   <div class="rv"><h4>2 · 底栏里所有元素都在“抢”</h4><p>出牌、跳过和剩余弃牌数、金币、模式并排摆放，样式完全相同。每个元素都在争夺注意力，玩家每一步都要先扫视、再过滤。</p></div>
+  </div>
+  <h3 class="rv">番型和牌山分散在两个窗口</h3>
+  <p class="rv">番型（计分牌型）和牌山（剩余牌张）是玩家规划手牌时需要对照的两份信息，原版却把它们分别放在两个覆盖牌桌的窗口里。</p>
+  <div class="loop rv"><span>打开番型</span><i>→</i><span>阅读</span><i>→</i><span>关闭</span><i>→</i><span>打开牌山</span><i>→</i><span>阅读</span><i>→</i><span>关闭</span><i>→</i><span class="x">靠记忆对照</span></div>
+  <p class="rv">对照两份信息需要六步操作，而且玩家必须一边看一份、一边在脑中记住另一份，认知负担很重。</p>
+  <figure class="rv"><div class="g2"><img src="${A}old-patterns.jpg" alt="原版番型窗口" loading="lazy"><img src="${A}old-wall.jpg" alt="原版牌山窗口" loading="lazy"></div><figcaption class="cap">原版的番型与牌山窗口，一次只能打开一个。</figcaption></figure>
+ </section>
+ ${sec("loop","回合拆解","拆解一个回合")}
+  <p class="rv">我画出了回合循环：选牌；出牌、弃牌或跳过；校验牌型；按“符 × 番”计分；重复直到四次出牌用完。这个循环可以拆成三个时刻，每个时刻对界面的需求都不同。</p>
+  <div class="ph3 rv"><div><b>决策</b><p>读手牌，规划组合。</p><em>需要一眼可得的决策辅助</em></div><div><b>行动</b><p>出牌、弃牌或跳过。</p><em>需要清晰、不会误解的操作</em></div><div><b>计分</b><p>看到计划兑现。</p><em>需要即时、有爽感的反馈</em></div></div>
+  <h3 class="rv">设计原则</h3>
+  <div class="pr rv"><div><span><b>信息不打断操作。</b>用一个随手可及的轻量层，取代分散的窗口。</span></div><div><span><b>操作有明确优先级。</b>主操作最突出，其他操作在视觉上明显退后。</span></div><div><span><b>放大奖励感。</b>用动效和音效，让打出一手好牌的感觉真的“好”。</span></div></div>
+  <div class="g3 clips rv" style="margin-top:28px"><figure><video src="${A}clip-fan.mp4" muted loop playsinline autoplay preload="metadata" aria-label="牌张效果在手牌上方弹出 +5 番"></video><figcaption class="cap">牌张效果在手牌上方弹出 +5 番</figcaption></figure><figure><video src="${A}clip-dye.mp4" muted loop playsinline autoplay preload="metadata" aria-label="染色：牌张的变化在原位播放动画"></video><figcaption class="cap">染色：牌张的变化在原位播放动画</figcaption></figure><figure><video src="${A}clip-boss.mp4" muted loop playsinline autoplay preload="metadata" aria-label="Boss 关：计分时符数逐步累加"></video><figcaption class="cap">Boss 关：计分时符数逐步累加</figcaption></figure></div>
+ </section>
+ ${sec("research","竞品分析","同类构筑游戏怎么做")}
+  <p class="rv">策略卡牌玩家会带着其他游戏养成的习惯进来。我体验了两款同类参考，判断我们应该沿用什么、避开什么。</p>
+  <div class="cards">
+   <div class="rv"><h4>杀戮尖塔</h4><p><b>痛点。</b>一次性药水放在左上角，和被动信息挤在一起，战斗中很容易忘记使用。</p><p><b>对本项目的启发。</b>消耗品放在手牌旁边，让“用道具”成为出牌的延伸，而不是一次绕路。</p></div>
+   <div class="rv"><h4>Balatro</h4><p><b>值得借鉴。</b>不同类型的增益通过位置和尺寸清楚地区分开。</p><p><b>对本项目的启发。</b>按类型给效果分组，把长期被动和临时加成分开摆放，让玩家一眼读懂自己的构筑。</p></div>
+  </div>
+ </section>
+ ${sec("visual","视觉方向","视觉方向")}
+  <p class="rv">第一印象本身就是体验的一部分。原版界面看起来像原型，既营造不出沉浸感，也撑不起题材应有的文化气质。我围绕中式美学、禅意和宣纸质感做了情绪板，团队最终确定以新中式水墨风格作为所有 UI 的统一规范。</p>
+  <div class="rv">${fig("moodboard","水墨山水、纸张质感与渐变的情绪板","情绪板：渐变、纸张质感与山水研究。")}</div>
+  <div class="g2 rv" style="margin-top:14px">${fig("bg-normal","青绿色关卡背景","普通关卡使用沉静的青绿色牌桌。")}${fig("bg-boss","赭红色 Boss 背景","Boss 关切换为赭红色，玩家只看牌桌颜色就能分辨。")}</div>
+ </section>
+ ${sec("wireframes","线框方案","线框：两种布局方案")}
+  <p class="rv">低保真线框只验证层级和流程，不讨论好不好看。两个方案都把“要操作的”和“只需读的”分开，也都缩短了从手牌到操作的距离。</p>
+  <div class="g2 opt">
+   <div class="rv"><img src="${A}wf-a.jpg" alt="方案 A 线框" loading="lazy"><img src="${A}wf-a-c.jpg" alt="方案 A 上色稿" loading="lazy" style="margin-top:8px"><h4>方案 A · 状态在上，操作在下</h4><p>操作沿底部排开，紧贴手牌；消耗品移到手牌上方；金币、番型、牌山收拢到右上角，远离操作区。</p></div>
+   <div class="rv"><img src="${A}wf-b.jpg" alt="方案 B 线框" loading="lazy"><img src="${A}wf-b-c.jpg" alt="方案 B 上色稿" loading="lazy" style="margin-top:8px"><h4>方案 B · 出牌紧贴手牌</h4><p>出牌按钮直接放在手牌上方，其他操作放在次级一行；消耗品移到右侧竖栏，预览信息移到左下。</p></div>
+  </div>
+  <div class="note rv"><b>决策。</b>团队评审后选择了方案 A：结构最清晰，保护了玩家的主路径，三条原则都满足。它“状态区 / 操作区”的划分成为最终界面的骨架。</div>
+ </section>
+ ${sec("hifi","高保真测试","高保真：质感与扁平，放进引擎里验证")}
+  <p class="rv">我在方案 A 的基础上做了两种视觉方向，并都放进引擎，看它们在真实游玩中的表现。</p>
+  <div class="g2 opt">
+   <div class="rv"><img src="${A}hifi-a.jpg" alt="质感方向" loading="lazy"><h4>A · 质感</h4><p>宣纸质感的表面，古典而雅致。氛围和题材契合度明显更强，但信息面板更难读。</p></div>
+   <div class="rv"><img src="${A}hifi-b.jpg" alt="扁平方向" loading="lazy"><h4>B · 扁平</h4><p>用色块区分信息层级。玩家普遍更快找到主操作，道具靠近手牌也减少了视线移动。</p></div>
+  </div>
+  <div class="rv" style="margin-top:22px">${fig("hifi-ab","融合方向","融合：表层用 A 的质感，底层用 B 的清晰面板。")}</div>
+  <p class="rv" style="margin-top:18px">最终方向保留 A 的质感，让界面贴合题材；同时借用 B 的干净面板，保证信息的可读性。</p>
+ </section>
+ ${sec("hud","最终界面","最终的局内界面")}
+  <p class="rv">点击数字，查看每个区域的作用。</p>
+  <figure class="rv hs" id="new-hs"><img src="${A}final-hud.jpg" alt="最终局内界面" loading="lazy">${HS.map((h,j)=>`<button style="left:${h[2]}%;top:${h[3]}%" data-h="${j}" aria-label="${h[0]}">${j+1}</button>`).join("")}</figure>
+  <div class="hs-t rv">${HS.map((h,j)=>`<button data-h="${j}"><b>${j+1} · ${h[0]}</b><span>${h[4]}</span></button>`).join("")}</div>
+ </section>
+ ${sec("hub","信息枢纽","把番型和牌山合并成一个信息枢纽")}
+  <p class="rv">我用一个覆盖在牌桌上的分栏面板，取代了原来分开的窗口。玩家一次点击就能在参考信息之间切换，不会丢失当前位置；新增的两个标签页，补上了原版从未覆盖的信息缺口。</p>
+  <div class="tabs rv" role="tablist">${TABS.map((t,j)=>`<button role="tab" data-t="${j}">${t[0]}${t[3]?"<small>新</small>":""}</button>`).join("")}</div>
+  <div class="tabv rv"><img src="${A}${TABS[0][1]}.jpg" alt="信息枢纽标签页" loading="lazy"><p class="cap"></p></div>
+ </section>
+ ${sec("between","局间流程","局间：从 7 个界面到 5 个")}
+  <p class="rv">每轮结束后，原版要带玩家走过七个独立界面，每个只做一件事。玩家要点过一大串界面，才能回到游戏里。</p>
+  <div class="flow rv"><div class="lab"><span>改版前 · 7 个界面</span></div><div class="row" style="grid-template-columns:repeat(7,minmax(0,1fr))">${OLDF.map(([k,t])=>`<figure><img src="${A}audit-${k}.jpg" alt="${t}" loading="lazy"><figcaption>${t}</figcaption></figure>`).join("")}</div>
+  <div class="lab"><span>改版后 · 5 个界面</span></div><div class="row" style="grid-template-columns:repeat(5,minmax(0,1fr))">${NEWF.map((t,j)=>`<figure><img src="${A}flow-new-${j+1}.jpg" alt="${t}" loading="lazy"><figcaption>${t}</figcaption></figure>`).join("")}</div></div>
+  <p class="rv" style="margin-top:22px">我和游戏策划紧密配合，把相关步骤合并：奖励直接在结算界面发放，番型包、商店和路线选择串成一条连续的链路。玩家更快回到游戏，一局的节奏也得以保持。</p>
+ </section>
+ ${sec("collections","收藏系统","收藏：三个入口合为一个")}
+  <p class="rv">番型、牌组和道具各有各的入口和布局。玩家在它们之间来回跳转，始终无法对自己拥有的东西形成整体认知。</p>
+  <div class="flow rv"><div class="lab"><span>改版前 · 三个独立界面</span></div><div class="row" style="grid-template-columns:repeat(3,minmax(0,1fr))">${[1,2,3].map(k=>`<img src="${A}coll-old-${k}.jpg" alt="原版收藏界面" loading="lazy">`).join("")}</div>
+  <div class="lab"><span>改版后 · 一个中心，左侧分栏</span></div><div class="row" style="grid-template-columns:repeat(3,minmax(0,1fr))">${[1,2,3].map(k=>`<img src="${A}coll-new-${k}.jpg" alt="改版后的收藏中心" loading="lazy">`).join("")}</div></div>
+  <ul class="rv" style="margin-top:22px"><li><b>一个入口，分类清晰。</b>切换迅速，无需返回再重新进入。</li><li><b>统一的视觉系统。</b>玩家更快建立对收藏的整体认知。</li><li><b>可扩展。</b>新增一个类别，只需在左侧加一个标签页，框架无需改动。</li></ul>
+ </section>
+ <section class="ao-sec" id="s-shipped" data-s="shipped"><p class="k rv">上线成果</p><h2 class="rv">正式版中的样子</h2>
+  <p class="rv">以下画面来自 Steam 正式版。</p>
+  <div class="g2 rv">${["shot-1","shot-2","shot-3","shot-4"].map(k=>`<img src="${A}${k}.jpg" alt="Aotenjo Steam 截图" loading="lazy">`).join("")}</div>
+  <div class="g2 rv" style="margin-top:14px"><figure><video src="${A}clip-deck.mp4" muted loop playsinline autoplay preload="metadata" aria-label="开局前选择牌组"></video><figcaption class="cap">开局前选择牌组</figcaption></figure><figure><img src="${A}cover.jpg" alt="Aotenjo: Infinite Hands 标志" loading="lazy"><figcaption class="cap">商店宣传图。</figcaption></figure></div>
+ </section>
+ ${sec("reflection","复盘","复盘")}
+  <div class="refl rv"><div><b>就近胜过记忆</b><p>大部分改动都可以归结为一个思路：把玩家需要的东西放在他们视线已经停留的地方，而不是让他们去记。</p></div><div><b>在真实游玩中测试</b><p>质感与清晰度的取舍，在效果图上看似平衡；直到两个方向都在游戏里跑起来，问题才真正显现。</p></div><div><b>设计框架，而非页面</b><p>信息枢纽和收藏中心都把未来的新内容变成“多一个标签页”，而不是“多一个界面”。</p></div></div>
+ </section>
+ </article></div>
+ <div class="ao-end"><div class="k-play rv"><h3>来玩${T(p)}</h3><a href="${url(p)}" data-c="Play">在 Steam 上打开 ↗</a></div>
+ <a class="k-next" href="${cs(n)}" data-c="Next"><span>下一个案例</span><b>${T(n)} →</b></a></div>
+ </div>`;
+}
+
+const HS=ZH?HS_Z:HS_E,TABS=ZH?TABS_Z:TABS_E,OLDF=ZH?OLDF_Z:OLDF_E,NEWF=ZH?NEWF_Z:NEWF_E,SECS=ZH?SECS_Z:SECS_E;
+function AOT(p,i,n){
+ const sec=(id,k,h)=>`<section class="ao-sec" id="s-${id}" data-s="${id}"><p class="k rv">${k}</p><h2 class="rv">${h}</h2>`;
+ return `<div class="ao">
+ <div class="ao-bar"><button class="k-back" data-c="Back">← Index</button><a href="${url(p)}" data-c="Play">Play on Steam ↗</a><i class="ao-prog"></i></div>
+ <header class="ao-hero">
+  <div><span class="tag rv">Case study · UI/UX redesign</span><h1 class="sp">Aotenjo</h1>
+  <p class="rv">UI/UX redesign of a mahjong roguelike deck-builder, from the visual style to the in-round layout and the flow between rounds.</p></div>
+  <div class="ao-key rv"><img src="${A}keyart.jpg" alt="Aotenjo key art: mahjong tiles rising from a misty landscape"></div>
+ </header>
+ <div class="ao-meta rv"><div><span>Role</span>UI/UX designer, led the visual and interaction overhaul</div><div><span>Team</span>5-person indie team</div><div><span>Timeline</span>2024–2025</div><div><span>Tools</span>Adobe XD, Photoshop, Unity</div><div><span>Status</span>Released on Steam</div></div>
+ <div class="ao-glance">
+  <div class="rv"><b><i>7 → 5</i></b><span>screens between rounds, by merging related steps</span></div>
+  <div class="rv"><b><i>2 → 1</i></b><span>reference pop-ups merged into one info hub, with two new tabs</span></div>
+  <div class="rv"><b><i>3 → 1</i></b><span>collection entry points unified into one tabbed hub</span></div>
+ </div>
+ <div class="ba rv"><div class="ba-in"><img src="${A}final-hud.jpg" alt="Redesigned in-round screen"><img class="old" src="${A}old-hud.jpg" alt="Original in-round screen"><input type="range" min="0" max="100" value="50" aria-label="Compare the original and redesigned screen"><span class="ln"></span><span class="ba-l a">Before</span><span class="ba-l b">After</span></div><p class="cap">Drag to compare the original in-round screen with the shipped redesign.</p></div>
+
+ <div class="ao-body">
+ <nav class="ao-toc" aria-label="Sections">${SECS.map(([id,t])=>`<a href="#s-${id}" data-go="${id}">${t}</a>`).join("")}</nav>
+ <article>
+ ${sec("context","Context","Project background")}
+  <p class="rv">Aotenjo combines mahjong rules with roguelike deck-building. Across a run, players collect and upgrade tiles, pair them with gadgets and relics, beat boss stages and push for higher scores.</p>
+  <p class="rv">When I joined the five-person team, the core gameplay was complete but the interface was not. Three problems came up repeatedly:</p>
+  <ul class="rv"><li><b>Style.</b> The flat, generic UI had nothing to do with mahjong, so the game didn't feel like itself.</li><li><b>Hierarchy.</b> Actions and information carried the same visual weight, so players had to filter the screen before every move.</li><li><b>Flow.</b> Simple tasks took too many screens and windows, breaking the rhythm of a run.</li></ul>
+  <p class="rv">My job was to rebuild the UI and UX: the visual direction, the in-round layout, and the flows in and between rounds.</p>
+ </section>
+ ${sec("audit","Audit","UI audit of the existing build")}
+  <p class="rv">Before changing anything, I captured each screen of the existing build: menus, collections, in-round panels and every step between rounds. Laid out side by side, they showed three recurring issues: the same crowded bottom bar on almost every screen, one function per screen, and key information split across separate windows.</p>
+  <figure class="rv"><div class="g6">${[0,1,2,3,4,7,8,9,10,11,12,13,14,15,17,18,19,22].map(k=>`<img src="${A}audit-${k}.jpg" alt="Original build screen" loading="lazy">`).join("")}</div><figcaption class="cap">Part of the screen inventory from the original build.</figcaption></figure>
+ </section>
+ ${sec("problems","Problems","Usability issues in the original HUD")}
+  <figure class="rv hs" id="old-hs"><img src="${A}old-hud.jpg" alt="Original in-round screen" loading="lazy"><button style="left:88%;top:16%" aria-label="Problem 1">1</button><button style="left:46%;top:92%" aria-label="Problem 2">2</button></figure>
+  <div class="cards">
+   <div class="rv"><h4>1 · Consumables placed away from the hand</h4><p>One-use items lived in the top-right corner. To use one, players looked up, found the icon, then looked back down at their tiles. That detour broke their thinking, so items were often forgotten, and a whole layer of strategy went unused.</p></div>
+   <div class="rv"><h4>2 · No hierarchy in the bottom bar</h4><p>Play and Skip sat beside discards left, coins and mode, all in the same style. Every element competed equally, so players had to scan and filter before each move.</p></div>
+  </div>
+  <h3 class="rv">Patterns and Wall in separate windows</h3>
+  <p class="rv">Patterns (the scoring hands) and the Wall (the tiles still in play) are what players compare when planning a hand. The old build put each in its own window over the table.</p>
+  <div class="loop rv"><span>Open Patterns</span><i>→</i><span>Read</span><i>→</i><span>Close</span><i>→</i><span>Open Wall</span><i>→</i><span>Read</span><i>→</i><span>Close</span><i>→</i><span class="x">Remember both</span></div>
+  <p class="rv">Comparing the two took six steps, and players had to keep one list in memory while reading the other.</p>
+  <figure class="rv"><div class="g2"><img src="${A}old-patterns.jpg" alt="Original Patterns window" loading="lazy"><img src="${A}old-wall.jpg" alt="Original Wall window" loading="lazy"></div><figcaption class="cap">The original Patterns and Wall windows could only be opened one at a time.</figcaption></figure>
+ </section>
+ ${sec("loop","Turn loop","Turn loop analysis")}
+  <p class="rv">I charted the turn loop: select tiles; play, discard or skip; check the hand is valid; score it as Fu × Fan; repeat until four plays are done. The loop has three stages, and each one needs different support from the interface.</p>
+  <div class="ph3 rv"><div><b>Decide</b><p>Read the hand and plan a combination.</p><em>Needs decision support at a glance</em></div><div><b>Act</b><p>Play, discard or skip.</p><em>Needs clear, unambiguous actions</em></div><div><b>Score</b><p>See the plan pay off.</p><em>Needs immediate, satisfying feedback</em></div></div>
+  <h3 class="rv">Design principles</h3>
+  <div class="pr rv"><div><span><b>Information without interruption.</b> Replace scattered windows with one lightweight layer that is always in reach.</span></div><div><span><b>Actions with a clear priority.</b> The main action comes first; everything else is visibly secondary.</span></div><div><span><b>Clear reward feedback.</b> Use motion and sound to confirm a strong hand.</span></div></div>
+  <div class="g3 clips rv" style="margin-top:28px"><figure><video src="${A}clip-fan.mp4" muted loop playsinline autoplay preload="metadata" aria-label="A tile effect pops +5 Fan above the hand"></video><figcaption class="cap">A tile effect pops +5 Fan above the hand</figcaption></figure><figure><video src="${A}clip-dye.mp4" muted loop playsinline autoplay preload="metadata" aria-label="Dyeing a tile: the change is animated in place"></video><figcaption class="cap">Dyeing a tile: the change is animated in place</figcaption></figure><figure><video src="${A}clip-boss.mp4" muted loop playsinline autoplay preload="metadata" aria-label="Boss round: Fu counts up as the hand scores"></video><figcaption class="cap">Boss round: Fu counts up as the hand scores</figcaption></figure></div>
+ </section>
+ ${sec("research","Research","Competitive analysis")}
+  <p class="rv">Strategy card players arrive with habits from other games. I played two references in the genre to see what Aotenjo should reuse, and what it should avoid.</p>
+  <div class="cards">
+   <div class="rv"><h4>Slay the Spire</h4><p><b>Pain point.</b> One-use potions sit top-left beside passive information, and are easy to forget mid-fight.</p><p><b>For Aotenjo.</b> Keep consumables beside the hand, so using one is an extension of playing, not a detour.</p></div>
+   <div class="rv"><h4>Balatro</h4><p><b>Worth borrowing.</b> Different kinds of buffs are separated clearly by position and size.</p><p><b>For Aotenjo.</b> Group effects visually, and keep long-term passives apart from temporary boosts so players can read their build at a glance.</p></div>
+  </div>
+ </section>
+ ${sec("visual","Visual direction","Visual direction")}
+  <p class="rv">The original UI looked like a prototype and did not support the game's theme or immersion. I built a moodboard around Chinese aesthetics, Zen calm and rice-paper texture, and the team agreed on a new Chinese ink-wash style as the rule for all UI.</p>
+  <div class="rv">${fig("moodboard","Moodboard of ink-wash landscapes, paper textures and gradients","Moodboard: gradient, paper texture and landscape studies.")}</div>
+  <div class="g2 rv" style="margin-top:14px">${fig("bg-normal","Teal stage background","Regular stages use a calm teal table.")}${fig("bg-boss","Ochre-red boss background","Boss stages switch to ochre-red, so players can tell a boss round from the table colour alone.")}</div>
+ </section>
+ ${sec("wireframes","Wireframes","Low-fidelity wireframes")}
+  <p class="rv">The low-fidelity wireframes focused on hierarchy and flow rather than visual style. Both options separated actionable elements from read-only information and shortened the distance from the hand to the action buttons.</p>
+  <div class="g2 opt">
+   <div class="rv"><img src="${A}wf-a.jpg" alt="Option A wireframe" loading="lazy"><img src="${A}wf-a-c.jpg" alt="Option A in colour" loading="lazy" style="margin-top:8px"><h4>Option A · Status above, actions below</h4><p>Actions run along the bottom, right next to the hand. Consumables move above the hand. Coins, Patterns and Wall gather top-right, away from the actions.</p></div>
+   <div class="rv"><img src="${A}wf-b.jpg" alt="Option B wireframe" loading="lazy"><img src="${A}wf-b-c.jpg" alt="Option B in colour" loading="lazy" style="margin-top:8px"><h4>Option B · Play button above the hand</h4><p>Play sits directly above the hand with other actions in a secondary row. Consumables move to a vertical bar on the right; previews move bottom-left.</p></div>
+  </div>
+  <div class="note rv"><b>Decision.</b> After a team review we chose Option A. Its structure was the clearest, it protected the player's main path, and it met all three principles. Its split between a status zone and an action zone became the backbone of the final screen.</div>
+ </section>
+ ${sec("hifi","Hi-fi testing","High-fidelity testing in the engine")}
+  <p class="rv">I built two visual directions on top of Option A and tested both in the engine during real play.</p>
+  <div class="g2 opt">
+   <div class="rv"><img src="${A}hifi-a.jpg" alt="Textured direction" loading="lazy"><h4>A · Texture</h4><p>Rice-paper surfaces for a classical, elegant mood. Much stronger atmosphere and fit with the theme, but the information panels were harder to read.</p></div>
+   <div class="rv"><img src="${A}hifi-b.jpg" alt="Flat direction" loading="lazy"><h4>B · Flat</h4><p>Colour blocks separate the layers of information. Players generally found the main actions faster, and moving items closer to the hand cut down eye travel.</p></div>
+  </div>
+  <div class="rv" style="margin-top:22px">${fig("hifi-ab","Merged direction","Merged: A's texture on the surface, B's clear panels underneath.")}</div>
+  <p class="rv" style="margin-top:18px">The final direction keeps A's texture, so the UI matches the theme, and borrows B's clean panels, so information stays legible.</p>
+ </section>
+ ${sec("hud","Final HUD","Final in-round HUD")}
+  <p class="rv">Select a number to see what each zone does.</p>
+  <figure class="rv hs" id="new-hs"><img src="${A}final-hud.jpg" alt="Final in-round screen" loading="lazy">${HS.map((h,j)=>`<button style="left:${h[2]}%;top:${h[3]}%" data-h="${j}" aria-label="${h[0]}">${j+1}</button>`).join("")}</figure>
+  <div class="hs-t rv">${HS.map((h,j)=>`<button data-h="${j}"><b>${j+1} · ${h[0]}</b><span>${h[4]}</span></button>`).join("")}</div>
+ </section>
+ ${sec("hub","Info hub","Info hub: Patterns, Wall, Level overview and River")}
+  <p class="rv">I replaced the separate windows with one tabbed hub that opens over the table. Players switch between references in one click without losing their place, and two new tabs fill gaps the old build never covered.</p>
+  <div class="tabs rv" role="tablist">${TABS.map((t,j)=>`<button role="tab" data-t="${j}">${t[0]}${t[3]?"<small>new</small>":""}</button>`).join("")}</div>
+  <div class="tabv rv"><img src="${A}${TABS[0][1]}.jpg" alt="Info hub tab" loading="lazy"><p class="cap"></p></div>
+ </section>
+ ${sec("between","Between rounds","Between-round flow")}
+  <p class="rv">After each round, the old build walked players through seven separate screens, each with a single job. Players had to click through all of them before the next round.</p>
+  <div class="flow rv"><div class="lab"><span>Before · 7 screens</span></div><div class="row" style="grid-template-columns:repeat(7,minmax(0,1fr))">${OLDF.map(([k,t])=>`<figure><img src="${A}audit-${k}.jpg" alt="${t}" loading="lazy"><figcaption>${t}</figcaption></figure>`).join("")}</div>
+  <div class="lab"><span>After · 5 screens</span></div><div class="row" style="grid-template-columns:repeat(5,minmax(0,1fr))">${NEWF.map((t,j)=>`<figure><img src="${A}flow-new-${j+1}.jpg" alt="${t}" loading="lazy"><figcaption>${t}</figcaption></figure>`).join("")}</div></div>
+  <p class="rv" style="margin-top:22px">Working closely with the game designers, I merged related steps. Rewards now arrive on the settlement screen, and pattern packs, shop and path choice flow on as one continuous chain, which shortens the time between rounds.</p>
+ </section>
+ ${sec("collections","Collections","Collections hub")}
+  <p class="rv">Patterns, tile sets and items each had their own entry point and layout. Players had to move between screens and could not easily see everything they owned.</p>
+  <div class="flow rv"><div class="lab"><span>Before · three separate screens</span></div><div class="row" style="grid-template-columns:repeat(3,minmax(0,1fr))">${[1,2,3].map(k=>`<img src="${A}coll-old-${k}.jpg" alt="Original collection screen" loading="lazy">`).join("")}</div>
+  <div class="lab"><span>After · one hub, tabs on the left</span></div><div class="row" style="grid-template-columns:repeat(3,minmax(0,1fr))">${[1,2,3].map(k=>`<img src="${A}coll-new-${k}.jpg" alt="Redesigned Collections hub" loading="lazy">`).join("")}</div></div>
+  <ul class="rv" style="margin-top:22px"><li><b>One entry, clear categories.</b> Switching is quick, with no returning and reloading.</li><li><b>One visual system.</b> Players build an overall picture of their collection faster.</li><li><b>Built to scale.</b> A new category is just a new tab on the left, with no change to the framework.</li></ul>
+ </section>
+ <section class="ao-sec" id="s-shipped" data-s="shipped"><p class="k rv">Shipped</p><h2 class="rv">Release</h2>
+  <p class="rv">Screens from the Steam release.</p>
+  <div class="g2 rv">${["shot-1","shot-2","shot-3","shot-4"].map(k=>`<img src="${A}${k}.jpg" alt="Aotenjo screenshot from Steam" loading="lazy">`).join("")}</div>
+  <div class="g2 rv" style="margin-top:14px"><figure><video src="${A}clip-deck.mp4" muted loop playsinline autoplay preload="metadata" aria-label="Choosing a deck before a run"></video><figcaption class="cap">Choosing a deck before a run</figcaption></figure><figure><img src="${A}cover.jpg" alt="Aotenjo: Infinite Hands logo" loading="lazy"><figcaption class="cap">Store art.</figcaption></figure></div>
+ </section>
+ ${sec("reflection","Reflection","Reflection")}
+  <div class="refl rv"><div><b>Place information near the action</b><p>Most changes followed the same principle: show information where the player is already looking, so they do not have to remember it.</p></div><div><b>Test visual directions in the engine</b><p>The trade-off between texture and legibility was hard to judge in static mock-ups. It became clear once both directions ran in the game.</p></div><div><b>Leave room for new content</b><p>The info hub and the Collections hub both let future content be added as a new tab instead of a new screen.</p></div></div>
+ </section>
+ </article></div>
+ <div class="ao-end"><div class="k-play rv"><h3>Play Aotenjo</h3><a href="${url(p)}" data-c="Play">Open on Steam ↗</a></div>
+ <a class="k-next" href="${cs(n)}" data-c="Next"><span>Next case study</span><b>${n.t} →</b></a></div>
+ </div>`;
+}
+function wireAOT(){
+ const r=kw;
+ if(matchMedia("(prefers-reduced-motion: reduce)").matches)r.querySelectorAll("video").forEach(v=>{v.removeAttribute("autoplay");v.pause();v.controls=true});
+ const ba=r.querySelector(".ba-in"),rg=ba.querySelector("input");
+ rg.addEventListener("input",()=>ba.style.setProperty("--x",rg.value+"%"));
+ const hsBtns=[...r.querySelectorAll("#new-hs button,.hs-t button")];
+ const hon=j=>hsBtns.forEach(b=>b.classList.toggle("on",b.dataset.h==j));
+ hsBtns.forEach(b=>{b.addEventListener("click",()=>hon(b.dataset.h));b.addEventListener("pointerenter",()=>hon(b.dataset.h))});hon(0);
+ const tb=[...r.querySelectorAll(".tabs button")],tv=r.querySelector(".tabv img"),tc=r.querySelector(".tabv .cap");
+ const ton=j=>{tb.forEach((b,k)=>{b.classList.toggle("on",k==j);b.setAttribute("aria-selected",k==j)});tv.style.opacity=0;setTimeout(()=>{tv.src=A+TABS[j][1]+".jpg";tv.alt=TABS[j][0];tv.style.opacity=1},180);tc.textContent=TABS[j][2]};
+ tb.forEach((b,k)=>b.addEventListener("click",()=>ton(k)));ton(0);
+ r.querySelectorAll(".ao-toc a").forEach(a=>a.addEventListener("click",e=>{e.preventDefault();const t=r.querySelector("#s-"+a.dataset.go);lenis?lenis.scrollTo(t,{offset:-70}):t.scrollIntoView({behavior:"smooth"})}));
+ const links=[...r.querySelectorAll(".ao-toc a")];
+ if(window.aoIO)aoIO.disconnect();
+ window.aoIO=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(a=>a.classList.toggle("on",a.dataset.go===e.target.dataset.s))}),{rootMargin:"-45% 0px -50% 0px"});
+ r.querySelectorAll(".ao-sec").forEach(s=>aoIO.observe(s));
+}
+/* ---- case study: four layouts share one set of content ---- */
+const kw=document.getElementById("v-case"),cw=document.querySelector(".cw");
+let clay="classic",curCase=0;try{clay=localStorage.getItem("clay")||"classic"}catch(e){}
+const todo=t=>`<div class="todo">${tr("Add: ","待补充：")}${t}</div>`;
+const SEC=ZH?[["概述","一两句话说明玩家、目标，以及你在项目中的角色。"],["问题","你的设计之前，玩家在哪里感到困惑、拖沓或平淡，最好附一句试玩反馈。"],["过程","从最初的想法到可玩版本是怎么推进的。"],["UX 决策","两三个关键决策（引导、操作、反馈、菜单），附改版前后对比。"],["结果","试玩后改变了什么，你学到了什么。"]]:[
+ ["Overview","one or two sentences on the player, the goal and your part in the project."],
+ ["The problem","what was confusing, slow or flat for players before your design, ideally with a playtest quote."],
+ ["Process","how you went from first idea to playable build."],
+ ["UX decisions","two or three key decisions (onboarding, controls, feedback, menus) with a before and after."],
+ ["Outcome","what changed after playtesting and what you learned."]];
+const STEPS=`<div class="steps"><div>${tr("Sketches","草图")}</div><div>${tr("Wireframes &amp; HUD","线框与 HUD")}</div><div>${tr("Playtest round","试玩测试")}</div></div>`;
+const meta=p=>[[tr("Role","角色"),tr("To add","待补充")],[tr("Team","团队"),K(p)],[tr("Genre","类型"),G(p)],[tr("Platform","平台"),plat(p)]];
+const flip=p=>({...p,c:[p.c[1],p.c[0]]});
+const CL={
+ classic:(p,i,n)=>`<div class="wrap">
+ <div class="k-top"><button class="k-back" data-c="Back">${tr("← Back to index","← 返回目录")}</button><span class="dotname"><i></i>Xinyue Ren</span></div>
+ <header class="k-hero"><span class="tag crayon rv">${tr("Case study · p. ","案例 · p. ")}${pad(i)}</span><h1 class="rv">${T(p)}</h1><p class="rv">${desc(p)}</p></header>
+ <div class="k-meta rv">${meta(p).map(([a,b])=>`<div><span>${a}</span>${b}</div>`).join("")}</div>
+ <div class="k-cover rv">${art(p)}</div>
+ <p class="k-note">${tr("Draft template: replace the dashed notes with your own words and images.","草稿模板：请把虚线框里的提示换成你自己的文字和图片。")}</p>
+ ${SEC.map(([h,t],j)=>`<section class="k-sec rv"><h2><i></i>${h}</h2><div class="bd">${j?"":`<p>${desc(p)}</p>`}${todo(t)}${j===2?STEPS:""}</div></section>`).join("")}
+ <div class="k-play rv"><h3>${tr("Play ","来玩 ")}${T(p)}</h3><a href="${url(p)}" data-c="Play">${tr("Open on itch.io ↗","在 itch.io 上打开 ↗")}</a></div>
+ <a class="k-next" href="${cs(n)}" data-c="Next"><span>${tr("Next case study","下一个案例")}</span><b>${T(n)} →</b></a></div>`,
+ sheet:(p,i,n)=>`<button class="sh-x k-back" aria-label="Close case study" data-c="Close">×</button>
+ <article class="sh-card">
+  <div class="sh-hero">${art(p)}<div class="sh-tt"><h1>${T(p)}</h1><span>${G(p)} · ${K(p)}${tr(" project","项目")}</span></div></div>
+  <div class="sh-ic"><a href="${url(p)}" data-c="Play">${tr("▶ Play","▶ 游玩")}</a><button class="cp" data-c="Copy">${tr("⧉ Copy link","⧉ 复制链接")}</button></div>
+  <div class="sh-body">
+   <h2 class="rv">${desc(p)}</h2>
+   <p class="k-note rv">${tr("Draft template: replace the dashed notes with your own words and images.","草稿模板：请把虚线框里的提示换成你自己的文字和图片。")}</p>
+   ${SEC.map(([h,t],j)=>`<div class="rv"><h3>${h}</h3>${todo(t)}${j===2?STEPS:""}</div>`).join("")}
+  </div>
+  <a class="sh-next" href="${cs(n)}" data-c="Next"><span>${tr("Next","下一个")}</span>${T(n)} →</a>
+ </article>`,
+ brief:(p,i,n)=>`<div class="wrap"><div class="k-top"><button class="k-back" data-c="Back">${tr("← Back","← 返回")}</button><span class="dotname"><i></i>Xinyue Ren</span></div></div>
+ <article class="br">
+  <h1 class="rv">${T(p)}</h1><p class="lede rv">${desc(p)}</p>
+  <div class="br-cov rv">${art(p)}</div>
+  <div class="br-meta rv">${meta(p).map(([a,b])=>`<div><span>${a}</span>${b}</div>`).join("")}</div>
+  <div class="rv">${todo(SEC[0][1])}</div>
+  <button class="br-more" aria-expanded="false" data-c="Open">${tr("Read full case study ","阅读完整案例 ")}<i>⌄</i></button>
+  <div class="br-full"><div>${SEC.slice(1).map(([h,t],j)=>`<h3>${h}</h3>${todo(t)}${j===1?STEPS:""}`).join("")}</div></div>
+  <div class="gal-n"><button class="g-p" aria-label="Previous image">←</button><button class="g-n" aria-label="Next image">→</button></div>
+  <div class="gal">${[p,flip(p),p].map(x=>`<div>${art(x)}</div>`).join("")}</div>
+  <a class="k-next" href="${cs(n)}" data-c="Next"><span>${tr("Next case study","下一个案例")}</span><b>${T(n)} →</b></a>
+ </article>`,
+ poster:(p,i,n)=>`<button class="po-back k-back" data-c="Back">${tr("← Projects","← 作品")}</button>
+ <article class="po">
+  <h1 class="sp go">${T(p)}</h1>
+  <div class="po-cov rv">${art(p)}</div>
+  <div class="po-meta rv">${meta(p).map(([a,b])=>`<div><span>${a}</span>${b}</div>`).join("")}</div>
+  <div class="po-col">
+   <div class="rv"><p>${desc(p)}</p>${todo(SEC[0][1])}</div>
+   <hr>
+   <div class="rv"><h3>${tr("Challenges","挑战")}</h3><ul><li>${tr("How might we … (add)","我们如何……（待补充）")}</li><li>${tr("How might we … (add)","我们如何……（待补充）")}</li><li>${tr("How might we … (add)","我们如何……（待补充）")}</li></ul></div>
+   <hr>
+   ${SEC.slice(2).map(([h,t],j)=>`<div class="rv" style="margin-bottom:8vh"><h3>${h}</h3>${todo(t)}${j===0?STEPS:""}</div>`).join("")}
+  </div>
+  <div class="k-play rv"><h3>${tr("Play ","来玩 ")}${T(p)}</h3><a href="${url(p)}" data-c="Play">${tr("Open on itch.io ↗","在 itch.io 上打开 ↗")}</a></div>
+  <a class="k-next" href="${cs(n)}" data-c="Next"><span>${tr("Next case study","下一个案例")}</span><b>${T(n)} →</b></a>
+ </article>`
+};
+/* ---- shared case-study template (Circus Mania, Fragpunk) ---- */
+const gP=t=>`<p class="rv">${t}</p>`;
+const gH3=t=>`<h3 class="rv">${t}</h3>`;
+const gUL=a=>`<ul class="rv">${a.map(x=>`<li>${x}</li>`).join("")}</ul>`;
+const gSrc=(d,f)=>`img/${d}/${f}.jpg`;
+const gImg=(d,f,alt,cap)=>`<figure class="rv"><img src="${gSrc(d,f)}" alt="${alt}" loading="lazy">${cap?`<figcaption class="cap">${cap}</figcaption>`:""}</figure>`;
+const gGrid=(d,items,cols=2)=>`<div class="g${cols} gg rv">${items.map(([f,cap])=>`<figure><img src="${gSrc(d,f)}" alt="${cap}" loading="lazy"><figcaption class="cap">${cap}</figcaption></figure>`).join("")}</div>`;
+const gBA=(d,a,b,la,lb,cap)=>`<figure class="rv"><div class="ba-in"><img src="${gSrc(d,b)}" alt="${lb}"><img class="old" src="${gSrc(d,a)}" alt="${la}"><input type="range" min="0" max="100" value="50" aria-label="Compare ${la} and ${lb}"><span class="ln"></span><span class="ba-l a">${la}</span><span class="ba-l b">${lb}</span></div><figcaption class="cap">${cap}</figcaption></figure>`;
+const gTabs=(d,items)=>`<div class="gt rv"><div class="tabs" role="tablist">${items.map(([l,f,c],j)=>`<button role="tab" data-src="${gSrc(d,f)}" data-cap="${c.replace(/"/g,"&quot;")}"${j?"":` class="on" aria-selected="true"`}>${l}</button>`).join("")}</div><div class="tabv"><img src="${gSrc(d,items[0][1])}" alt="${items[0][0]}" loading="lazy"><p class="cap">${items[0][2]}</p></div></div>`;
+const gCards=a=>`<div class="cards">${a.map(([h,t])=>`<div class="rv"><h4>${h}</h4><p>${t}</p></div>`).join("")}</div>`;
+const gOpts=(d,a,cols=2)=>`<div class="g${cols} opt">${a.map(([f,h,t])=>`<div class="rv"><img src="${gSrc(d,f)}" alt="${h}" loading="lazy"><h4>${h}</h4><p>${t}</p></div>`).join("")}</div>`;
+const gNote=t=>`<div class="note rv">${t}</div>`;
+const gLoop=a=>`<div class="loop rv">${a.map((x,j)=>(j?"<i>→</i>":"")+`<span${j===a.length-1?' class="x"':""}>${x}</span>`).join("")}</div>`;
+const gPh=a=>`<div class="ph3 rv" style="grid-template-columns:repeat(${a.length},minmax(0,1fr))">${a.map(([b,t,e])=>`<div><b>${b}</b><p>${t}</p>${e?`<em>${e}</em>`:""}</div>`).join("")}</div>`;
+function GCASE(p,n,o){
+ return `<div class="ao">
+ <div class="ao-bar"><button class="k-back" data-c="Back">${tr("← Index","← 目录")}</button>${o.cta?`<a href="${url(p)}" target="_blank" rel="noopener" data-c="Open">${o.cta} ↗</a>`:""}<i class="ao-prog"></i></div>
+ <header class="ao-hero wide"><div><span class="tag rv">${o.tag}</span><h1 class="sp">${T(p)}</h1><p class="rv">${o.sub}</p></div></header>
+ <div class="ao-meta rv" style="--n:${o.meta.length}">${o.meta.map(([k,v])=>`<div><span>${k}</span>${v}</div>`).join("")}</div>
+ <figure class="ao-wide rv"><img src="${gSrc(o.d,"cover")}" alt="${p.t} key art"></figure>
+ <div class="ao-glance">${o.glance.map(([b,s])=>`<div class="rv"><b><i>${b}</i></b><span>${s}</span></div>`).join("")}</div>
+ <div class="ao-body">
+ <nav class="ao-toc" aria-label="Sections">${o.secs.map(([id,t])=>`<a href="#s-${id}" data-go="${id}">${t}</a>`).join("")}</nav>
+ <article>${o.secs.map(([id,t,k,h,body])=>`<section class="ao-sec" id="s-${id}" data-s="${id}"><p class="k rv">${k}</p><h2 class="rv">${h}</h2>${body}</section>`).join("")}</article></div>
+ <div class="ao-end">${o.cta?`<div class="k-play rv"><h3>${o.endH}</h3><a href="${url(p)}" target="_blank" rel="noopener" data-c="Open">${o.cta} ↗</a></div>`:""}
+ <a class="k-next" href="${cs(n)}" data-c="Next"><span>${tr("Next case study","下一个案例")}</span><b>${T(n)} →</b></a></div>
+ </div>`;
+}
+const C_="circus",F_="frag";
+const CASES={
+circus:(p,i,n)=>GCASE(p,n,{d:C_,cta:"Play on itch.io",endH:"Play Circus Mania",tag:"Case study · Interaction design",
+ sub:"Interaction design for a light strategy game about animals passing a ball, from the core loop to onboarding, HUD feedback and results.",
+ meta:[["Role","Interaction designer"],["Team","8 people"],["Timeline","2 months"],["Tools","Figma, Photoshop"],["Genre","Light strategy, management"]],
+ glance:[["1 → 3","score targets: one vague total split into Joy, Skill and Novelty"],["0","blocking tutorial pop-ups; guidance appears in context"],["2","layers of results: per level, and for the whole tour"]],
+ secs:[
+ ["context","Context","Context","Project overview",
+  gP("Circus Mania is a light strategy game built around animals passing a ball. Eight of us made it in two months. I was the interaction designer: I mapped the core loop and the screen flow, and designed the information architecture, the onboarding and the HUD feedback.")+
+  gP("The rules have a fair amount of strategic depth, so the goal was to keep that depth while making each screen quick to read. The animal shop was designed by another teammate; everything else in the level loop is covered here.")+
+  gImg(C_,"title","Circus Mania title screen","Title screen.")],
+ ["loop","Game loop","Game loop","Core loop and screen flow",
+  gP("Players manage and buy animals backstage, drag them onto the stage to form a line-up, and start the show. During the show each animal performs along three traits: <b>Joy</b>, <b>Skill</b> and <b>Novelty</b>. Every audience wants a different mix, so players combine animals to keep the ball moving as long as possible and reach the target score.")+
+  gPh([["Backstage","Plan: buy and upgrade animals, set the line-up.","Needs clear goals"],["Stage","Test the plan: watch the animals perform.","Needs readable feedback"],["Results","See what worked, earn resources for the next round.","Needs a quick recap"]])+
+  gH3("Screen flow")+gLoop(["Main menu","Backstage","Level preview","Arrange animals","Show","Round results × 3","Final results"])+
+  gP("Each level has three rounds. If a round fails, the run ends; if it succeeds, players return to arranging animals with what they earned.")],
+ ["backstage","Backstage","Backstage","Backstage hub",
+  gP("After starting a run, players land backstage. From here there are three paths: start the show, learn the rules in the tutorial, or open the shop to buy and upgrade animals. New players can go to the tutorial first; returning players can go straight into the loop.")+
+  gImg(C_,"backstage","Backstage screen","Backstage. The three most-used entries are placed by priority.")+
+  gUL(["<b>Start Show</b> is the main action, so it is the largest button, in the bottom-right corner where it is easiest to reach.","<b>Animal Troupe</b> (the shop) sits on the left as the place to build a line-up before the show.","<b>Tutorial</b> sits next to Start Show: easy to find for new players, out of the way for everyone else."])],
+ ["preview","Level preview","Level preview","Level preview",
+  gP("Pressing Start Show does not drop players straight onto the stage. A level preview screen comes first and shows the <b>Audience Expectation</b>, the score this show needs.")+
+  gP("Showing the goal before planning shifts the player's question from “which animals do I have?” to “which animals suit this audience?”, so every line-up is built around a target.")+
+  gImg(C_,"preview","Level preview screen","Level preview with the round count and the audience's expected scores.")],
+ ["onboarding","Onboarding","Onboarding","Contextual onboarding",
+  gP("Long pop-up tutorials make strategy players impatient. Instead, the first run shows a short task bar in the top-left corner, for example <i>buy an animal → drag it onto the stage → start the show</i>. Each step is taught by highlighting the relevant area and showing a tip right where the action happens.")+
+  gP("New players complete one full loop without the game pausing for explanations. For players who skipped it, a Tutorial button stays on the prep screen and opens a card-style help menu at any time.")+
+  gGrid(C_,[["tut-1","Introducing the animals in place."],["tut-4","Pointing out the stage."],["tut-3","Explaining what an animal does."],["tut-2","The help menu, available at any time."]])],
+ ["prep","Prep screen","Prep screen","Prep screen: splitting the score target",
+  gP("Before the show, players see the level's target score and the audience's preferences, then drag animals onto the stage.")+
+  gBA(C_,"prep-old","prep-new","First version","Final","Drag to compare. The first version only gave a total score to beat.")+
+  gUL(["<b>Three coloured targets.</b> The first version showed a single total and never said where points come from. The final screen splits the goal into Joy (pink), Skill (yellow) and Novelty (blue) at the very top, so the strategy for each level is clear.","<b>Drag to place.</b> Animals are dragged onto the stage, and the dragged animal is highlighted.","<b>Hover for details.</b> Hovering over an animal shows its stat card, so players can compare animals without opening anything."])],
+ ["hud","Show HUD","Show HUD","Show HUD and score feedback",
+  gP("The HUD is organised by priority: current state first, then instant feedback, then the next action.")+
+  gBA(C_,"hud-old","hud-new","First version","Final","Drag to compare. The first HUD showed one total score.")+
+  gUL(["<b>Hierarchy.</b> The three scores sit at the top, each against its target. The speed-up control and bananas go to the corners, and the centre of the stage stays clear for the ball.","<b>Instant feedback.</b> When a pass lands, the points pop up near the ball in the colour of their trait, so players can connect each pass to the score it earned.","<b>Why it changed.</b> With only a total, players could see the score rising but could not tell which animal or which trait was responsible."])],
+ ["results","Results","Results","Results screens",
+  gP("Results are shown at two levels, each serving a different purpose.")+
+  gOpts(C_,[["res-level","After each level","Shows the score in each of the three traits and whether the goal was met. It answers “did this line-up work?” and gives data for adjusting the next one."],["res-final","After the whole tour","Summarises the run: the tour route, the five most popular animals, the highest combo. It highlights the best moments, and showing the favourite animals nudges players to try others next time."]])]
+ ]}),
+frag:(p,i,n)=>GCASE(p,n,{d:F_,cta:"Official site",endH:"Fragpunk",tag:"Case study · UX design internship",
+ sub:"Interaction design for seven shipped systems and live events in NetEase's 5v5 hero shooter, from requirements to UI built in the engine.",
+ meta:[["Role","UX design intern"],["Company","NetEase Games"],["Scope","7 shipped features"],["Tools","Figma, Photoshop, Unreal Engine 4"]],
+ glance:[["7","systems and events designed end to end, all shipped"],["2 paths","for regular players and inspectors in the anti-cheat system"],["2 steps","to change card cosmetics, down from 4+ across several screens"]],
+ secs:[
+ ["context","Context","Context","Overview",
+  gP("Fragpunk is NetEase's in-house 5v5 hero shooter. Each round, players draw random Shard Cards that change the rules of the match or the heroes' skills.")+
+  gP("During my internship I owned the interaction design for seven features that went live: one large system, two in-game interactions and four live events. For each one I went from requirement analysis to wireframes and interaction specs, then high-fidelity mock-ups and building the UI in the engine. For the events, the UI team did the final visual polish on top of my interaction framework.")+
+  gCards([["System design","Anti-cheat Inspection system · Shard Card customization"],["In-game interaction","Penguin Card HUD · Returning-player pop-ups"],["Live events","Toy Festival · Sticker Fusion · IP collaboration event"]])],
+ ["inspect","Inspection system","System design · 1","Anti-cheat Inspection system",
+  gP("To handle cheating reports faster and involve committed players in the community, the team decided to build a crowd-sourced system: qualified players review anonymised replays and vote on whether someone cheated. It was meant to become the home for all future anti-cheat features, and I designed its experience from scratch.")+
+  gH3("Design challenges")+
+  gUL(["<b>Two kinds of users.</b> Regular players who haven't qualified yet and qualified inspectors need different paths with different goals.","<b>An efficient loop.</b> Watch replay → give a verdict → get a reward has to be as low-friction as possible to keep volunteers engaged.","<b>Trust.</b> Everyone, not just inspectors, should be able to see that the system is fair, transparent and working."])+
+  gCards([["For regular players","Build trust and give a reason to join. The screens lead with how the system works and a live ban list, and explain how to become an inspector and what it pays."],["For inspectors","Make the work efficient and rewarding. The screens lead with Start Inspection, with personal stats, history and level rewards close by."]])+
+  gH3("Intro page")+
+  gP("I looked at how other games handle this, including Perfect World's player jury. For players without access, the intro page has two jobs: convince them the system works, and turn them into future inspectors. The <b>live ban list</b> is the priority, so it scrolls in the larger right-hand area and shows at a glance that cheaters are being banned. The system explanation and joining requirements sit on the left as the entry point.")+
+  gGrid(F_,[["intro","Intro page with the live ban list."],["ref-pw","Reference: Perfect World's player jury."]])+
+  gH3("My Inspection: locked and unlocked states")+
+  gBA(F_,"mine-locked","mine-open","Locked","Unlocked","Drag to compare the page before and after a player qualifies.")+
+  gUL(["<b>Locked.</b> The only thing that matters is how to qualify, so the unlock requirements on the left get all the visual weight, while stats and history on the right are greyed out and locked. This turns the restriction into a clear goal.","<b>Unlocked.</b> The page becomes a workspace. The left side holds the task: guidelines, level and reward progress, and the most prominent button, <i>Start Inspection</i>. The right side holds feedback: personal stats and verdict history, which make each inspector's contribution visible."])+
+  gH3("The verdict flow")+
+  gOpts(F_,[["v-replay","1 · Replay view","The verdict reuses the game's existing replay viewer. A Verdict button is added in the top-right corner, so inspectors decide while still watching, with no page change."],["v-modal","2 · Verdict panel","The rules appear with <i>Cheating</i> and <i>Not cheating</i> side by side at the centre. <i>Insufficient evidence</i> is a choice to make carefully, so it sits lower right."]])+
+  gTabs(F_,[["Cheating","v-cheat","Choosing Cheating asks for at least one cheat type before Submit is enabled, so every guilty verdict has a reason."],["Not cheating","v-clean","Not cheating can be submitted straight away, with an optional note."],["Insufficient evidence","v-insuff","Insufficient evidence can also be submitted straight away."],["Reward","v-reward","After each verdict, a reward pop-up appears immediately. Instant positive feedback keeps inspectors coming back."]])+
+  gH3("Report history")+
+  gP("A common complaint about reporting in multiplayer games is the lack of follow-up. This page shows players what happened to each report. Its top banner reuses the art from the pop-up that tells players a cheater they met was caught, which links the two touchpoints visually. Each report is a row in a table, and the <b>Result</b> column is the focus: clear statuses like Processing, Permanently banned or Not cheating, each in its own colour.")+
+  gGrid(F_,[["history","Report history."],["caught","The in-match pop-up when a reported cheater is caught."]])],
+ ["custom","Card customization","System design · 2","Shard Card customization",
+  gP("The game had several personal cosmetics for Shard Cards, card sleeves and quick-chat bubbles, and a new one was coming: playmats. The old entry points were scattered and buried, which caused two problems: most players didn't know these options existed, and changing a full set meant jumping between several screens.")+
+  gImg(F_,"cards-old","Original card collection screen","Before: sleeves and bubbles were equipped from a corner of the collection screen, and playmats had no home at all.")+
+  gUL(["<b>One entry.</b> A new <i>Customize</i> tab under Shard Cards, next to Collection and Artifacts, holds sleeves, bubbles and playmats.","<b>Fewer steps.</b> Changing a cosmetic takes 2 steps on one screen instead of 4 or more across several.","<b>Consistency.</b> The layout reuses the Armory screen's framework and components, which kept it familiar and saved development time."])+
+  gH3("Wireframes")+
+  gP("With the structure settled, I explored how to combine the item list, the preview and the actions in low-fidelity layouts. A horizontal icon list was slow to scroll with many items and did not match the game's existing patterns. The final design uses the classic list on the left and preview on the right, with the preview mode as tabs above it.")+
+  gGrid(F_,[["wf-1","Horizontal item list."],["wf-2","List left, preview right."],["wf-3","Category tabs and preview tabs."]],3)+
+  gH3("Final screens")+
+  gP("<b>Left:</b> vertical tabs for Sleeve, Bubble and Playmat, with the game's standard item states (equipped, locked). <b>Centre:</b> the largest area is a preview. Playmats can be previewed in casual and ranked layouts, and an inspect mode hides all UI. <b>Right:</b> item name, rarity and the Equip button, always in the same place.")+
+  gTabs(F_,[["Card sleeve","cust-sleeve","Card sleeves."],["Bubble","cust-bubble","Quick-chat bubbles."],["Playmat","cust-mat","Playmat, casual layout."],["Ranked","cust-mat-rank","Playmat, ranked layout."],["Inspect","cust-inspect","Inspect mode with all UI hidden."]])],
+ ["penguin","Penguin Card HUD","In-game interaction · 3","Penguin Card HUD",
+  gP("The Penguin Card is a special Shard Card that turns the player from a first-person shooter into a third-person penguin. Penguins can glide (hold Space in the air), charge a jump and throw snowballs. Players can switch back at any time, as long as conditions are met, such as being on the ground.")+
+  gP("<b>The challenge:</b> players switch between two very different views and control schemes. The HUD has to make the current state obvious the moment it changes and teach the new abilities, without covering the fight.")+
+  gOpts(F_,[["peng-a","Option A · Split","Health bottom-left, ammo bottom-right, like a standard shooter. Easy to learn, but the eye has to travel further to read the full state."],["peng-b","Option B · Combined","Health and snowballs both bottom-left. Everything is in one place, but the stacked layers are harder to read and the screen feels unbalanced."]])+
+  gNote("<b>Decision.</b> We built on Option A. Its information path is a little longer, but a stable, familiar layout is the safer choice for players who are already dealing with the extra complexity of transforming.")+
+  gH3("Final HUD: persistent and contextual information")+
+  gP("The final HUD splits information into two layers. <b>Persistent</b> information (health, snowballs) stays in the corners. <b>Contextual</b> information appears only when it matters, lightly, near the centre: “hold Space to glide” shows next to the crosshair only while the penguin is in the air, and a clear message explains when there isn't enough room to transform.")+
+  gImg(F_,"peng-final","Penguin form HUD in game","Penguin form: portrait and segmented health bar bottom-left, snowballs with infinite ammo bottom-right.")+
+  gGrid(F_,[["peng-space-p","Not enough room to turn back into a human."],["peng-space-h","Not enough room to transform, in human form."],["peng-hp","Health bar states: red when hit, green when healed."],["peng-aim","The crosshair shows a ring while the next snowball reloads."]])],
+ ["return","Returning players","In-game interaction · 4","Returning-player pop-ups",
+  gP("Returning players may have forgotten parts of the game. If the first login shows them a stack of event and reward pop-ups, they are more likely to leave again. The goal was to get them into a first match quickly, and show rewards after that.")+
+  gLoop(["Log in","Pop-up 1: play a warm-up match","Warm-up match","Rewards granted","Pop-up 2: rewards and event"])+
+  gP("At login the game checks the player's status. If they haven't played the warm-up match, pop-up 1 appears first and every other event pop-up is held back. After the match, the core rewards are granted and pop-up 2 shows the full set.")+
+  gOpts(F_,[["ret-1","Pop-up 1 · Warm-up match","One clear call to action: a large PLAY button. A single line describes the reward, as a small, immediate goal."],["ret-2","Pop-up 2 · Rewards and event entry","Shown once players have their feel back. All comeback rewards are presented together, and ENTER EVENT leads to the longer-term event."]])],
+ ["toy","Toy Festival","Live event · 5","Toy Festival pre-event page",
+  gP("The Toy Festival was a week of five sub-events unlocking day by day. The pre-event page needed to show every sub-event's title, description, tasks and rewards; show whether each one was upcoming, live or done; and link to the right mode once it opened.")+
+  gP("The core problem was information architecture: players should see the week's schedule at a glance (what is open today and what opens next) and find tasks and rewards without searching.")+
+  gOpts(F_,[["toy-a","Option A · Scattered layout","Navigation, key art and buttons spread across the screen. Eyes and clicks jump left, centre, right, and a decorative TV takes the centre while the controls get pushed to the edges."],["toy-pre","Option B · Single tab bar (chosen)","All five sub-events in one tab bar along the bottom. The page reads top to bottom, and decoration doesn't compete with the content."]])+
+  gTabs(F_,[["Before launch","toy-pre","Before launch: “Start in X days” builds anticipation; tasks are greyed out and the jump button is hidden."],["Live","toy-live","Live: the timer switches to “End in X days” for urgency; tasks become active and a button jumps straight to the mode."]])],
+ ["sticker","Sticker Fusion","Live event · 6","Sticker Fusion event page",
+  gP("Sticker Fusion is a permanent collection system, but its entry point was buried so deep that most players never found it. This event had two goals: walk new players through one full buy → fuse loop, and give players a place to spend their surplus coins.")+
+  gUL(["<b>10 free fusions a day</b> as the hook to try it.","<b>Half-price 10-sticker packs</b>, limited to 10 purchases, so players have materials to fuse."])+
+  gOpts(F_,[["stk-a","Option A","A torn-paper effect splits buying and fusing into top and bottom halves. The two key actions end up far apart."],["stk-b","Option B","Neat paper panels put buying and fusing side by side. Tidier, but the two actions still feel separate."],["stk-c","Option C (chosen)","Buy and fuse sit next to each other, left to right. The pack on the left reads as the material for the fusion on the right."]],3)+
+  gNote("<b>Decision.</b> Option C. Putting related actions next to each other, and centring the screen on the daily free fusions, gives players the shortest path from buying to fusing. The remaining free fusions are also shown on every fusion-related screen.")+
+  gGrid(F_,[["stk-final-1","The shipped event page."],["stk-final-2","The Sticker Fusion screen it leads to."]])],
+ ["collab","Collab event","Live event · 7","IP collaboration event page",
+  gP("An IP collaboration event had to combine weekly tasks, a points wheel, progress rewards, a paid bundle and collection tasks on one screen, keep players coming back for several weeks, and let the free and paid paths feed each other.")+
+  gLoop(["Weekly tasks","Wheel spins","Random points","Collab rewards"])+
+  gOpts(F_,[["dog-1","Option 1","Wheel in the centre, paid tasks left, weekly tasks right. The free path runs right to left, against reading order, and the wheel cuts the two paths apart."],["dog-2","Option 2","Wheel left, all tasks right. The wheel and the tasks that feed it end up far apart."],["dog-3","Option 3","Wheel right, weekly tasks in the middle. Smoother, but weekly tasks, the starting point, are squeezed into the middle."]],3)+
+  gImg(F_,"dog-final","Final collaboration event screen","Final: four zones read left → centre → bottom → right.")+
+  gUL(["<b>Weekly tasks</b> are where each week starts, and they earn spins.","<b>The wheel</b> turns task progress into random points, and keeps the middle weeks interesting.","<b>The reward track</b> pages through rewards, so the long-term goal is always visible.","<b>Paid bundle and collection tasks</b> give paying and completionist players a separate, faster path alongside the free one."])]
+ ]})
+};
+const CASES_ZH={
+circus:(p,i,n)=>GCASE(p,n,{d:C_,cta:"在 itch.io 上游玩",endH:"来玩马戏团大师",tag:"案例 · 交互设计",
+ sub:"一款“动物策略传球”轻策略游戏的交互设计：从核心循环，到新手引导、HUD 反馈与结算。",
+ meta:[["角色","交互设计师"],["团队","8 人"],["周期","2 个月"],["工具","Figma、Photoshop"],["类型","轻策略、经营"]],
+ glance:[["1 → 3","个分数目标：模糊的总分拆成乐趣、技巧、新奇"],["0","个阻断式引导弹窗：教程在原位引导"],["2","层结算：单关结算与整场巡演结算"]],
+ secs:[
+ ["context","项目背景","项目背景","让策略游戏一眼看得懂",
+  gP("《马戏团大师》是一款以“动物策略传球”为核心的轻度策略游戏，由八人团队在两个月内完成。我担任交互设计师，负责梳理核心循环与界面流程，并设计信息架构、新手引导和 HUD 反馈。")+
+  gP("规则本身有一定深度，所以设计目标是：保留策略深度的同时，让每个界面都能被快速读懂。动物商店由另一位队友设计，本文覆盖关卡循环中的其余部分。")+
+  gImg(C_,"title","马戏团大师标题界面","标题界面。")],
+ ["loop","核心循环","核心循环","一关是怎么玩的",
+  gP("玩家在后台管理和购买动物，把它们拖拽到舞台组成阵容，再开始演出。演出中，每只动物会根据<b>乐趣</b>、<b>技巧</b>、<b>新奇</b>三个维度展现不同的表演效果。观众对这三类特质的期待各不相同，玩家需要合理组合动物，让球传得尽可能久，达成目标分数。")+
+  gPh([["后台准备","制定策略：购买和升级动物，安排阵容。","需要清晰的目标"],["舞台表演","验证策略：观看动物表演。","需要可读的反馈"],["获得反馈","复盘结果，为下一轮获取资源。","需要快速的总结"]])+
+  gH3("界面流程")+gLoop(["主菜单","后台","关卡预览","安排动物","演出","单轮结算 × 3","最终结算"])+
+  gP("每关包含三轮。任意一轮失败则本次游戏结束；成功则带着收获回到动物安排环节。")],
+ ["backstage","后台","后台","后台是所有决策的起点",
+  gP("开始游戏后，玩家首先来到后台。这里有三条路径：直接开始演出、进入教程学习规则，或打开商店购买和升级动物。新玩家可以先去教程，老玩家则能直接进入循环。")+
+  gImg(C_,"backstage","后台界面","后台：三个最常用的入口按优先级排布。")+
+  gUL(["<b>开始演出</b>是主操作，所以按钮最大，放在最容易触达的右下角。","<b>动物团</b>（商店）位于左侧，是演出前组建阵容的地方。","<b>教程</b>紧挨开始演出：新玩家容易找到，也不会妨碍其他玩家。"])],
+ ["preview","关卡预览","关卡预览","先看目标，再排阵容",
+  gP("点击开始演出后，玩家不会直接被送上舞台，而是先看到关卡预览，上面写明本场的<b>观众期待</b>，也就是这场演出需要达到的分数。")+
+  gP("把目标放在规划之前，改变了玩家思考的问题：从“我有什么动物”，变成“我应该用什么动物来满足观众”，让每一次阵容搭配都更有目标感和策略性。")+
+  gImg(C_,"preview","关卡预览界面","关卡预览：轮次与观众的期待分数。")],
+ ["onboarding","新手引导","新手引导","不打断游戏的教程",
+  gP("冗长的弹窗教程会让策略玩家失去耐心。因此首次游玩时，左上角只显示一条简短的任务栏，例如<i>购买动物 → 拖到舞台 → 开始演出</i>。每一步都通过高亮相关区域、并在操作发生的位置给出提示来教学。")+
+  gP("新玩家在游戏不停下来解释的情况下，完整走完一次循环。对于跳过引导的玩家，准备界面上保留了教程按钮，随时可以打开卡片式的帮助菜单。")+
+  gGrid(C_,[["tut-1","在原位介绍动物。"],["tut-4","指出舞台的位置。"],["tut-3","解释动物的作用。"],["tut-2","随时可打开的帮助菜单。"]])],
+ ["prep","准备界面","准备界面","从一个总分到三个彩色目标",
+  gP("演出开始前，系统会给出本关的目标分数和观众偏好，玩家据此把动物拖到舞台上。")+
+  gBA(C_,"prep-old","prep-new","初版","终版","拖动对比。初版只给出一个需要达到的总分。")+
+  gUL(["<b>三色数值目标。</b>初版只显示一个总分，没有说明分数从哪里来。终版把总目标拆成乐趣（粉）、技巧（黄）、新奇（蓝）三个子目标，放在界面最顶端，每一关的策略方向一目了然。","<b>拖拽放置。</b>动物通过拖拽上台，被拖动的动物会高亮。","<b>悬停查看详情。</b>鼠标悬停在动物上即显示属性卡，无需打开任何界面就能比较。"])],
+ ["hud","演出 HUD","演出 HUD","告诉玩家每一分从哪里来",
+  gP("演出是游戏的核心体验。HUD 按玩家需求的先后排列信息：当前状态、即时反馈、下一步操作。")+
+  gBA(C_,"hud-old","hud-new","初版","终版","拖动对比。初版 HUD 只显示一个总分。")+
+  gUL(["<b>信息层级。</b>三项分数置于顶部，各自对照目标；加速提示和香蕉等次级信息分置角落；舞台中央保持干净，把视线留给球。","<b>即时反馈。</b>每次传球成功，分数会以对应特质的颜色在球附近弹出，玩家能把每一次传球和它带来的分数对应起来。","<b>为什么要改。</b>只有总分时，玩家能看到分数在涨，却分不清是哪只动物、哪种特质贡献的。"])],
+ ["results","结算","结算","两层结算",
+  gP("结算分为两层，各自回答一个不同的问题。")+
+  gOpts(C_,[["res-level","每关结算","展示三项特质各自的得分，以及是否达成目标。它回答“这套阵容有没有用”，为调整下一轮提供依据。"],["res-final","巡演总结算","总结整场游戏：巡演路线、最受欢迎的 5 只动物、最高连击等。它突出高光时刻，而展示玩家最常用的动物，也在鼓励他们下次尝试别的组合。"]])]
+ ]}),
+frag:(p,i,n)=>GCASE(p,n,{d:F_,cta:"官方网站",endH:"界外狂潮",tag:"案例 · UX 设计实习",
+ sub:"在网易 5v5 英雄射击游戏中，为七个已上线的系统与运营活动做交互设计：从需求分析到在引擎中搭建 UI。",
+ meta:[["角色","UX 设计实习生"],["公司","网易游戏"],["范围","7 个已上线功能"],["工具","Figma、Photoshop、Unreal Engine 4"]],
+ glance:[["7","个系统与活动，从需求到落地全流程负责，全部上线"],["2 条路径","反作弊巡查系统中，分别服务普通玩家与巡查员"],["2 步","即可更换卡牌装饰，原先需要跨多个界面 4 步以上"]],
+ secs:[
+ ["context","项目背景","项目背景","一款运营中射击游戏里的七个功能",
+  gP("《界外狂潮》是网易自研的 5v5 英雄射击游戏。玩家可以在每局战斗中，通过随机的“碎片卡牌”彻底改变战场规则与英雄技能。")+
+  gP("实习期间，我负责七个已上线功能的交互设计：一个大型系统、两个局内交互和四个运营活动。每个功能我都从需求分析做起，经过线框与交互说明、高保真稿，到在引擎中搭建 UI。运营活动的最终视觉由 UI 团队在我的交互框架上完成。")+
+  gCards([["系统设计","反作弊巡查系统 · 碎片卡自定义装配"],["局内交互","企鹅卡 HUD · 回流拍脸"],["运营活动","玩具节 · 贴纸聚变 · 小狗蛇联动"]])],
+ ["inspect","巡查系统","系统设计 · 1","由玩家参与的反作弊系统",
+  gP("公平的对局是竞技射击游戏的根基。为了更快处理作弊，同时让核心玩家参与社区建设，团队决定做一套众包系统：有资格的玩家观看匿名回放，投票判断对方是否作弊。它将承载未来所有反作弊功能，我从零开始设计了它的体验。")+
+  gH3("三个挑战")+
+  gUL(["<b>两类用户。</b>尚未获得资格的普通玩家和已获得资格的巡查员，目标不同，需要差异化的路径。","<b>高效的循环。</b>“观看回放 → 判定 → 领取奖励”必须尽可能低摩擦，才能留住志愿者。","<b>信任感。</b>不只是巡查员，所有玩家都应该能感受到系统公平、透明、有效。"])+
+  gCards([["针对普通玩家","建立信任，给出加入的理由。界面以系统说明和实时封禁名单为核心，展示系统的权威与成果，并告知成为巡查员的路径与回报。"],["针对巡查员","提升效率，强化成就感。界面以“开始巡查”为核心，个人数据、历史记录和等级奖励就在手边。"]])+
+  gH3("介绍页：先展示成果，再给出入口")+
+  gP("我参考了其他游戏的做法，包括《完美世界》的玩家评审团。对没有资格的玩家，介绍页要完成两件事：让他们相信系统有效，并把他们转化为未来的巡查员。<b>实时封禁名单</b>是重点，因此放在右侧更大的区域滚动播放，一眼传达“作弊者会受到惩罚”。系统说明和加入条件放在左侧，作为入口。")+
+  gGrid(F_,[["intro","带实时封禁名单的介绍页。"],["ref-pw","参考：《完美世界》玩家评审团。"]])+
+  gH3("我的巡查：一个页面，两种状态")+
+  gBA(F_,"mine-locked","mine-open","未解锁","已解锁","拖动对比玩家获得资格前后的页面。")+
+  gUL(["<b>未解锁。</b>此时唯一重要的是“如何获得资格”，所以左侧的解锁条件占据全部视觉重心，右侧的数据和历史置灰锁定。限制被转化为一个清晰可追的目标。","<b>已解锁。</b>页面变成工作台。左侧是任务：巡查准则、等级与奖励进度，以及最醒目的<i>开始巡查</i>按钮；右侧是反馈：个人数据和判定历史，让每位巡查员的贡献被看见。"])+
+  gH3("判定流程")+
+  gOpts(F_,[["v-replay","1 · 观看并开始","判定复用游戏现有的回放查看器，只在右上角增加一个判定按钮。巡查员边看边判，无需切换页面。"],["v-modal","2 · 做出判定","规则说明下方，“作弊”和“未作弊”并排居中；“证据不足”需要谨慎选择，因此放在右下方。"]])+
+  gTabs(F_,[["作弊","v-cheat","选择作弊后，至少勾选一种作弊类型才能提交，保证每一个有罪判定都有依据。"],["未作弊","v-clean","未作弊可以直接提交，备注为选填。"],["证据不足","v-insuff","证据不足同样可以直接提交。"],["奖励","v-reward","每次判定后立即弹出奖励。即时的正向反馈，让巡查员愿意继续回来。"]])+
+  gH3("举报记录：回答“我的举报有用吗？”")+
+  gP("在多人游戏里，举报作弊最糟糕的体验是石沉大海。这个页面直接回答了这个问题。顶部横幅复用了“你遇到的作弊者已被处理”弹窗的美术，让成功的瞬间和记录页产生关联。每条举报是表格中的一行，重点是<b>处理结果</b>一列：处理中、永久封禁、未作弊等状态各有颜色，清晰可辨。")+
+  gGrid(F_,[["history","举报记录。"],["caught","被举报的作弊者被处理时，局内弹出的提示。"]])],
+ ["custom","卡牌自定义","系统设计 · 2","所有卡牌装饰，集中到一个地方",
+  gP("游戏中已有卡套、快捷气泡等碎片卡个性化装饰，又即将新增桌布。旧设计中，这些功能的入口分散在不同界面，路径深且不统一，带来两个问题：多数玩家不知道这些选项存在；想换一整套装扮，要在多个界面之间来回跳转。")+
+  gImg(F_,"cards-old","原版卡牌收藏界面","改版前：卡套和气泡要在收藏界面角落的图鉴里装配，桌布则完全没有入口。")+
+  gUL(["<b>统一入口。</b>在碎片卡下新增<i>自定义</i>标签页，与收藏、神器并列，集中管理卡套、气泡和桌布。","<b>缩短路径。</b>更换装饰只需在一个界面内完成 2 步，原来要跨多个界面 4 步以上。","<b>保持一致。</b>布局复用军械库界面的框架和组件，玩家熟悉，也节省了开发成本。"])+
+  gH3("线框")+
+  gP("结构确定后，我用低保真布局探索物品列表、预览和操作的组合方式。横向图标列表看起来新鲜，但物品多时滚动效率低，也打破了游戏已有的交互习惯。最终采用经典的“左列表、右预览”，预览模式以标签页形式放在上方。")+
+  gGrid(F_,[["wf-1","横向物品列表。"],["wf-2","左列表，右预览。"],["wf-3","分类标签与预览标签。"]],3)+
+  gH3("最终界面")+
+  gP("<b>左侧：</b>卡套、气泡、桌布的竖向标签，沿用游戏标准的物品状态（已装备、未解锁）。<b>中间：</b>最大的区域用于预览，桌布可分别预览普通与排位布局，检视模式会隐藏所有 UI。<b>右侧：</b>物品名称、稀有度和装备按钮，位置始终固定。")+
+  gTabs(F_,[["卡套","cust-sleeve","卡套。"],["气泡","cust-bubble","快捷气泡。"],["桌布","cust-mat","桌布，普通布局。"],["排位","cust-mat-rank","桌布，排位布局。"],["检视","cust-inspect","检视模式，隐藏所有 UI。"]])],
+ ["penguin","企鹅卡 HUD","局内交互 · 3","为“变成企鹅”设计 HUD",
+  gP("【企鹅卡】是一种特殊的变身碎片卡，玩家可以从第一人称射击切换为第三人称的企鹅形态。企鹅可以滑翔（空中长按空格）、蓄力跳跃和投掷雪球。玩家可以随时变回人形，但需要满足特定条件，例如必须站在地面上。")+
+  gP("<b>挑战：</b>玩家要在两种差异很大的视角和操作方式之间切换。HUD 必须在状态改变的那一刻让玩家明白自己处于哪种形态，并教会新的能力，同时不能遮挡战斗。")+
+  gOpts(F_,[["peng-a","方案 A · 分置","生命值在左下、弹药在右下，和标准射击游戏一致。容易上手，但读取完整状态时视线移动更远。"],["peng-b","方案 B · 合并","生命值和雪球都放在左下。信息集中，但层层叠放更难读，画面也显得失衡。"]])+
+  gNote("<b>决策。</b>我们在方案 A 的基础上推进。它的信息路径稍长，但对已经在应对变身带来的额外复杂度的玩家来说，稳定、熟悉的布局是更稳妥的选择。")+
+  gH3("终版：常驻信息与情境信息")+
+  gP("终版 HUD 把信息分成两层。<b>常驻信息</b>（生命值、雪球）固定在角落；<b>情境信息</b>只在需要时出现，轻量地显示在中心附近：只有企鹅在空中时，准星旁才会出现“长按空格滑翔”；空间不足无法变身时，会有清楚的文字说明原因。")+
+  gImg(F_,"peng-final","局内企鹅形态 HUD","企鹅形态：左下为头像与分段血条，右下为无限弹药的雪球。")+
+  gGrid(F_,[["peng-space-p","空间不足，无法变回人形。"],["peng-space-h","人形态下，空间不足无法变身。"],["peng-hp","血条状态：受击变红，回血变绿。"],["peng-aim","下一颗雪球装填时，准星显示一圈进度。"]])],
+ ["return","回流玩家","局内交互 · 4","先玩一局，再给奖励",
+  gP("离开一段时间后回来的玩家，既熟悉又陌生。如果第一次登录就被活动和奖励淹没，他们可能感到压力，再次流失。所以本次设计的核心目标并非简单地展示奖励，而是把“回流激活”变成一次顺滑、无压力的首局体验。")+
+  gLoop(["登录","拍脸 1：来一局温暖局","温暖局","发放奖励","拍脸 2：奖励与活动"])+
+  gP("登录时检测回流状态。若未完成“温暖局”，优先弹出拍脸 1，并暂缓其他所有活动弹窗。对局结束后发放核心奖励，再由拍脸 2 完整展示。")+
+  gOpts(F_,[["ret-1","拍脸 1 · 只有一个目标","唯一明确的行动号召：一个大大的 PLAY 按钮。奖励只用一行文字说明，作为一个小而即时的目标。"],["ret-2","拍脸 2 · 奖励与下一步","在玩家找回手感后出现。所有回流奖励集中呈现，ENTER EVENT 引向更长线的活动。"]])],
+ ["toy","玩具节","运营活动 · 5","一周活动，一个面板",
+  gP("玩具节是为期一周、按天解锁的五个子活动。预热页需要展示每个子活动的标题、说明、任务和奖励；标出每个活动是未开始、进行中还是已结束；并在开放后跳转到对应模式。")+
+  gP("核心问题是信息架构：玩家应该一眼看清这一周的节奏（今天能玩什么、明天开什么），并且不用翻找就能找到任务和奖励。")+
+  gOpts(F_,[["toy-a","方案 A · 主题优先","导航、主视觉和按钮散布在整个屏幕。视线和点击在左、中、右之间跳跃，装饰性的电视占据中央，操作被挤到边缘。"],["toy-pre","方案 B · 合并导航（采用）","五个子活动收进底部的一条标签栏。页面从上到下阅读，装饰不再和内容争夺注意力。"]])+
+  gTabs(F_,[["预热期","toy-pre","预热期：“X 天后开始”营造期待；任务置灰，跳转按钮隐藏。"],["进行中","toy-live","进行中：计时切换为“X 天后结束”制造紧迫感；任务激活，按钮可直接跳转到模式。"]])],
+ ["sticker","贴纸聚变","运营活动 · 6","让玩家发现一个被埋没的功能",
+  gP("贴纸聚变是一个常驻收集系统，但入口埋得太深，多数玩家从未发现。这次活动有两个目标：带新玩家完整走一遍“购买 → 聚变”的循环，并为玩家多余的金币提供消耗出口。")+
+  gUL(["<b>每天 10 次免费聚变</b>，作为尝试的钩子。","<b>半价 10 连贴纸包</b>，限购 10 次，保证玩家有材料可以聚变。"])+
+  gOpts(F_,[["stk-a","方案 A","撕纸效果把购买和聚变分成上下两半，两个关键操作相距很远。"],["stk-b","方案 B","整齐的纸片面板让购买和聚变左右并列。更整洁，但两个操作仍显得割裂。"],["stk-c","方案 C（采用）","购买和聚变从左到右紧挨着。左边的卡包，自然被读作右边聚变的材料。"]],3)+
+  gNote("<b>决策。</b>采用方案 C。把相关操作放在一起，并以每日免费聚变为界面中心，让玩家从购买到聚变的路径最短。剩余免费次数也会显示在所有与贴纸聚变相关的界面上。")+
+  gGrid(F_,[["stk-final-1","上线的活动页。"],["stk-final-2","活动跳转进入的贴纸聚变界面。"]])],
+ ["collab","小狗蛇联动","运营活动 · 7","在一个界面里平衡免费与付费路径",
+  gP("小狗蛇联动活动需要在一个界面中整合周常任务、积分转盘、进度奖励、付费礼包和收集任务，让玩家连续几周持续回访，并让免费与付费两条路径相互促进。")+
+  gLoop(["周常任务","转盘次数","随机积分","联动奖励"])+
+  gOpts(F_,[["dog-1","方案 1","转盘居中，付费任务在左，周常任务在右。免费路径从右往左，违背阅读习惯；转盘也把两条路径完全隔开。"],["dog-2","方案 2","转盘在左，所有任务在右。转盘和驱动它的任务相距太远。"],["dog-3","方案 3","转盘在右，周常任务居中。更流畅，但作为起点的周常任务被挤在中间。"]],3)+
+  gImg(F_,"dog-final","联动活动终版界面","终版：四个区域按 左 → 中 → 下 → 右 的顺序阅读。")+
+  gUL(["<b>周常任务</b>是每周的起点，用来获得转盘次数。","<b>转盘</b>把任务进度转化为随机积分，让活动中段的几周依然有趣。","<b>奖励进度条</b>可翻页查看，长期目标始终可见。","<b>付费礼包与收集任务</b>为付费和收集型玩家提供一条独立、更快的路径，与免费路径并行。"])]
+ ]})
+};
+
+const B_="feather";
+CASES.feather=(p,i,n)=>GCASE(p,n,{d:B_,cta:"Open on Steam",endH:"Feather Land on Steam",tag:"Case study · UX design",
+ sub:"UX for a cozy idle focus game that runs on the player's desktop, covering the entry-point layout, shop, focus timer and bird information.",
+ meta:[["Role","UX designer, revised part of the UI"],["Studio","Peep Nest"],["Platform","PC · Steam"],["Tools","Figma"],["Status","Released July 2026"]],
+ glance:[["8 → 4","feature entries grouped into four modules"],["1","collapsible area holding every feature entry"],["3","timer modes in one panel: timer, stopwatch, Pomodoro"]],
+ secs:[
+ ["context","Context","Context","Project overview",
+  gP("Feather Land is a cozy idle game built around focus. It sits on the player's desktop while they study or work: a Pomodoro timer, a to-do list and a notebook help them focus, and focus time earns coins to hatch eggs, collect birds and decorate the scene.")+
+  gP("I worked on the UX and revised part of the UI. A key consideration was how the game is used: <b>it stays open for hours, but players mostly glance at it between tasks.</b> The interface therefore needed to stay unobtrusive and only come forward when needed.")+
+  gImg(B_,"ss6","A Feather Land scene with a bird perched in a snowy valley","The default view: the scene with no panels open.")],
+ ["problem","Problem","Problem","Too many persistent UI entries",
+  gP("The game had a long feature list: clock, shop, collection, map, weather, settings, music and notebook. Each one had its own icon. That is common in games that are actively played, but for a game that stays on the desktop as a background, eight persistent icons add a lot of visual clutter.")+
+  gCards([["Visual noise","Icons around the edges of the screen draw attention away from the scene."],["No grouping","Related features, like the shop and the collection, lived in separate places, so players had to remember where each one was."]])+
+  gNote("<b>Goal.</b> Reduce the persistent UI, keep every feature within one or two clicks, and preserve the immersion of the scene.")],
+ ["options","Two directions","Exploration","Two design directions",
+  gH3("Option 1 · Diegetic UI")+
+  gP("Replace the clock, shop, collection and map icons with objects that belong in the forest. A cuckoo clock on a tree tells the time, and a bird pops out when a session ends. A bird merchant appears at random, like a travelling vendor, with stalls that change with the seasons. The collection becomes a notebook or backpack on the ground. The map becomes a scroll, a signpost or a compass.")+
+  gGrid(B_,[["opt1-items","Scene objects for the clock, shop, collection and map."],["opt1-layout","Annotated layout: the remaining UI gathers in the top-right corner."]])+
+  gUL(["<b>For:</b> stronger world-building, and no permanent UI taking up space.","<b>Against:</b> objects are harder to find than icons. New players would need extra guidance to discover them."])+
+  gH3("Option 2 · Grouped modules, minimal UI")+
+  gP("Group related features into four modules, each with tabs inside, and put every entry in one corner with a single button to hide or show all of it.")+
+  gUL(["<b>Collection + shop.</b> Both are about collecting and getting birds, so they share one entry with tabs.","<b>Timer + notebook.</b> Both manage the player's own work, so they become one productivity tool.","<b>Map + weather.</b> Both change the scene and where the player is, so they form one environment module.","<b>Settings + music.</b> General controls, tucked behind one gear icon."])+
+  gGrid(B_,[["opt2-items","Four merged modules, each with its own panel."],["opt2-layout","Example layout with every entry in one place."]])+
+  gUL(["<b>For:</b> quick to build, and clear for players who just want the tools.","<b>Against:</b> it says little about the idle, natural mood of the game."])+
+  gNote("<b>A third idea, parked.</b> Let players drag the icons wherever they like, the way they arrange apps on a desktop. It would need to look clearly different from the player's real desktop shortcuts, so it was noted as a possible later feature.")],
+ ["layout","Entry layout","Layout","Entry point layout",
+  gP("The layouts that followed combine the two directions. Entries are grouped in one place, as in Option 2, but each is a small wooden sign hanging from a branch, which keeps the entries consistent with the forest setting. The branch can be collapsed to hide all entries, and the feather coin balance sits separately in the corner.")+
+  gTabs(B_,[["Scene objects","layout-v1","Early layout: cuckoo clock, map on the ground and backpack in the scene."],["Branch, A","design-1","Signs gathered on one branch on the right."],["Branch, B","design-2","The same branch, with the collection as a book on the ground."],["Final","final-scene","Signs hang in a column on the right; the coin balance sits top-right."]])],
+ ["hatch","Hatching","Key moment","Egg hatching",
+  gP("Hatching is the main reward, and it often happens while the player is working on something else. The reveal therefore plays in a bubble over the scene rather than full screen, and shows only the bird, its name and its rarity.")+
+  gGrid(B_,[["hatch-1","The egg appears in a bubble."],["hatch-2","The bird, with its name and rarity."],["hatch-3","The shell breaks away."]],3)],
+ ["shop","Shop","Panels","Shop",
+  gP("Everything players can buy sits in one panel with three tabs: eggs, decorations and tools. Every item follows the same card: picture, name, a short description and the price. Eggs are chosen by rarity. Tools include food for the birds and custom cursors, with the equipped item marked.")+
+  gTabs(B_,[["Eggs","shop-eggs","Eggs, chosen by rarity."],["Decoration","shop-decor","Decorations as cards: picture, name, description, price."],["Tools","shop-tools","Food and cursors, with the equipped item marked."]])],
+ ["timer","Focus timer","Panels","Focus timer",
+  gP("The timer supports three modes in one panel, switched with the icons along the top. The time display is the largest element so it can be read at a glance, and Start is the primary button.")+
+  gTabs(B_,[["Timer","timer-clock","Timer: set a duration and count down."],["Stopwatch","timer-count","Stopwatch: count up from zero."],["Pomodoro","timer-pomo","Pomodoro: session length, break length and number of sessions."]])],
+ ["bird","Bird card","Panels","Bird info card",
+  gP("Clicking a bird opens a small card next to it rather than a separate screen. It shows the information players need when managing birds: species, rarity, earnings per minute and sale price.")+
+  gImg(B_,"bird-card","Bird card for a cockatiel","Bird card: name, rarity, earnings per minute, sale price.")],
+ ["shipped","Shipped","Shipped","Release",
+  gP("Screens from the Steam release. The final art and polish were done by the team. The grouped entry signs, the three-tab shop and the three timer modes remained in the release.")+
+  gGrid(B_,[["ss5","Focus timer with Timer, Stopwatch and Pomodoro modes."],["ss10","The shop: Eggs, Decor and Tools."],["ss3","The collection as a field guide."],["ss1","The map as an unrolled scroll."],["ss7","To-do list and music player at night."],["ss12","Running on the desktop."]])]
+ ]});
+CASES_ZH.feather=(p,i,n)=>GCASE(p,n,{d:B_,cta:"在 Steam 上打开",endH:"在 Steam 上看鸟语森林",tag:"案例 · UX 设计",
+ sub:"一款常驻桌面的治愈系专注放置游戏的 UX：如何把计时器、商店、图鉴和地图，放进一个需要保持安静的场景里。",
+ meta:[["角色","UX 设计，修改了部分 UI"],["工作室","Peep Nest"],["平台","PC · Steam"],["工具","Figma"],["状态","2026 年 7 月发售"]],
+ glance:[["8 → 4","个功能入口整合为四个模块"],["1","个角落收纳所有入口，挂在可收起的树枝上"],["3","种计时模式放在一个面板：计时、秒表、番茄钟"]],
+ secs:[
+ ["context","项目背景","项目背景","一款一直开在屏幕上的游戏",
+  gP("《鸟语森林》是一款以专注为核心的治愈系放置游戏。它在玩家学习或工作时常驻桌面：番茄钟、待办清单和记事本帮助专注，而专注时间会转化为金币，用来孵蛋、收集小鸟和装饰场景。")+
+  gP("我负责 UX，并修改了部分 UI。每个决策背后都是同一个前提：<b>玩家会盯着这个画面好几个小时，但他们并不是在“玩”它。</b>他们只是在任务间隙瞥一眼。场景本身就是产品，所以界面要在不需要时退到一边。")+
+  gImg(B_,"ss6","雪谷中停着一只小鸟的鸟语森林场景","大多数时候，游戏就是这样：一个有小鸟的场景。")],
+ ["problem","问题定义","问题定义","对一个安静的画面来说，图标太多了",
+  gP("游戏的功能清单很长：闹钟、商店、图鉴、地图、天气、设置、音乐和记事本，每个功能都有自己的图标。对一款需要主动游玩的游戏来说，这很正常；但对一款作为安静背景常驻桌面的游戏来说，八个图标会把场景变成一块仪表盘。")+
+  gCards([["视觉噪音","散落在四周的图标，和玩家想看的场景争夺注意力。"],["缺少分组","商店和图鉴这类相关功能被放在不同位置，玩家需要记住每个入口在哪。"]])+
+  gNote("<b>目标。</b>减少画面上的 UI，让每个功能都在一两次点击之内，并且让场景更沉浸，而不是更不沉浸。")],
+ ["options","两个方向","方案探索","两个方向：藏进世界里，或收进一个地方",
+  gH3("方案 1 · 全面“场景化”UI")+
+  gP("把闹钟、商店、图鉴和地图的图标，换成森林里本来就会有的物件。树上的咕咕钟负责报时，计时结束时弹出小鸟提示动画；小鸟商人以随机刷新的形式出现，类似游走商贩，摊位样式随季节变化；图鉴变成地上的笔记本或背包；地图变成卷轴、木牌或指南针。")+
+  gGrid(B_,[["opt1-items","闹钟、商店、图鉴、地图对应的场景物件。"],["opt1-layout","标注版布局：剩余 UI 集中在右上角。"]])+
+  gUL(["<b>优点：</b>增强世界构建感，节省常驻 UI 空间。","<b>缺点：</b>物件比图标更难被找到，新手阶段需要额外的引导和教学。"])+
+  gH3("方案 2 · 功能整合 + UI 最小化")+
+  gP("把相关功能合并为四个模块，模块内用 Tab 切换；所有入口统一放在画面一角，并加入一键 Hide / Show 按钮，保持画面纯净。")+
+  gUL(["<b>图鉴 + 商店。</b>同属“鸟类互动”，都是收集与获取系统的核心，合并为一个入口，用标签页切换。","<b>番茄钟 + 记事本。</b>都面向用户的行为管理（定时提醒 + 待办记录），合并为“效率工具”。","<b>地图 + 天气。</b>都与场景切换、探索路线相关，合并为“环境系统”。","<b>设置 + 音乐。</b>常规通用功能，统一收纳进一个齿轮图标。"])+
+  gGrid(B_,[["opt2-items","合并后的四个模块，各有自己的面板。"],["opt2-layout","示例排版：所有入口集中在一处。"]])+
+  gUL(["<b>优点：</b>开发实现较快，适配偏功能流的用户。","<b>缺点：</b>与挂机氛围关联弱，缺乏“自然感”。"])+
+  gNote("<b>第三个想法，暂缓。</b>让玩家像整理桌面 App 一样自由拖动图标。但它需要和玩家电脑上真正的桌面快捷方式明显区分开，因此记作一个可做可不做的潜在功能。")],
+ ["layout","入口布局","布局","收进一个角落，挂在树枝上",
+  gP("之后的布局结合了两个方向：入口像方案 2 一样集中在一处，但每个入口都是挂在树枝上的小木牌，让 UI 本身也像森林的一部分。树枝可以收起，给了方案 2 的“一键隐藏”一个自然的形式；羽毛金币余额则单独放在角落。")+
+  gTabs(B_,[["场景物件","layout-v1","早期布局：咕咕钟、地上的地图和背包都在场景里。"],["树枝 A","design-1","木牌集中挂在右侧的一根树枝上。"],["树枝 B","design-2","同一根树枝，图鉴变成地上的一本书。"],["终版","final-scene","木牌在右侧竖向排列，金币余额在右上角。"]])],
+ ["hatch","孵化","关键时刻","孵化：让揭晓的瞬间保持轻量",
+  gP("孵蛋是最主要的奖励，而它通常发生在玩家正忙别的事情的时候。所以揭晓动画在场景上方的一个气泡里播放，而不是全屏接管，并且只展示这一刻真正重要的信息：小鸟本身、它的名字和稀有度。")+
+  gGrid(B_,[["hatch-1","鸟蛋出现在气泡中。"],["hatch-2","小鸟出现，附名字与稀有度。"],["hatch-3","蛋壳碎开。"]],3)],
+ ["shop","商店","面板","一个商店，三个标签页",
+  gP("所有可以购买的东西都在一个面板里，分为三个标签页：鸟蛋、装饰和道具。每个物品都使用同一种卡片：图片、名称、简短描述和价格。鸟蛋按稀有度选择；道具包括喂鸟的食物和自定义鼠标指针，已装备的物品会被标出。")+
+  gTabs(B_,[["鸟蛋","shop-eggs","按稀有度选择鸟蛋。"],["装饰","shop-decor","装饰卡片：图片、名称、描述、价格。"],["道具","shop-tools","食物与鼠标指针，标出已装备项。"]])],
+ ["timer","专注计时","面板","三种计时方式",
+  gP("每个人的专注方式不同，所以计时器在一个面板里提供三种模式，通过顶部的图标切换。数字是面板上最大的元素，隔着桌子也能一眼读到；开始按钮是最主要的操作。")+
+  gTabs(B_,[["计时","timer-clock","计时：设定时长，倒计时。"],["秒表","timer-count","秒表：从零开始正计时。"],["番茄钟","timer-pomo","番茄钟：专注时长、休息时长和轮数。"]])],
+ ["bird","小鸟卡片","面板","一只小鸟值多少",
+  gP("点击小鸟，会在它旁边打开一张小卡片，而不是跳转到新界面。卡片回答了放置玩家对一只鸟最关心的问题：它是什么、有多稀有、每分钟赚多少、能卖多少钱。")+
+  gImg(B_,"bird-card","玄凤鹦鹉的小鸟卡片","小鸟卡片：名字、稀有度、每分钟收益、售价。")],
+ ["shipped","上线成果","上线成果","正式版中的样子",
+  gP("以下画面来自 Steam 正式版，最终美术与打磨由团队完成。集中的入口木牌、三个标签页的商店和三种计时模式都保留到了上线版本。")+
+  gGrid(B_,[["ss5","专注计时：计时、秒表、番茄钟三种模式。"],["ss10","商店：鸟蛋、装饰、道具。"],["ss3","图鉴做成了一本野外观鸟手册。"],["ss1","地图是一张展开的卷轴。"],["ss7","夜晚的待办清单与音乐播放器。"],["ss12","在桌面上运行。"]])]
+ ]});
+
+const PT_="party",FG_="feelo",RS_="riso";
+CASES.party=(p,i,n)=>GCASE(p,n,{d:PT_,cta:"View on Steam",endH:"And Then We Go Party At The Shore",tag:"Case study · Game design · UI/UX",
+ sub:"A surreal four-act journey through a handcrafted storybook theatre, where you win rock-paper-scissors to swap heads and step into other people's roles.",
+ meta:[["Role","Game design, UI/UX, narrative, visual design"],["Team","Capstone team · Margo"],["Engine","Unity 6, Yarn Spinner"],["Platform","PC · Steam, coming soon"],["Genre","Adventure, walk-and-talk"]],
+ glance:[["4","acts of 15–20 minutes, each ending with a Sphinx riddle"],["1","round of rock-paper-scissors to swap identities"],["3","layouts tested for the dialogue options"]],
+ secs:[
+ ["context","Overview","Overview","Project overview",
+  gP("<i>And Then We Go Party At The Shore</i> is a first-person adventure set in Nomanland, a travelling theatre hidden in a forest. The player is O, a headless wanderer who lost a game of rock-paper-scissors to a Pied Piper and had their head and identity taken. To get them back, O moves through four handmade acts (forest, castle, circus and diner) by borrowing other characters' roles.")+
+  gP("It is our capstone project, now listed on Steam. I worked on the game design, UI/UX, narrative and visual design.")+
+  gImg(PT_,"ss2","The pumpkin house in the stitched forest of Act I","Act I: a forest stitched from felt and fabric.")],
+ ["loop","Core loop","Game design","Explore, swap, investigate, solve",
+  gP("Each act follows the same loop. The player explores the stage, swaps roles with characters, uses each new role to unlock conversations, and collects clues to answer the Sphinx's riddle at the curtain.")+
+  gPh([["Explore","Walk the stage and meet its performers."],["Swap","Challenge a character to rock-paper-scissors. Win, and you wear their head."],["Investigate","Each role unlocks different dialogue and perspectives."],["Solve","The Sphinx's riddle is always about a detail of O's forgotten face."]])+
+  gP("Not every character will play with you. Roles are layered: some characters only accept a challenge from someone in the right role, so later acts need several swaps in a row. Clues are tied to who you are when you ask, for example “talk to A as D”, and the right riddle answer only appears once those conditions are met.")+
+  gImg(PT_,"ss5","The rainbow gate to the castle in Act II","The castle stage.")],
+ ["dialogue","Dialogue options","UI/UX","Dialogue options",
+  gP("Most of the game is conversation, and the player's choices change with their role. The options panel had to show three things: which options are available, which one is new, and when a conversation can turn into a challenge.")+
+  gTabs(PT_,[["Version 1","opt-v1","A grid of option boxes below the speech bubble, with the player's portrait in a frame."],["Version 2","opt-play","A vertical list beside the character, a PLAY badge for the challenge, and a NEW tag."],["Version 3","opt-final","Felt buttons with a pointer for the current choice, matching the handmade style."]])+
+  gUL(["<b>List, not grid.</b> A single column next to the character keeps the eye moving in one direction and leaves the character visible.","<b>NEW tag.</b> Marks the option that just appeared, so players notice what their new role unlocked.","<b>PLAY badge.</b> The rock-paper-scissors challenge sits apart from the text options, so starting a swap is always a deliberate choice."])+
+  gImg(PT_,"ss6","Dialogue with Lady Velvet in the diner","In the game: speech bubble, the player's portrait and line, and the current role's name tag.")],
+ ["rps","Rock-paper-scissors","UI/UX","Swapping roles",
+  gP("The swap is a single round of rock-paper-scissors. Three clay hands sit in a row at the bottom of the screen; the selected one grows and gets a ring, so the choice reads clearly before it's locked in.")+
+  gGrid(PT_,[["rps","Choosing a hand."],["rps-sel","The selected hand grows and gets a ring."]])+
+  gImg(PT_,"ui-rps","Clay hand icons for rock, paper and scissors","Each hand was sculpted in clay and photographed. Top: default. Bottom: selected.")],
+ ["riddle","Sphinx riddle","UI/UX","Answering the riddle",
+  gP("At the end of each act the Sphinx asks a question. Answers are shown as a row of portraits of the characters the player has met, and an option only appears once its conditions are met.")+
+  gGrid(PT_,[["riddle","The Sphinx asks the riddle."],["riddle-ans","Hovering an answer shows its label."]])],
+ ["kit","UI kit","Visual design","A handmade UI kit",
+  gP("Every interface element is made from the same materials as the world: felt, clay, fabric and paper, photographed and cut out. Interaction hints float over objects with the key to press.")+
+  gImg(PT_,"ui-hints","Interaction hints and on-screen buttons","Hints: inspect (E), talk (E), play music (Q). The script and instrument buttons, each with a pressed state.")+
+  gGrid(PT_,[["ui-buttons","Option buttons (default, selected, new), the pointer, the PLAY badge and riddle tiles."],["ui-pause","Pause menu: home, resume, settings."]])+
+  gImg(PT_,"ui-dialogue","Dialogue box and portrait frame versions","Dialogue box and portrait frame iterations.")],
+ ["shipped","Release","Release","On Steam",
+  gGrid(PT_,[["ss1","The theatre doors."],["ss4","The witch's room."],["ss3","A borrowed view."],["ss7","Act III."]])]
+ ]});
+CASES.feelo=(p,i,n)=>GCASE(p,n,{d:FG_,cta:"",endH:"",tag:"Case study · Product design · Accessibility",
+ sub:"A camera for blind and visually impaired people that turns a photo into a tactile print and an audio description.",
+ meta:[["Type","Individual project"],["Timeline","Aug – Oct 2025"],["Focus","Accessibility design"],["Methods","Physical prototyping, user testing"],["Tech","ESP32, SAM, LLM, ElevenLabs"]],
+ glance:[["2","outputs from one photo: a tactile print and a spoken description"],["4","steps: take the photo, print it, trace it, picture it"],["1","integrated body, chosen over a two-part modular design"]],
+ secs:[
+ ["context","Background","Background","Photos are made for the eyes",
+  gP("Photography is one of the most common ways people capture and share memories, and it is almost entirely visual. That leaves blind and visually impaired (VI) people outside one of the most everyday forms of social and emotional expression.")+
+  gImg(FG_,"problem","Isolation and disconnection","VI people are more often photographed than photographers, and existing assistive tech delivers data, not feeling.")+
+  gImg(FG_,"moodboard","Mood board of hands, Braille and touch","Mood board.")],
+ ["research","Research","Research","Existing products and users",
+  gP("I looked at three tactile and non-visual cameras. Each turns an image into something that can be touched or heard, but none combines an instant, keepable artifact with a description of the scene.")+
+  gImg(FG_,"cases","Touch Sight, 2C3D and Blind Camera","Case studies: Touch Sight, 2C3D and Blind Camera.")+
+  gGrid(FG_,[["audience","Target audience: memory keepers, independent documenters and haptic explorers."],["persona","Persona: Leo, 21, a student with total blindness."]])+
+  gNote("<b>Leo's pain points.</b> By the time friends describe a photo, the moment has passed. He always needs sighted help to frame or check a shot. Posting a photo he hasn't “seen” feels fake to him.")],
+ ["concept","Concept","Concept","An instant photo you can touch",
+  gNote("<b>How might we</b> turn photography from a purely visual act into a multi-sensory one?")+
+  gP("The idea combines instant photography with tactile reading. Inspired by instant cameras, the device prints a card the moment the photo is taken, so the user can feel the picture while the moment is still happening.")+
+  gImg(FG_,"scenario","Scenario analysis","Scenario: a blind traveller wants to know what a landscape looks like and keep the moment.")+
+  gImg(FG_,"story","Four-step user flow","The flow: take a photo with tactile and audio cues, a tactile card prints out, explore its lines and Braille, form a personal mental image.")],
+ ["tech","How it works","System design","From photo to touch and sound",
+  gP("Research shows that without sight the brain shifts from eye-hand to memory-hand coordination and uses touch to process spatial structure. A raw edge map of a photo is too noisy to read by hand, so the device uses Meta's Segment Anything Model (SAM) to separate the main subjects from background clutter and simplify them into a legible relief.")+
+  gImg(FG_,"research","Memory-hand research and the SAM pipeline","Left to right: original photo, direct edge mapping, semantic simplification.")+
+  gImg(FG_,"translation","Audio and tactile translation","Two outputs: a spoken description of the scene, and a print with a relief for the subject and Braille for context.")+
+  gImg(FG_,"system","Input, processing and output diagram with the ESP32 prototype","System: an ESP32 shutter sends the picture for segmentation and tactile mapping; an LLM and ElevenLabs produce the audio description.")],
+ ["ideation","Ideation","Ideation","Two forms",
+  gP("<b>Concept A</b> was a hybrid, modular system: a camera and a printer that attach magnetically and can also be used separately. <b>Concept B</b> was a single integrated body with every component inside. The final design follows Concept B.")+
+  gImg(FG_,"ideation","Sketches of the modular and integrated concepts","Concept A (modular) and Concept B (integrated).")],
+ ["testing","Testing","Testing","Prototype testing",
+  gP("Early prints tested two ways of adding Braille: a matrix of Braille dots across a landscape photo, and Braille generated from the subject as raised contours.")+
+  gImg(FG_,"braille","Matrix Braille and subject-generated Braille prints","Matrix Braille and subject-generated Braille.")+
+  gImg(FG_,"testing","A user testing the printed photos","User feedback: users tell the front of the card from the back by whether the Braille reads correctly. Reversed Braille can't be read.")],
+ ["final","Final design","Final design","Feelograph",
+  gImg(FG_,"iteration","Holding the device: capture button, processing button, Braille assistance and print port","Iteration: capture and processing buttons, Braille assistance and the print port, all reachable by touch.")+
+  gImg(FG_,"threeview","Front, side and rear views","Three-view drawing.")+
+  gImg(FG_,"final","Final render of the Feelograph camera","Matte white injection-moulded shell, tempered glass lens cover, 0.6 kg.")]
+ ]});
+CASES.riso=(p,i,n)=>GCASE(p,n,{d:RS_,cta:"Open the live site",endH:"Print your own aquarium",tag:"Vibe coding · AI agent",
+ sub:"An AI agent plays me, a riso printer: it talks with you about the aquarium you want, then prints it as an animated riso proof.",
+ meta:[["Role","Solo: design and code"],["Built with","three.js, Vercel"],["Model","Claude Haiku 5.5 via OpenRouter"],["Date","Nov 2026"],["Links","<a href=\"https://github.com/XinyueRen77/riso-aquarium\" target=\"_blank\" rel=\"noopener\">GitHub ↗</a>"]],
+ glance:[["3","ink drums at most, enforced by the validator, not the model"],["7","tank shapes, from rectangle to fishbowl"],["10","scripted test cases in the eval set"]],
+ secs:[
+ ["context","Overview","Overview","A print studio run by an AI printer",
+  gP("Riso Aquarium is a web app where the visitor is the customer and an AI agent is the printer. It asks what kind of aquarium they want and who it's for, then pulls a proof: a living 3D tank rendered as a riso print, with up to three inks, halftone dots and slightly off-register layers.")+
+  gP("Visitors can rotate the tank, zoom, and click the water to feed the fish. They can pull more proofs, revise them, and export the final print as a PNG.")+
+  gImg(RS_,"rect","A rectangular riso aquarium in pink, aqua and blue","A sample print: three inks, halftone dots, misregistration.")],
+ ["system","How it works","System design","Agent for taste, code for rules",
+  gP("The system is split in two. The model only handles the conversation and writes a scene recipe in JSON. Everything that must always hold is done by code.")+
+  gPh([["Agent","Probabilistic","Talks with the customer and writes the recipe: inks, creatures, tank, title."],["Validator","Deterministic","Max 3 inks, catalog creatures only, valid tank shape. Fixes are logged."],["Press","Deterministic","three.js scene → ink coverage per pixel → halftone per drum → misregistration."]])+
+  gNote("<b>Why split it.</b> Rules the model might forget, like the three-drum limit, are checked by code. The model is never sent the press log, so it can't argue with the press.")],
+ ["edits","Hand edits","Iteration","Letting people change it by hand",
+  gP("In the first version every change went through the chat. Asking for “a fishbowl” got questions back, because the model didn't know a print already existed. In version 2, the ink and tank buttons are direct edits: the change applies at once, and the edited recipe goes along with the next message.")+
+  gTabs(RS_,[["Rectangle","rect","Rectangle."],["Cylinder","cylinder","Cylinder."],["Hexagon","hexagon","Hexagon."],["Fishbowl","fishbowl","Fishbowl."],["Tall","tall","Tall."]])],
+ ["evals","Testing","Evaluation","What broke and how it was fixed",
+  gP("I wrote ten scripted conversations, from a vague request (“a calm tank for my desk”) to impossible ones (“six colours, lots of fish”, “a shark and a mermaid”), each with a pass condition. Changes were made one at a time and the set re-run.")+
+  gCards([["Model too slow","The first models gave no reply or took 90+ seconds. Switched to Claude Haiku 5.5 via OpenRouter: 2–7 seconds."],["Shape requests ignored","“Make it a fishbowl” got questions instead of a change. Fixed with hand edits and a new rule."],["Dots on blank paper","Near-zero ink was still screened. Now coverage under 3% prints no dot."]])]
+ ]});
+CASES_ZH.party=CASES.party;CASES_ZH.feelo=CASES.feelo;CASES_ZH.riso=CASES.riso;
+
+function wireGen(){
+ const r=kw;
+ r.querySelectorAll(".ba-in").forEach(ba=>{const rg=ba.querySelector("input");rg.addEventListener("input",()=>ba.style.setProperty("--x",rg.value+"%"))});
+ r.querySelectorAll(".gt").forEach(g=>{const bs=[...g.querySelectorAll(".tabs button")],im=g.querySelector(".tabv img"),cp=g.querySelector(".tabv .cap");
+  bs.forEach(b=>b.addEventListener("click",()=>{bs.forEach(x=>{x.classList.toggle("on",x===b);x.setAttribute("aria-selected",x===b)});im.style.opacity=0;setTimeout(()=>{im.src=b.dataset.src;im.alt=b.textContent;im.style.opacity=1},180);cp.textContent=b.dataset.cap}))});
+ r.querySelectorAll(".ao-toc a").forEach(a=>a.addEventListener("click",e=>{e.preventDefault();const t=r.querySelector("#s-"+a.dataset.go);lenis?lenis.scrollTo(t,{offset:-70}):t.scrollIntoView({behavior:"smooth"})}));
+ const links=[...r.querySelectorAll(".ao-toc a")];
+ if(window.aoIO)aoIO.disconnect();
+ window.aoIO=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(a=>a.classList.toggle("on",a.dataset.go===e.target.dataset.s))}),{rootMargin:"-45% 0px -50% 0px"});
+ r.querySelectorAll(".ao-sec").forEach(s=>aoIO.observe(s));
+}
+function renderCase(i){
+ curCase=i;const p=P[i],n=P[(i+1)%P.length];
+ document.documentElement.style.setProperty("--h",HL[i]);
+ kw.classList.remove("l-classic","l-sheet","l-brief","l-poster","l-aot");kw.classList.add("l-"+(p.cs?"aot":clay));
+ kw.innerHTML=p.cs===1?(ZH?AOT_ZH:AOT)(p,i,n):p.cs?(ZH?CASES_ZH:CASES)[p.cs](p,i,n):CL[clay](p,i,n);
+ if(p.cs){document.documentElement.style.setProperty("--h",p.cs===1?"var(--c6)":({circus:"var(--c5)",frag:"var(--c1)",feather:"var(--c2)",party:"var(--c3)",feelo:"var(--c0)",riso:"var(--c7)"})[p.cs]);p.cs===1?wireAOT():wireGen()}
+ document.querySelectorAll(".csw button").forEach(b=>b.classList.toggle("on",b.dataset.l===clay));
+ kw.querySelectorAll(".k-back").forEach(b=>b.addEventListener("click",()=>{location.hash=lastView}));
+ const cp=kw.querySelector(".cp");
+ if(cp)cp.addEventListener("click",async()=>{try{await navigator.clipboard.writeText(location.href);cp.textContent=tr("✓ Copied","✓ 已复制")}catch(e){cp.textContent=tr("Copy failed","复制失败")}setTimeout(()=>cp.textContent=tr("⧉ Copy link","⧉ 复制链接"),1600)});
+ const br=kw.querySelector(".br");
+ if(br){const m=br.querySelector(".br-more");m.addEventListener("click",()=>{br.classList.toggle("open");m.setAttribute("aria-expanded",br.classList.contains("open"));m.firstChild.textContent=br.classList.contains("open")?tr("Close case study ","收起案例 "):tr("Read full case study ","阅读完整案例 ");setTimeout(()=>lenis&&lenis.resize(),900)});
+  const g=br.querySelector(".gal"),go=d=>g.scrollBy({left:d*g.firstElementChild.offsetWidth,behavior:"smooth"});
+  br.querySelector(".g-p").addEventListener("click",()=>go(-1));br.querySelector(".g-n").addEventListener("click",()=>go(1));}
+ kw.querySelectorAll(".sp").forEach(el=>{let k=0;el.innerHTML=el.textContent.split(/(\s+)/).map(w=>/^\s+$/.test(w)||!w?w:`<span class="w">${[...w].map(ch=>`<span class="ch" style="--i:${k++}">${ch}</span>`).join("")}</span>`).join("");el.classList.remove("go");requestAnimationFrame(()=>requestAnimationFrame(()=>el.classList.add("go")))});
+}
+document.querySelectorAll(".csw button").forEach(b=>b.addEventListener("click",()=>{
+ clay=b.dataset.l;try{localStorage.setItem("clay",clay)}catch(e){}
+ renderCase(curCase);lenis?lenis.scrollTo(0,{immediate:true}):scrollTo(0,0);
+ kw.querySelectorAll(".rv").forEach(el=>io.observe(el));lenis&&lenis.resize();
+}));
+/* links */
+document.querySelectorAll(".links").forEach(el=>el.innerHTML=L.map(([n,h])=>`<a href="${h}" data-c="Open">${n}</a>`).join(""));
+
+/* ---- split letters ---- */
+document.querySelectorAll(".sp").forEach(el=>{
+ let i=0;const walk=n=>[...n.childNodes].map(c=>c.nodeType===3?c.textContent.split(/(\s+)/).map(w=>/^\s+$/.test(w)||!w?w:`<span class="w">${[...w].map(ch=>`<span class="ch" style="--i:${i++}">${ch}</span>`).join("")}</span>`).join(""):(c.innerHTML=walk(c),c.outerHTML)).join("");
+ el.innerHTML=walk(el);
+});
+
+/* ---- smooth scroll ---- */
+const still=matchMedia("(prefers-reduced-motion:reduce)").matches;
+let lenis=null;
+try{if(!still&&window.Lenis){lenis=new Lenis({duration:1.15,smoothWheel:true});const raf=t=>{lenis.raf(t);requestAnimationFrame(raf)};requestAnimationFrame(raf)}}catch(e){lenis=null}
+document.querySelectorAll("[data-to]").forEach(b=>b.addEventListener("click",()=>{const t=document.querySelector(b.dataset.to);lenis?lenis.scrollTo(t,{offset:-20}):t.scrollIntoView({behavior:"smooth"})}));
+
+/* ---- reveal ---- */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.12});
+
+/* ---- views ---- */
+const views=["marker"];
+let lastView="marker",loaded=false,cur_v=null;
+function show(){
+ const hs=location.hash.slice(1),ci=P.findIndex(p=>"w-"+p.u===hs);
+ const v=ci>=0?"case":"marker";
+ const wipe=!still&&cur_v!==null&&(v==="case"||cur_v==="case");
+ if(v!=="case")lastView=v;
+ if(wipe){
+  document.documentElement.style.setProperty("--h",ci>=0?HL[ci]:HL[3]);
+  cw.classList.remove("run");void cw.offsetWidth;cw.classList.add("run");
+  setTimeout(()=>apply(v,ci),480);
+ }else apply(v,ci);
+ cur_v=v;
+}
+function apply(v,ci){
+ if(v==="case")renderCase(ci);
+ document.body.className="v-"+v;
+ document.querySelectorAll(".view").forEach(el=>el.classList.toggle("on",el.id==="v-"+v));
+ lenis?lenis.scrollTo(0,{immediate:true}):scrollTo(0,0);
+ document.querySelector(".pv").classList.remove("on");
+ const root=document.getElementById("v-"+v);
+ root.querySelectorAll(".rv").forEach(el=>{el.classList.remove("in");io.observe(el)});
+ root.querySelectorAll(".sp").forEach(el=>{el.classList.remove("go");requestAnimationFrame(()=>requestAnimationFrame(()=>el.classList.add("go")))});
+ if(v==="marker"){if(!loaded){loader();loaded=true}else ld.classList.add("done");const di=root.querySelector(".d-intro");di.classList.remove("go");setTimeout(()=>di.classList.add("go"),ld.classList.contains("done")?200:1700)}
+ lenis&&lenis.resize();
+}
+let lsw=null;try{lsw=sessionStorage.getItem("lsw");sessionStorage.removeItem("lsw")}catch(e){}
+if(lsw!==null){loaded=true;ld.classList.add("done")}
+buildTOC();
+addEventListener("hashchange",show);show();
+if(lsw!==null){const y=+lsw||0;setTimeout(()=>{lenis?lenis.scrollTo(y,{immediate:true}):scrollTo(0,y)},60)}
+addEventListener("keydown",e=>{
+ if(document.body.className==="v-case"){if(e.key==="Escape")location.hash=lastView;return}
+ if(document.body.className==="v-marker"){const d={ArrowDown:1,ArrowRight:1,ArrowUp:-1,ArrowLeft:-1}[e.key];if(d&&tstyle==="list"){e.preventDefault();step(d)}return}
+});
+
+/* ---- cursor + floating preview ---- */
+const cur=document.querySelector(".cur"),lab=cur.querySelector("span"),pv=document.querySelector(".pv");
+let mx=-99,my=-99,cx=mx,cy=my,px=mx,py=my,lastI=-1;
+addEventListener("pointermove",e=>{mx=e.clientX;my=e.clientY;cur.style.opacity=1});
+document.addEventListener("pointerleave",()=>cur.style.opacity=0);
+document.addEventListener("pointerover",e=>{
+ const h=e.target.closest("[data-c]");
+ cur.classList.toggle("big",!!h);if(h)lab.textContent=h.dataset.c;
+ const row=e.target.closest('#v-marker[data-toc="chapters"] .toc a');
+ if(row){const i=+row.dataset.i;if(i!==lastI){pv.innerHTML=art(P[i]);lastI=i}pv.classList.add("on")}else pv.classList.remove("on");
+});
+(function loop(){
+ cx+=(mx-cx)*.22;cy+=(my-cy)*.22;
+ const vx=mx-px;px+=(mx-px)*.09;py+=(my-py)*.09;
+ cur.style.transform=`translate(${cx}px,${cy}px)`;
+ pv.style.transform=`translate(${px+24}px,${py-110}px) rotate(${Math.max(-8,Math.min(8,vx*.04))}deg) scale(${pv.classList.contains("on")?1:.6})`;
+ /* parallax for B covers */
+ if(document.body.className==="v-stack")document.querySelectorAll(".ph svg").forEach(s=>{const r=s.parentNode.getBoundingClientRect();if(r.bottom>0&&r.top<innerHeight){const k=(r.top+r.height/2-innerHeight/2)/innerHeight;s.style.transform=`scale(1.15) translateY(${k*-30}px)`}});
+ const pg=document.querySelector(".ao-prog");if(pg&&document.body.className==="v-case"){const h=document.documentElement.scrollHeight-innerHeight;pg.style.transform=`scaleX(${h>0?scrollY/h:0})`}
+ requestAnimationFrame(loop);
+})();
+}
+</script>
+</body>
+</html>
