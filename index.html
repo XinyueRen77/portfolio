@@ -435,6 +435,8 @@ body.v-case .sw{opacity:0;pointer-events:none}
 .ao-sec figure{margin:30px 0 0}
 .g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
 .g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.g4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.gg.fit img{aspect-ratio:4/3;object-fit:contain;background:color-mix(in srgb,var(--h) 28%,#fff)}.gg.fit.cv img{object-fit:cover}
 .g6{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
 .g6 img{border-radius:6px}
 .note{background:#f5f5f4;padding:20px 22px;margin:22px 0 0}
@@ -538,7 +540,7 @@ html[lang=zh-CN] .ov-t small{letter-spacing:.04em;font-size:12px}
 .ao-sec .ba-in{aspect-ratio:16/9}
 .ao-end{max-width:var(--w);margin:14vh auto 0;padding:0 clamp(16px,4vw,40px)}
 @media(max-width:900px){.ao-body{grid-template-columns:1fr}.ao-toc{display:none}.ao-meta{grid-template-columns:repeat(2,minmax(0,1fr))}.ao-hero{grid-template-columns:1fr}.ao-key{justify-self:start;max-height:50vh}.hs-t{grid-template-columns:1fr 1fr}.g6{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media(max-width:600px){.cards,.g3,.ph3{grid-template-columns:1fr}.ph3 div+div{padding-left:0;border-left:0;border-top:1px solid #e6e6e6}.refl div{grid-template-columns:1fr;gap:6px}.flow .row{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+@media(max-width:600px){.cards,.g3,.ph3{grid-template-columns:1fr}.g4{grid-template-columns:repeat(2,minmax(0,1fr))}.ph3 div+div{padding-left:0;border-left:0;border-top:1px solid #e6e6e6}.refl div{grid-template-columns:1fr;gap:6px}.flow .row{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
 
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.sp .ch{transform:none}.rv{opacity:1;transform:none}}
 html[lang=zh-CN] body{font-family:Geist,"PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",system-ui,sans-serif}
@@ -1220,7 +1222,6 @@ function AOT_ZH(p,i,n){
   <div class="ph3 rv"><div><b>决策</b><p>读手牌，规划组合。</p><em>选牌时能看到番型和预计得分</em></div><div><b>行动</b><p>出牌、弃牌或跳过。</p><em>一眼区分出牌、弃牌和跳过</em></div><div><b>计分</b><p>看这一手打出了多少分。</p><em>立刻看到分数是怎么加上去的</em></div></div>
   <h3 class="rv">设计原则</h3>
   <div class="pr rv"><div><span><b>信息不打断操作。</b>把常查的资料放在同一个面板里，随时能打开。</span></div><div><span><b>操作有明确优先级。</b>优先让玩家找到出牌按钮。</span></div><div><span><b>放大奖励感。</b>用动效和音效强调番数变化和高分结算。</span></div></div>
-  <div class="g3 clips rv" style="margin-top:28px"><figure><video src="${A}clip-fan.mp4" muted loop playsinline autoplay preload="metadata" aria-label="牌张效果在手牌上方弹出 +5 番"></video><figcaption class="cap">牌张效果在手牌上方弹出 +5 番</figcaption></figure><figure><video src="${A}clip-dye.mp4" muted loop playsinline autoplay preload="metadata" aria-label="染色：牌张的变化在原位播放动画"></video><figcaption class="cap">染色：牌张的变化在原位播放动画</figcaption></figure><figure><video src="${A}clip-boss.mp4" muted loop playsinline autoplay preload="metadata" aria-label="Boss 关：计分时符数逐步累加"></video><figcaption class="cap">Boss 关：计分时符数逐步累加</figcaption></figure></div>
  </section>
  ${sec("research","竞品分析","同类构筑游戏怎么做")}
   <p class="rv">我试玩了两款构筑游戏，重点看它们怎么显示道具和增益，以及哪些东西容易被玩家漏掉。</p>
@@ -1275,7 +1276,8 @@ function AOT_ZH(p,i,n){
  </section>
  <section class="ao-sec" id="s-shipped" data-s="shipped"><p class="k rv">上线截图</p><h2 class="rv">Steam 正式版</h2>
   <p class="rv">以下画面来自 Steam 正式版。</p>
-  <div class="g2 rv">${["shot-1","shot-2","shot-3","shot-4"].map(k=>`<img src="${A}${k}.jpg" alt="Aotenjo Steam 截图" loading="lazy">`).join("")}</div>
+  <div class="g2 rv">${["shot-1","shot-5","shot-2","shot-3","shot-6","shot-4"].map(k=>`<img src="${A}${k}.jpg" alt="Aotenjo Steam 截图" loading="lazy">`).join("")}</div>
+  <div class="g3 clips rv" style="margin-top:14px"><figure><video src="${A}clip-fan.mp4" muted loop playsinline autoplay preload="metadata" aria-label="牌张效果在手牌上方弹出 +5 番"></video><figcaption class="cap">牌张效果在手牌上方弹出 +5 番</figcaption></figure><figure><video src="${A}clip-dye.mp4" muted loop playsinline autoplay preload="metadata" aria-label="染色：牌张的变化在原位播放动画"></video><figcaption class="cap">染色：牌张的变化在原位播放动画</figcaption></figure><figure><video src="${A}clip-boss.mp4" muted loop playsinline autoplay preload="metadata" aria-label="Boss 关：计分时符数逐步累加"></video><figcaption class="cap">Boss 关：计分时符数逐步累加</figcaption></figure></div>
   <div class="g2 rv" style="margin-top:14px"><figure><video src="${A}clip-deck.mp4" muted loop playsinline autoplay preload="metadata" aria-label="开局前选择牌组"></video><figcaption class="cap">开局前选择牌组</figcaption></figure><figure><img src="${A}cover.jpg" alt="Aotenjo: Infinite Hands 标志" loading="lazy"><figcaption class="cap">商店宣传图。</figcaption></figure></div>
  </section>
  ${sec("reflection","复盘","复盘")}
@@ -1332,7 +1334,6 @@ function AOT(p,i,n){
   <div class="ph3 rv"><div><b>Choose tiles</b><p>Check the hand pattern and estimated score.</p></div><div><b>Take an action</b><p>Find Play, Discard or Skip while looking at the hand.</p></div><div><b>Read the score</b><p>See how the hand and tile effects contributed to the total.</p></div></div>
   <h3 class="rv">HUD priorities</h3>
   <div class="pr rv"><div><span><b>Group reference information.</b> Keep the scoring patterns and available tiles in one panel.</span></div><div><span><b>Make Play easy to find.</b> Give it visual priority beside the hand.</span></div><div><span><b>Show how points add up.</b> Use motion and sound to mark scoring and tile effects.</span></div></div>
-  <div class="g3 clips rv" style="margin-top:28px"><figure><video src="${A}clip-fan.mp4" muted loop playsinline autoplay preload="metadata" aria-label="A tile effect pops +5 Fan above the hand"></video><figcaption class="cap">A tile effect pops +5 Fan above the hand</figcaption></figure><figure><video src="${A}clip-dye.mp4" muted loop playsinline autoplay preload="metadata" aria-label="Dyeing a tile: the change is animated in place"></video><figcaption class="cap">Dyeing a tile: the change is animated in place</figcaption></figure><figure><video src="${A}clip-boss.mp4" muted loop playsinline autoplay preload="metadata" aria-label="Boss round: Fu counts up as the hand scores"></video><figcaption class="cap">Boss round: Fu counts up as the hand scores</figcaption></figure></div>
  </section>
  ${sec("research","Research","Competitive analysis")}
   <p class="rv">I looked at <i>Slay the Spire</i> and <i>Balatro</i> to see how each handles consumables and ongoing effects during a turn.</p>
@@ -1387,7 +1388,8 @@ function AOT(p,i,n){
  </section>
  <section class="ao-sec" id="s-shipped" data-s="shipped"><p class="k rv">Shipped</p><h2 class="rv">Release</h2>
   <p class="rv">Screens from the Steam release.</p>
-  <div class="g2 rv">${["shot-1","shot-2","shot-3","shot-4"].map(k=>`<img src="${A}${k}.jpg" alt="Aotenjo screenshot from Steam" loading="lazy">`).join("")}</div>
+  <div class="g2 rv">${["shot-1","shot-5","shot-2","shot-3","shot-6","shot-4"].map(k=>`<img src="${A}${k}.jpg" alt="Aotenjo screenshot from Steam" loading="lazy">`).join("")}</div>
+  <div class="g3 clips rv" style="margin-top:14px"><figure><video src="${A}clip-fan.mp4" muted loop playsinline autoplay preload="metadata" aria-label="A tile effect pops +5 Fan above the hand"></video><figcaption class="cap">A tile effect pops +5 Fan above the hand</figcaption></figure><figure><video src="${A}clip-dye.mp4" muted loop playsinline autoplay preload="metadata" aria-label="Dyeing a tile: the change is animated in place"></video><figcaption class="cap">Dyeing a tile: the change is animated in place</figcaption></figure><figure><video src="${A}clip-boss.mp4" muted loop playsinline autoplay preload="metadata" aria-label="Boss round: Fu counts up as the hand scores"></video><figcaption class="cap">Boss round: Fu counts up as the hand scores</figcaption></figure></div>
   <div class="g2 rv" style="margin-top:14px"><figure><video src="${A}clip-deck.mp4" muted loop playsinline autoplay preload="metadata" aria-label="Choosing a deck before a run"></video><figcaption class="cap">Choosing a deck before a run</figcaption></figure><figure><img src="${A}cover.jpg" alt="Aotenjo: Infinite Hands logo" loading="lazy"><figcaption class="cap">Store art.</figcaption></figure></div>
  </section>
  ${sec("reflection","Reflection","Reflection")}
@@ -1423,7 +1425,7 @@ const gH3=t=>`<h3 class="rv">${t}</h3>`;
 const gUL=a=>`<ul class="rv">${a.map(x=>`<li>${x}</li>`).join("")}</ul>`;
 const gSrc=(d,f)=>`img/${d}/${f}.jpg`;
 const gImg=(d,f,alt,cap)=>`<figure class="rv"><img src="${gSrc(d,f)}" alt="${alt}" loading="lazy">${cap?`<figcaption class="cap">${cap}</figcaption>`:""}</figure>`;
-const gGrid=(d,items,cols=2)=>`<div class="g${cols} gg rv">${items.map(([f,cap])=>`<figure><img src="${gSrc(d,f)}" alt="${cap}" loading="lazy"><figcaption class="cap">${cap}</figcaption></figure>`).join("")}</div>`;
+const gGrid=(d,items,cols=2,fit="")=>`<div class="g${cols} gg rv ${fit}">${items.map(([f,cap])=>`<figure><img src="${gSrc(d,f)}" alt="${cap}" loading="lazy"><figcaption class="cap">${cap}</figcaption></figure>`).join("")}</div>`;
 const gBA=(d,a,b,la,lb,cap)=>`<figure class="rv"><div class="ba-in"><img src="${gSrc(d,b)}" alt="${lb}"><img class="old" src="${gSrc(d,a)}" alt="${la}"><input type="range" min="0" max="100" value="50" aria-label="${tr(`Compare ${la} and ${lb}`,`对比${la}和${lb}`)}"><span class="ln"></span><span class="ba-l a">${la}</span><span class="ba-l b">${lb}</span></div><figcaption class="cap">${cap}</figcaption></figure>`;
 const gTabs=(d,items)=>`<div class="gt rv"><div class="tabs" role="tablist">${items.map(([l,f,c],j)=>`<button role="tab" data-src="${gSrc(d,f)}" data-cap="${c.replace(/"/g,"&quot;")}"${j?"":` class="on" aria-selected="true"`}>${l}</button>`).join("")}</div><div class="tabv"><img src="${gSrc(d,items[0][1])}" alt="${items[0][0]}" loading="lazy"><p class="cap">${items[0][2]}</p></div></div>`;
 /* cut-out objects: one on a colour block, or several standing on one shelf (flex grow = source width, so sizes stay relative) */
@@ -1790,34 +1792,36 @@ CASES.feelo=(p,i,n)=>GCASE(p,n,{d:FG_,cta:"",endH:"",tag:"Case study · Product 
  secs:[
  ["context","Background","Background","Knowing what you just photographed",
   gP("Taking a picture and checking what it captured are separate tasks. For a blind or low-vision photographer, framing a shot or reviewing it can mean asking someone else to describe it. I wanted to explore what a camera could return directly to the person taking the picture.")+
-  gImg(FG_,"problem","Framing, reviewing and sharing photos without sight","The project focuses on framing and reviewing a photo at the time it is taken.")+
-  gImg(FG_,"moodboard","Mood board of hands, Braille and touch","Mood board.")],
+  gCards([["Isolation","Blind and low-vision people are often the subject of a photo but rarely the one taking it. They cannot look back at a moment they captured, or share it right away."],["Disconnection","Assistive tools such as AI image descriptions give information about a picture, but not the feeling of holding one."]])+
+  gGrid(FG_,[["mb-map","Tactile map"],["mb-relief","Relief model"],["mb-braille","Braille over a portrait"]],3,"fit cv")],
  ["research","Research","Research","Camera precedents and a design persona",
   gP("I reviewed Touch Sight, 2C3D and Blind Camera. They offered ways to hear or feel aspects of an image. That review led me to explore pairing a print that users can keep with a spoken description of the same scene.")+
-  gImg(FG_,"cases","Touch Sight, 2C3D and Blind Camera","Case studies: Touch Sight, 2C3D and Blind Camera.")+
-  gGrid(FG_,[["audience","Audience scenarios: keeping a photo, documenting a scene independently and exploring an image by touch."],["persona","Design persona: Leo, a 21-year-old blind student."]])+
+  gShelf(FG_,[["Touch Sight · Chueh Lee","ts",1217],["2C3D · Diego Trujillo Pisanty","c3d",731],["Blind Camera · Oren Geva","bc",1245]],"Touch Sight shows the photo on a flexible embossed display. 2C3D turns it into a pin array. Blind Camera generates images from sound.")+
+  gCards([["The Independent Documenter","Uses the camera to check surroundings and log daily life."],["The Memory Keeper","Wants to hold on to personal milestones as physical objects."],["The Haptic Explorer","Likes new gadgets and reading the world through touch."]])+
+  gNote("Persona: Leo, 21, a student with total blindness. “Posting a photo I haven’t ‘seen’ feels like I’m lying to my followers. I want to feel the memory before I share it.”")+
   gNote("In the Leo scenario, he relies on a friend to frame or check a shot. By the time he gets a description, the moment he wanted to share may have passed.")],
  ["concept","Concept","Concept","An instant print you can read by touch",
   gP("The prototype takes its cue from instant cameras. After taking the photo, the user can handle the print and listen to a description while still at the scene.")+
   gP("The card carries the main subject as a raised shape. Braille and the audio description provide context that may be difficult to convey through the outline alone.")+
-  gImg(FG_,"scenario","Scenario analysis","Scenario: a blind traveller wants to know what a landscape looks like and keep the moment.")+
-  gImg(FG_,"story","Four-step user flow","Take the shot with tactile and audio cues, collect the card, trace the outline and read the Braille.")],
+  gGrid(FG_,[["j1","1. Take the photo with tactile and audio cues."],["j2","2. A tactile card prints out."],["j3","3. Trace the raised lines and read the Braille."],["j4","4. Build a picture of the scene in your mind."]],4)],
  ["tech","How it works","System design","From photo to touch and sound",
   gP("Directly tracing every edge in the photograph produces too many lines for a small tactile card. I used Meta’s Segment Anything Model (SAM) to separate the subject from the background and turn its outline into a simpler relief.")+
-  gImg(FG_,"research","Memory-hand research and the SAM pipeline","Left to right: original photo, direct edge mapping, semantic simplification.")+
-  gImg(FG_,"translation","Audio description and tactile print","The audio describes the scene. The card combines a raised outline of the subject with Braille.")+
-  gImg(FG_,"system","ESP32 prototype and processing diagram","The shutter sends the image for segmentation. A language model writes the scene description and ElevenLabs converts it to audio.")],
+  gGrid(FG_,[["memhand","Without sight, the brain shifts from eye-hand to memory-hand coordination."],["edges","A: the photo. B: direct edge mapping. C: semantic simplification."]],2,"fit")+
+  gGrid(FG_,[["raw","Raw capture from the ESP32 camera."],["sam","SAM separates the buildings and the sky."],["tprint","The segmented image, mapped for printing."]],3,"fit")+
+  gGrid(FG_,[["esp32","ESP32-CAM module."],["rig","Test rig: the ESP32 sends each shot to the laptop."]],2,"fit cv")+
+  gP("The shutter sends the image for segmentation. A language model writes a scene description, such as “a picture of buildings under a bright blue sky with white clouds”, and ElevenLabs reads it aloud.")],
  ["ideation","Form studies","Form studies","Modular and integrated camera designs",
   gP("I drew one concept with a camera and printer that dock magnetically and can be used separately. The second puts both components in a single body. I developed the final concept from the integrated design.")+
-  gImg(FG_,"ideation","Sketches of the modular and integrated concepts","Concept A (modular) and Concept B (integrated).")],
+  gGrid(FG_,[["sk-a","Concept A: camera and printer dock magnetically."],["sk-b","Concept B: one integrated body."]],2,"fit")],
  ["testing","Testing","Testing","Prototype testing",
   gP("I made two early print samples, one with a Braille dot grid across the landscape and one with raised contours derived from the subject.")+
-  gImg(FG_,"braille","Matrix Braille and subject-generated Braille prints","Matrix Braille and subject-generated Braille.")+
-  gImg(FG_,"testing","A user testing the printed photos","One observation from testing: readable Braille gave users a way to tell which side of the card was facing up.")],
+  gGrid(FG_,[["print-land","A landscape print from the prototype."],["print-braille","Braille dots following the subject on instant film."]],2,"fit")+
+  gNote("One observation from testing: readable Braille gave users a way to tell which side of the card was facing up. On a reversed card the Braille can’t be read.")],
  ["final","Final design","Final design","Feelograph",
-  gImg(FG_,"iteration","Grip, controls and print slot","Capture, processing, Braille guidance and the print slot are positioned to be found by touch.")+
-  gImg(FG_,"threeview","Front, side and rear views","Three-view drawing.")+
-  gImg(FG_,"final","Final render of the Feelograph camera","The final concept specifies a matte white injection-molded shell, a tempered-glass lens cover and a weight of 0.6 kg.")]
+  gCut(FG_,"hero","Feelograph camera render","")+
+  gImg(FG_,"hold","Hands holding the camera","Capture and processing buttons sit under the thumbs. Braille guidance and the print slot are placed to be found by touch.")+
+  gShelf(FG_,[["Front","front",1],["Side","side",1],["Rear","rear",1]],"Three-view drawing. Matte white injection-molded shell, tempered-glass lens cover, 0.6 kg.")+
+  gCut(FG_,"out","A tactile card coming out of the print slot","The card comes out of the slot at the bottom.")]
  ]});
 CASES.riso=(p,i,n)=>GCASE(p,n,{d:RS_,cta:"Open the live site",endH:"Print your own aquarium",tag:"Case study · Creative coding",
  sub:"I built a web print shop where you can describe an aquarium, adjust the design and export a Risograph-style print.",
@@ -1878,33 +1882,35 @@ CASES_ZH.feelo=(p,i,n)=>GCASE(p,n,{d:FG_,cta:"",endH:"",tag:"案例 · 无障碍
  secs:[
  ["context","项目背景","项目背景","拍完照片，怎么知道自己拍到了什么？",
   gP("我们常用照片记录和分享日常。对盲人和低视力用户来说，拍下来只是第一步。想知道自己拍到了什么，往往还得请别人描述。")+
-  gImg(FG_,"problem","视障用户在拍照和分享时遇到的问题","当照片只能靠眼睛看，视障用户往往是被拍的人，自己拍摄和分享的机会更少。")+
-  gImg(FG_,"moodboard","手、盲文与触觉的情绪板","情绪板。")],
+  gCards([["孤立","视障用户常常是被拍的人，很少是拍照的人。拍下的瞬间，他们没法回看，也没法马上分享。"],["隔阂","AI 图像描述这类辅助工具给的是信息，给不了手里拿着一张照片的感觉。"]])+
+  gGrid(FG_,[["mb-map","触觉地图"],["mb-relief","地形浮雕"],["mb-braille","覆在人像上的盲文"]],3,"fit cv")],
  ["research","调研","调研","现有相机能提供什么？",
   gP("我看了三款支持触觉或听觉的相机。它们各自能把图像做成可以摸或听的内容。我想试试把两件事放在一起：拍完当场拿到一张能带走的图卡，同时听到场景描述。")+
-  gImg(FG_,"cases","Touch Sight、2C3D 和 Blind Camera","调研的三款相机：Touch Sight、2C3D 和 Blind Camera。")+
-  gGrid(FG_,[["audience","目标用户包括希望留住回忆、独立记录或用触觉探索的人。"],["persona","用户画像：21 岁的全盲学生 Leo。"]])+
+  gShelf(FG_,[["Touch Sight · Chueh Lee","ts",1217],["2C3D · Diego Trujillo Pisanty","c3d",731],["Blind Camera · Oren Geva","bc",1245]],"Touch Sight 把照片显示在柔性凸点屏上，2C3D 把它变成针阵，Blind Camera 用声音生成图像。")+
+  gCards([["独立记录者","用相机确认周围环境、记录日常。"],["回忆收藏者","想把人生里的重要时刻留成实物。"],["触觉探索者","喜欢新设备，习惯用手去读世界。"]])+
+  gNote("用户画像：Leo，21 岁，学生，全盲。“发一张我没‘看过’的照片，感觉像在骗关注我的人。分享之前，我想先摸到这段回忆。”")+
   gNote("对 Leo 来说，等朋友解释照片时，当下那一刻已经过去了。构图和检查照片都得找人帮忙，分享一张自己没有感受过的照片也让他觉得别扭。")],
  ["concept","设计构想","设计构想","一张拍完就能摸的照片",
   gP("我从即时成像相机得到启发：按下快门后，设备马上印出图卡。用户还在现场时，就可以沿着凸起的轮廓摸一遍，听听自己刚才拍到了什么。")+
-  gImg(FG_,"scenario","盲人旅行者拍摄风景的使用场景","旅行途中，想知道眼前的风景是什么样，也想留一张照片作纪念。")+
-  gImg(FG_,"story","拍摄、出卡、触读、想象四个步骤","相机用触觉和声音提示辅助拍摄。图卡出来后，用户可以摸轮廓、读盲文，在脑中拼出自己的画面。")],
+  gGrid(FG_,[["j1","1. 借助触觉和声音提示拍照。"],["j2","2. 相机印出一张触觉图卡。"],["j3","3. 摸凸起的线条，读盲文。"],["j4","4. 在脑中拼出眼前的画面。"]],4)],
  ["tech","工作原理","系统设计","从一张照片到轮廓和声音",
   gP("调研发现，触摸时，人可以借助记忆和手部动作理解空间结构。但照片里的所有边缘都印出来，手指很难分辨哪里是主体。我用 Meta 的 SAM 从背景中分出主体，再把它简化成容易摸懂的凸起轮廓。")+
-  gImg(FG_,"research","触觉协调研究与 SAM 的图像处理流程","从左到右：原图、直接提取的边缘、分割主体后简化出的轮廓。")+
-  gImg(FG_,"translation","照片的语音描述与触觉图卡","语音描述整个场景，图卡用凸起轮廓表示主体，用盲文补充信息。")+
-  gImg(FG_,"system","基于 ESP32 的原型流程图","ESP32 在按下快门后发送图像，系统做图像分割和触觉转换，再用大语言模型和 ElevenLabs 生成语音。")],
+  gGrid(FG_,[["memhand","失去视觉后，大脑从“眼手协调”转向“记忆手协调”。"],["edges","A：原图。B：直接提取边缘。C：语义简化。"]],2,"fit")+
+  gGrid(FG_,[["raw","ESP32 摄像头拍到的原图。"],["sam","SAM 把建筑和天空分开。"],["tprint","分割后的图像，准备打印。"]],3,"fit")+
+  gGrid(FG_,[["esp32","ESP32-CAM 模块。"],["rig","测试装置：ESP32 把每张照片发到电脑。"]],2,"fit cv")+
+  gP("按下快门后，图像被送去分割。大语言模型写出场景描述，比如“蓝天白云下的一片建筑”，再由 ElevenLabs 读出来。")],
  ["ideation","机身方案","方案探索","相机和打印机要不要拆开？",
   gP("A 方案用磁吸连接相机和打印机，两部分可以拆开用。B 方案把所有组件装进同一个机身。终版采用了一体式的 B 方案。")+
-  gImg(FG_,"ideation","分体式与一体式机身草图","A 方案是磁吸分体，B 方案是一体式。")],
+  gGrid(FG_,[["sk-a","A 方案：相机和打印机磁吸连接。"],["sk-b","B 方案：一体式机身。"]],2,"fit")],
  ["testing","原型测试","原型测试","试着用手指读照片",
   gP("早期图卡试了两种排法。一种把盲文点阵铺在风景图上，另一种根据照片里的主体做出凸起轮廓。")+
-  gImg(FG_,"braille","盲文点阵与主体轮廓的两种图卡","两种触觉打印样张。")+
-  gImg(FG_,"testing","用户试摸打印出的照片","测试时，用户用盲文能不能读来判断正反面。卡片翻过来，盲文读不通。")],
+  gGrid(FG_,[["print-land","原型印出的风景图卡。"],["print-braille","沿主体排布的盲文点，印在拍立得相纸上。"]],2,"fit")+
+  gNote("测试时，用户用盲文能不能读来判断正反面。卡片翻过来，盲文读不通。")],
  ["final","最终设计","最终设计","Feelograph",
-  gImg(FG_,"iteration","握持时可触达的按键、盲文提示和出卡口","握住机身时，手能摸到快门、处理键、盲文提示和出卡口。")+
-  gImg(FG_,"threeview","相机的正面、侧面和背面","机身三视图。")+
-  gImg(FG_,"final","Feelograph 相机的最终效果图","哑光白色注塑外壳、钢化玻璃镜头盖，重 0.6 kg。")]
+  gCut(FG_,"hero","Feelograph 相机效果图","")+
+  gImg(FG_,"hold","双手握住相机","拍摄键和处理键在拇指下方，盲文提示和出卡口都能用手摸到。")+
+  gShelf(FG_,[["正面","front",1],["侧面","side",1],["背面","rear",1]],"三视图。哑光白色注塑外壳、钢化玻璃镜头盖，重 0.6 kg。")+
+  gCut(FG_,"out","图卡从出卡口送出","图卡从底部出卡口送出。")]
  ]});
 
 CASES_ZH.riso=(p,i,n)=>GCASE(p,n,{d:RS_,cta:"打开网页",endH:"印一张自己的鱼缸",tag:"实验 · AI 智能体",

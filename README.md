@@ -93,3 +93,9 @@ Home: Riso and Feelograph share one section, `ch:"side"` ("Beyond games").
 Loader (Block buddies): the italic letter swap pauses until the loader is done and the intro text no longer drops 6px while hidden, so the blocks land exactly where the highlights end up.
 Aotenjo screen map: `aoMap(z)` draws the redesigned screen hierarchy as a tree under the audit (leaf groups sit in a row). Built only from screens shown in the case; tags mark new and merged views.
 Launch prep: fonts (Geist, Instrument Serif italic; Latin + Latin Extended only, OFL) live in fonts/ with fonts/fonts.css, and Lenis in js/lenis.min.js, so the page loads no Google Fonts or unpkg (both unreliable in mainland China). The loader is always Block buddies; `?intro=<mode>` previews another, `?loaders` shows the old picker.
+
+## Feelograph rebuilt from raw assets (Dec 13)
+- Images come from the Figma file "plant" (slides 1–5, 16–21), exported through the Plugin API in the browser, resized to 2000 px, then saved here at 1600 px.
+- Board screenshots are gone. Problem and audience are text cards; mood board, journey, pipeline, sketches and prints are `gGrid` with the new `fit` / `fit cv` option (4:3 frames, contain or cover). Precedent cameras and the three views use `gShelf` cut-outs; the hero and print-out shots use `gCut`.
+- Left out on purpose: the "testing" photos on the Figma slides are Gemini-generated, so they are not shown as user testing. The SAM mountain example is only 152 px in the source.
+- Aotenjo: the three gameplay clips moved from Turn loop to Shipped. Added Steam screenshots shot-5 (scoring) and shot-6 (Collections hub). All four Steam description clips were already in use.
