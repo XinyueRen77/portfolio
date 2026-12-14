@@ -1831,7 +1831,8 @@ CASES.moss=(p,i,n)=>GCASE(p,n,{d:MS_,cta:"",endH:"",tag:"Case study · Product d
  ["context","Background","Background","Chrysalises on a construction site",
   gP("Strawberry Creek on the UC Berkeley campus is home to a population of pipevine swallowtails, which depend on the California pipevine to reproduce. Campus construction has disrupted their habitat, and chrysalises attached to trees, fences and other structures are at risk.")+
   gP("Four of us worked on it as designers, without splitting the work into separate roles. Our brief was to explore how design could reduce construction-related risks while still letting the butterflies pupate, overwinter and emerge naturally.")+
-  gGrid(MS_,[["butterfly","Pipevine swallowtail."],["fieldvisit","Site visit."]],2,"fit cv")],
+  gGrid(MS_,[["butterfly","Pipevine swallowtail."],["fieldvisit","Site visit."]],2,"fit cv")+
+  gImg(MS_,"cycle","Life cycle of the pipevine swallowtail","Life cycle. Caterpillars leave the pipevine to pupate on a nearby surface, and chrysalises can stay attached through the winter.")],
  ["research","Research","Research","Where the chrysalises end up",
   gP("We read research on pipevine swallowtail pupation sites and seasonal timing (Sims and Shapiro, 1983), the campus pipevine preservation strategy and reporting on the pipevine cut at Strawberry Creek. We then walked the site and interviewed people involved in the rescue work.")+
   gGrid(MS_,[["fr-fence","Construction fencing at the creek."],["fr-mesh","Chrysalises are hard to spot against the mesh."],["fr-search","Searching the ground near the fence."],["fr-bark","Bark collected on site."]],2,"fit cv")+
@@ -1843,6 +1844,7 @@ CASES.moss=(p,i,n)=>GCASE(p,n,{d:MS_,cta:"",endH:"",tag:"Case study · Product d
  ["concept","Concept","Concept","Three directions, one surface",
   gCards([["Modular pupation surface","Attaches to construction fences or scaffolding, provides a safe surface for pupation and can be relocated without disturbing attached chrysalises."],["Chrysalis detection tool","Scans surfaces before construction work to find camouflaged chrysalises and reduce accidental damage."],["Visual tagging system","Marks protected areas so anyone can recognise them and know what precautions to take."]])+
   gP("We developed the modular surface. Caterpillars already pupate on artificial structures such as construction fencing. Chrysalises can stay attached for months, so they are vulnerable when those structures move. And our interviews suggested more could have been saved if protection had started earlier.")+
+  gImg(MS_,"journey","How the pupation surface fits into campus work","How we imagine it working on campus: crews mount the tiles when they put up a fence and notify volunteers before moving it, and volunteers check the tiles and can move a tile with the chrysalis still attached.")+
   gImg(MS_,"proto","Early concept: textured panels hung on a temporary fence","Early concept: textured panels that hang from a temporary fence.")],
  ["prototype","Prototyping","Prototype iteration","From printed textures to baked bark",
   gGrid(MS_,[["v1","V1 · 3D-printed tiles with different surface patterns, to test which textures give caterpillars grip."],["v2","V2 · Bark-inspired surfaces."],["v3","V3 · Casein binder (milk and vinegar) mixed with ground twigs, pressed into a 3D-printed mold and baked."]],3,"fit cv")+
@@ -1854,8 +1856,7 @@ CASES.moss=(p,i,n)=>GCASE(p,n,{d:MS_,cta:"",endH:"",tag:"Case study · Product d
   gGrid(MS_,[["d-clip","Clip plate on the mesh."],["d-corner","Corner fixing at the fence post."],["d-board","Backing board bolted to the plates."],["d-back","Tile back with central fixing."],["d-edge","Tile top edge."],["d-base","Fence base, unchanged."]],3,"fit")+
   gGrid(MS_,[["m1","1. Clip plates go onto the existing fence mesh."],["m2","2. The backing board bolts onto the plates and the bark tiles attach to its front."],["m3","3. The panels form a continuous bark-like surface and unclip as a whole when the fence moves."]],3,"fit")],
  ["final","Outcome","Final prototype","Bark back on the fence",
-  gGrid(MS_,[["tiles","Baked bark tiles: casein binder and wood powder."],["render","Rendering: a panel installed on the construction fence."]],2,"fit cv")+
-  gImg(MS_,"systemmap","System map with the bark panels added","The system map with the panels added. Construction workers clip panels on and move them with the fence, and a QR code lets conservationists know before a fence is moved.")]
+  gGrid(MS_,[["tiles","Baked bark tiles: casein binder and wood powder."],["render","Rendering: a panel installed on the construction fence."]],2,"fit cv")]
  ]});
 CASES.riso=(p,i,n)=>GCASE(p,n,{d:RS_,cta:"Open the live site",endH:"Print your own aquarium",tag:"Case study · Creative coding",
  sub:"I built a web print shop where you can describe an aquarium, adjust the design and export a Risograph-style print.",
@@ -1954,7 +1955,8 @@ CASES_ZH.moss=(p,i,n)=>GCASE(p,n,{d:MS_,cta:"",endH:"",tag:"案例 · 生态产�
  ["context","项目背景","项目背景","施工围栏上的蛹",
   gP("伯克利校园里的 Strawberry Creek 生活着一群烟斗藤燕尾蝶，它们靠加州烟斗藤繁殖。校园施工破坏了它们的栖息地，挂在树干、围栏和其他构筑物上的蛹都面临风险。")+
   gP("我们四个人都做设计，没有细分角色。课题是：设计怎样减少施工带来的风险，同时不打扰蝴蝶自然地化蛹、越冬和羽化。")+
-  gGrid(MS_,[["butterfly","烟斗藤燕尾蝶。"],["fieldvisit","实地走访。"]],2,"fit cv")],
+  gGrid(MS_,[["butterfly","烟斗藤燕尾蝶。"],["fieldvisit","实地走访。"]],2,"fit cv")+
+  gImg(MS_,"cycle","烟斗藤燕尾蝶的生命周期","生命周期。毛虫离开烟斗藤，到附近的表面上化蛹，蛹可以附着整个冬天。")],
  ["research","调研","调研","蛹都去哪儿了",
   gP("我们读了关于烟斗藤燕尾蝶化蛹地点和季节规律的研究（Sims 与 Shapiro，1983），校园的烟斗藤保护方案，以及 Strawberry Creek 烟斗藤被砍的报道。之后我们去现场走了一圈，并访谈了参与救护的人。")+
   gGrid(MS_,[["fr-fence","溪边的施工围栏。"],["fr-mesh","蛹挂在网布上很难看出来。"],["fr-search","在围栏附近的地面上找蛹。"],["fr-bark","现场收集的树皮。"]],2,"fit cv")+
@@ -1966,6 +1968,7 @@ CASES_ZH.moss=(p,i,n)=>GCASE(p,n,{d:MS_,cta:"",endH:"",tag:"案例 · 生态产�
  ["concept","设计构想","设计构想","三个方向，选了一个表面",
   gCards([["模块化化蛹面","挂在施工围栏或脚手架上，提供安全的化蛹表面，搬动时不会惊扰已经附着的蛹。"],["寻蛹工具","施工前扫描表面，找出伪装的蛹，减少误伤。"],["视觉标记","标出受保护的区域，不需要专业知识也能看懂该注意什么。"]])+
   gP("我们继续做了模块化化蛹面。毛虫本来就会在施工围栏这类人造结构上化蛹；蛹会附着好几个月，结构一动就危险；访谈里也提到，如果保护工作早点开始，能救下更多的蛹。")+
+  gImg(MS_,"journey","化蛹面在校园里如何运作","设想中的校园运作方式：施工队搭围栏时装上挂板，挪动围栏前通知志愿者；志愿者检查挂板，可以连同附着的蛹一起移走整块砖。")+
   gImg(MS_,"proto","早期概念：挂在临时围栏上的纹理挂板","早期概念：挂在临时围栏上的纹理挂板。")],
  ["prototype","原型迭代","原型迭代","从打印纹理到烤出来的树皮",
   gGrid(MS_,[["v1","V1 · 3D 打印不同纹理的小块，测试哪种纹理毛虫抓得住。"],["v2","V2 · 模仿树皮的表面。"],["v3","V3 · 用牛奶和醋做的酪蛋白胶混合磨碎的树枝，压进 3D 打印的模具再烤干。"]],3,"fit cv")+
@@ -1977,8 +1980,7 @@ CASES_ZH.moss=(p,i,n)=>GCASE(p,n,{d:MS_,cta:"",endH:"",tag:"案例 · 生态产�
   gGrid(MS_,[["d-clip","铁丝网上的夹板。"],["d-corner","围栏立柱处的转角固定。"],["d-board","背板用螺栓固定在夹板上。"],["d-back","树皮砖背面的中心固定点。"],["d-edge","树皮砖顶边。"],["d-base","围栏底座，保持不变。"]],3,"fit")+
   gGrid(MS_,[["m1","1. 把夹板装到现有的围栏网上。"],["m2","2. 背板用螺栓固定在夹板上，树皮砖贴在背板正面。"],["m3","3. 挂板连成一整片树皮般的表面，围栏移动时整块取下。"]],3,"fit")],
  ["final","最终成果","最终原型","让树皮回到围栏上",
-  gGrid(MS_,[["tiles","烤好的树皮砖：酪蛋白胶和木粉。"],["render","效果图：挂板装在施工围栏上。"]],2,"fit cv")+
-  gImg(MS_,"systemmap","加入树皮挂板后的系统图","加入挂板后的系统图。施工人员装上挂板，随围栏一起挪动；挂板上的二维码可以在挪动围栏前通知保护人员。")]
+  gGrid(MS_,[["tiles","烤好的树皮砖：酪蛋白胶和木粉。"],["render","效果图：挂板装在施工围栏上。"]],2,"fit cv")]
  ]});
 CASES_ZH.riso=(p,i,n)=>GCASE(p,n,{d:RS_,cta:"打开网页",endH:"印一张自己的鱼缸",tag:"实验 · AI 智能体",
  sub:"和 AI 印刷师聊聊你想要的鱼缸，它会给你印一张会动的 Riso 版画。",
