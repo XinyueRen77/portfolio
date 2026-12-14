@@ -99,3 +99,8 @@ Launch prep: fonts (Geist, Instrument Serif italic; Latin + Latin Extended only,
 - Board screenshots are gone. Problem and audience are text cards; mood board, journey, pipeline, sketches and prints are `gGrid` with the new `fit` / `fit cv` option (4:3 frames, contain or cover). Precedent cameras and the three views use `gShelf` cut-outs; the hero and print-out shots use `gCut`.
 - Left out on purpose: the "testing" photos on the Figma slides are Gemini-generated, so they are not shown as user testing. The SAM mountain example is only 152 px in the source.
 - Aotenjo: the three gameplay clips moved from Turn loop to Shipped. Added Steam screenshots shot-5 (scoring) and shot-6 (Collections hub). All four Steam description clips were already in use.
+
+## MOSS case (Dec 14)
+- Team project from the Figma file "Pre MOSS" (view-only for us), section "Final Deck · MOSS". Images were cropped from one 1× render of that section via the Figma connector, using layer positions from its metadata; they live in img/moss/.
+- Card is in `P` with `cs:"moss"`, `ch:"side"`, colour `--c1`. Case is `CASES.moss` / `CASES_ZH.moss` (GCASE, `MS_="moss"`).
+- Her personal role on the team is not stated yet; meta says "Team project · 4 people". Ask before adding a role.
