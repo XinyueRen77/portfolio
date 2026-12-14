@@ -552,7 +552,7 @@ html[lang=zh-CN] .ao-hero h1,html[lang=zh-CN] .k-hero h1{letter-spacing:0}
 .lang button{padding:0 12px;min-height:36px;min-width:44px;color:inherit;transition:background .3s,color .3s}
 .lang button.on{background:var(--c3);color:#111}
 .lang button:not(.on):hover{background:rgba(255,255,255,.12)}
-@media (max-width:760px){body #v-marker .d-intro,body #v-marker[data-toc="cards"].fly-on .d-intro{min-height:0;padding-bottom:28px}body #v-marker .d-main{padding-top:6vh;padding-bottom:40px}}
+@media (max-width:760px){body #v-marker .d-intro{min-height:0;padding-bottom:28px}body #v-marker[data-toc="cards"].fly-on .d-intro{min-height:0;padding-bottom:var(--arc,112px)}body #v-marker .d-main{padding-top:6vh;padding-bottom:40px}}
 body{transition:opacity .3s}body.lsw{opacity:0}
 .sw button{padding:9px 16px;min-height:40px;display:flex;align-items:center;gap:8px;color:inherit;transition:background .3s,color .3s}
 .sw button.on{background:#fff;color:#111}.sw button:not(.on):hover{background:rgba(255,255,255,.12)}
@@ -925,7 +925,7 @@ function buildTOC(){
 const fly=document.querySelector(".fly");let flyEls=[],flyT0=0,flyDone=false;
 function flyBuild(){
  const vm=document.getElementById("v-marker");
- const ok=tstyle==="cards"&&!still&&innerWidth>=760; /* phones: cards sit in place, no fly-in */
+ const ok=tstyle==="cards"&&!still;
  vm.classList.toggle("fly-on",ok);vm.classList.remove("fly-done");flyDone=false;
  fly.innerHTML="";flyEls=[];if(!ok)return;
  const ims=[...toc.querySelectorAll(".tc-im")];
@@ -939,13 +939,15 @@ function flyTick(now){
  if(!act){fly.classList.remove("on");flyT0=0;return}
  if(!flyT0)flyT0=now;
  const W=innerWidth,H=innerHeight,n=flyEls.length,mob=W<760;
- const p=clamp(scrollY/(H*.75),0,1);
+ const p=clamp(scrollY/(H*(mob?.45:.75)),0,1);
  if(p>=1){if(!flyDone){flyDone=true;vm.classList.add("fly-done");fly.classList.remove("on")}return}
  if(flyDone){flyDone=false;vm.classList.remove("fly-done")}
  fly.classList.add("on");
  const cw=mob?104:clamp(W*.11,120,170),chh=cw*.75,gap=mob?10:16;
  const total=n*cw+(n-1)*gap,drift=Math.sin((now-flyT0)/5200)*Math.min(60,W*.04);
- const x0=(W-total)/2+drift,base=H-chh/2-(mob?92:96),R=W*2.4;
+ /* phones: the arc sits right under the intro (in the space its bottom padding leaves) and scrolls with the page */
+ const di=mob&&document.querySelector("#v-marker .d-intro"),arcTop=di?di.getBoundingClientRect().bottom-parseFloat(getComputedStyle(di).paddingBottom)+18:0;
+ const x0=(W-total)/2+drift,base=mob?arcTop+chh/2:H-chh/2-96,R=W*2.4;
  flyEls.forEach(({e,im},j)=>{
   const cx=x0+j*(cw+gap)+cw/2,dx=cx-W/2;
   const sy=base+(R-Math.sqrt(Math.max(R*R-dx*dx,0)));
