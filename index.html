@@ -71,7 +71,7 @@ a:hover .roll span{transform:translateY(-100%)}
 .a-about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:40px;padding:22vh 0 10vh}
 .a-about h2{font-size:15px;font-weight:400;color:var(--mut);margin:0}
 .a-about p{font-size:clamp(20px,2.4vw,30px);line-height:1.3;letter-spacing:-.015em;margin:0 0 .8em}
-.foot{padding:8vh 0 120px;border-top:1px solid var(--line)}
+.foot{padding:8vh 0 72px;border-top:1px solid var(--line)}
 .mail{display:inline-block;font-size:clamp(26px,4.4vw,60px);letter-spacing:-.04em;line-height:1.05;position:relative}
 .mail::after{content:"";position:absolute;left:0;right:0;bottom:2px;height:2px;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .7s var(--e)}
 .mail:hover::after{transform:scaleX(1);transform-origin:left}
@@ -552,7 +552,7 @@ html[lang=zh-CN] .ao-hero h1,html[lang=zh-CN] .k-hero h1{letter-spacing:0}
 .lang button{padding:0 12px;min-height:36px;min-width:44px;color:inherit;transition:background .3s,color .3s}
 .lang button.on{background:var(--c3);color:#111}
 .lang button:not(.on):hover{background:rgba(255,255,255,.12)}
-@media (max-width:760px){.lang{bottom:74px}}
+@media (max-width:760px){body #v-marker .d-intro,body #v-marker[data-toc="cards"].fly-on .d-intro{min-height:0;padding-bottom:28px}body #v-marker .d-main{padding-top:6vh;padding-bottom:40px}}
 body{transition:opacity .3s}body.lsw{opacity:0}
 .sw button{padding:9px 16px;min-height:40px;display:flex;align-items:center;gap:8px;color:inherit;transition:background .3s,color .3s}
 .sw button.on{background:#fff;color:#111}.sw button:not(.on):hover{background:rgba(255,255,255,.12)}
@@ -850,7 +850,7 @@ html[lang=zh-CN] .ab h1{line-height:1.35;letter-spacing:-.01em}
 <div class="pw" aria-hidden="true"><i style="--h:var(--c3)"></i></div>
 <div class="fly" aria-hidden="true"></div>
 
-<nav class="sw" aria-label="Contents layout" data-zh-label="作品浏览方式"></nav>
+
 
 <div class="lang" role="group" aria-label="Language" data-zh-label="切换语言"><button data-lang="en" data-c="EN">EN</button><button data-lang="zh" data-c="中文">中文</button></div>
 
@@ -901,16 +901,11 @@ function art(p){
 const HL=Array.from({length:16},(_,i)=>`var(--c${i%8})`);
 const toc=document.querySelector(".toc"),card=document.querySelector(".card"),cnt=document.querySelector(".cnt");
 const ch=ZH?[["游戏设计与 UI/UX","","game"],["产品设计","","product"],["创意编程","","code"]]:[["Game design and UI/UX","","game"],["Product design","","product"],["Creative coding","","code"]];
-let tstyle="cards";try{tstyle=localStorage.getItem("toc")||"cards"}catch(e){}
-if(!["list","cards","chapters"].includes(tstyle))tstyle="cards";
-const TOCS=[["cards","Cards","卡片"],["list","Contents","目录"],["chapters","Sections","分类"]];
-const sw=document.querySelector(".sw");
-sw.innerHTML=TOCS.map(([k,e,z],j)=>`<button data-toc="${k}" data-c="${tr(e,z)}"><b>${"ABC"[j]}</b>${tr(e,z)}</button>`).join("");
+const tstyle="cards";
 const inCh=k=>P.map((p,i)=>[p,i]).filter(([p])=>(p.ch||p.k)===k);
 let rows=[],order=[],dsel=-1;
 function buildTOC(){
  const vm=document.getElementById("v-marker");vm.dataset.toc=tstyle;
- sw.querySelectorAll("button").forEach(b=>{b.classList.toggle("on",b.dataset.toc===tstyle);b.setAttribute("aria-pressed",b.dataset.toc===tstyle)});
  if(tstyle==="cards")toc.innerHTML=ch.map(([a,b,k])=>`<h4><span>${a}${b?` · ${b}`:""}</span><span>${inCh(k).length}</span></h4><div class="tc-grid">`+inCh(k).map(([p,i])=>`<a class="tc" href="${cs(p)}" data-i="${i}" style="--h:${HL[i]}" data-c="Read"><span class="tc-im">${art(p)}</span><span class="tc-n">p. ${pad(i)}</span><b><span>${T(p)}</span></b><span class="tc-focus">${p.focus}</span><span class="gn">${G(p)} · ${plat(p)}</span></a>`).join("")+`</div>`).join("");
  else if(tstyle==="chapters")toc.innerHTML=ch.map(([a,b,k],ci)=>`<section class="tch"><div class="tch-h"><span class="tch-no">${String(ci+1).padStart(2,"0")}</span><b>${b||a}</b></div><div class="tch-l">`+inCh(k).map(([p,i])=>`<a href="${cs(p)}" data-i="${i}" style="--h:${HL[i]}" data-c="Read"><span class="t">${T(p)}</span><span class="gn">${G(p)}</span><span class="pg">${pad(i)}</span></a>`).join("")+`</div></section>`).join("");
  else toc.innerHTML=ch.map(([a,b,k])=>`<h4><span>${a}${b?` · ${b}`:""}</span><span>p.</span></h4>`+inCh(k).map(([p,i])=>`<a href="${cs(p)}" data-i="${i}" style="--h:${HL[i]}" data-c="Read">${T(p)}<span class="gn">${G(p)}</span><span class="lead"></span><span class="pg">${pad(i)}</span></a>`).join("")).join("");
@@ -930,7 +925,7 @@ function buildTOC(){
 const fly=document.querySelector(".fly");let flyEls=[],flyT0=0,flyDone=false;
 function flyBuild(){
  const vm=document.getElementById("v-marker");
- const ok=tstyle==="cards"&&!still;
+ const ok=tstyle==="cards"&&!still&&innerWidth>=760; /* phones: cards sit in place, no fly-in */
  vm.classList.toggle("fly-on",ok);vm.classList.remove("fly-done");flyDone=false;
  fly.innerHTML="";flyEls=[];if(!ok)return;
  const ims=[...toc.querySelectorAll(".tc-im")];
@@ -977,10 +972,6 @@ function dshow(i){
 const step=d=>dshow(order[(order.indexOf(dsel)+d+order.length)%order.length]);
 document.querySelector(".pv-p").addEventListener("click",()=>step(-1));
 document.querySelector(".pv-n").addEventListener("click",()=>step(1));
-sw.querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>{
- if(b.dataset.toc===tstyle)return;tstyle=b.dataset.toc;try{localStorage.setItem("toc",tstyle)}catch(e){}
- document.querySelector(".pv").classList.remove("on");buildTOC();
-}));
 /* letters drift into italic serif and back */
 const swl=document.querySelector(".d-intro p");
 (function wrapLetters(n){[...n.childNodes].forEach(c=>{if(c.nodeType===3){const fr=document.createDocumentFragment();[...c.textContent].forEach(ch=>{const sp=document.createElement("span");sp.textContent=ch;if(/\w/.test(ch))sp.className="l";fr.appendChild(sp)});c.replaceWith(fr)}else wrapLetters(c)})})(swl);
