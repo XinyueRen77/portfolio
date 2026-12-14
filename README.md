@@ -103,4 +103,4 @@ Launch prep: fonts (Geist, Instrument Serif italic; Latin + Latin Extended only,
 ## MOSS case (Dec 14)
 - Team project from the Figma file "Pre MOSS" (view-only for us), section "Final Deck · MOSS". Images were cropped from one 1× render of that section via the Figma connector, using layer positions from its metadata; they live in img/moss/.
 - Card is in `P` with `cs:"moss"`, `ch:"side"`, colour `--c1`. Case is `CASES.moss` / `CASES_ZH.moss` (GCASE, `MS_="moss"`).
-- Her personal role on the team is not stated yet; meta says "Team project · 4 people". Ask before adding a role.
+- Role: all four team members were designers with no split roles (confirmed by her, Dec 14).
