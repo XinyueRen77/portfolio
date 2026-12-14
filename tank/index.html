@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Riso Aquarium · tank</title>
+<link rel="stylesheet" href="../fonts/fonts.css">
+<style>
+html,body{margin:0;background:#F3EEE3;color:#111;font:13px/1.4 Geist,"PingFang SC","Hiragino Sans GB",system-ui,sans-serif}
+body{display:flex;flex-direction:column;gap:10px;padding:0}
+canvas{display:block;width:100%;aspect-ratio:3/2;cursor:grab;touch-action:pan-y}
+canvas:active{cursor:grabbing}
+.bar{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;justify-content:space-between;padding:0 2px 2px}
+.grp{display:flex;flex-wrap:wrap;gap:4px;align-items:center}
+.grp span{color:#777;margin-right:4px}
+button{font:inherit;border:1px solid #d9d3c4;background:#fbf8f1;color:#111;padding:5px 9px;border-radius:0;cursor:pointer;display:inline-flex;align-items:center;gap:5px}
+button.on{background:#111;color:#fff;border-color:#111}
+button i{display:inline-block;width:10px;height:10px}
+.hint{color:#777;padding:0 2px}
+</style>
+<script type="importmap">{"imports":{"three":"./three/three.module.min.js","three/addons/controls/OrbitControls.js":"./three/OrbitControls.js"}}</script>
+</head>
+<body>
+<canvas id="tank" aria-label="Interactive riso aquarium. Drag to turn the tank, click the water to drop food."></canvas>
+<div class="bar">
+  <div class="grp" id="shapes"><span data-en="Tank" data-zh="鱼缸">Tank</span></div>
+  <div class="grp" id="inks"><span data-en="Inks" data-zh="油墨">Inks</span></div>
+</div>
+<p class="hint" id="hint">Drag to turn the tank · click the water to drop food</p>
+<script type="module">
+import { createTank } from './tank3d.js';
+import { INKS, SAMPLE, sanitize } from './riso.js';
+const zh = new URLSearchParams(location.search).get('lang') === 'zh';
+if (zh) {
+  document.documentElement.lang = 'zh-CN';
+  document.querySelectorAll('[data-zh]').forEach((e) => (e.textContent = e.dataset.zh));
+  document.getElementById('hint').textContent = '拖动旋转鱼缸 · 点击水面投放鱼食';
+}
+const SHAPES = [['rectangle', 'Rectangle', '长方'], ['tall', 'Tall', '高缸'], ['wide', 'Wide', '宽缸'], ['cube', 'Cube', '方缸'], ['cylinder', 'Cylinder', '圆柱'], ['hexagon', 'Hexagon', '六角'], ['bowl', 'Fishbowl', '鱼缸球']];
+const PALETTES = [SAMPLE.inks, ['sunflower', 'teal', 'bright_red'], ['mint', 'purple', 'fluorescent_orange'], ['yellow', 'green', 'federal_blue']];
+const tank = createTank(document.getElementById('tank'), { zoom: false });
+let scene = sanitize(structuredClone(SAMPLE)).scene || SAMPLE;
+const set = (s) => { scene = s; tank.setScene(s); mark(); };
+const shapes = document.getElementById('shapes'), inks = document.getElementById('inks');
+SHAPES.forEach(([k, en, z]) => {
+  const b = document.createElement('button'); b.dataset.k = k; b.textContent = zh ? z : en;
+  b.onclick = () => set({ ...scene, tank: k }); shapes.append(b);
+});
+PALETTES.forEach((p, i) => {
+  const b = document.createElement('button'); b.dataset.i = i; b.title = p.map((k) => INKS[k].name).join(' · ');
+  b.innerHTML = p.map((k) => `<i style="background:${INKS[k].hex}"></i>`).join('');
+  b.onclick = () => set({ ...scene, inks: [...p] }); inks.append(b);
+});
+function mark() {
+  shapes.querySelectorAll('button').forEach((b) => b.classList.toggle('on', b.dataset.k === scene.tank));
+  inks.querySelectorAll('button').forEach((b) => b.classList.toggle('on', PALETTES[b.dataset.i].join() === scene.inks.join()));
+}
+set(scene);
+// Only animate while the tank is on screen.
+const fit = () => parent !== window && parent.postMessage({ tankH: document.body.scrollHeight }, '*');
+new ResizeObserver(fit).observe(document.body);
+new IntersectionObserver(([e]) => tank.pause(!e.isIntersecting)).observe(document.getElementById('tank'));
+</script>
+</body>
+</html>

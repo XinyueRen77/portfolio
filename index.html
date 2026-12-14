@@ -435,6 +435,8 @@ body.v-case .sw{opacity:0;pointer-events:none}
 .ao-sec figure{margin:30px 0 0}
 .g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
 .g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.ao video.v43{aspect-ratio:4/3}.clips{margin-top:14px}.gg.anim img{aspect-ratio:1;padding:8%;box-sizing:border-box}.gg.anim.wide img{aspect-ratio:16/9;padding:4%}
+.tankf{margin:28px 0}.tankf iframe{display:block;width:100%;height:clamp(320px,62vw,640px);border:0;background:#F3EEE3}.tankf figcaption{margin-top:10px;color:var(--mut);font-size:14px}
 .g4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
 .gg.fit img{aspect-ratio:4/3;object-fit:contain;background:color-mix(in srgb,var(--h) 28%,#fff)}.gg.fit.cv img{object-fit:cover}
 .g6{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
@@ -822,14 +824,14 @@ document.querySelectorAll(".lang button").forEach(b=>{b.classList.toggle("on",b.
  document.body.classList.add("lsw");setTimeout(()=>location.reload(),300);
 })});
 const P=[
- {t:"FragPunk",tz:"界外狂潮",gz:"5v5 英雄射击",dz:"在网易实习期间，我为这款 5v5 英雄射击游戏做了七项交互设计，涵盖反作弊、局内 HUD 和运营活动，均已上线。",pz:"PC · 网易",g:"5v5 hero shooter",k:"Team",ch:"case",plat:"PC · NetEase",d:"I designed and implemented interaction flows for seven released features during my NetEase internship.",u:"fragpunk",link:"https://jwkc.163.com/index.html#/",img:"img/frag/cover.jpg",web:0,cs:"frag"},
- {t:"Aotenjo",tz:"青天井",gz:"麻将肉鸽",dz:"用麻将牌组出高分牌型的肉鸽游戏。我主导了 Steam 版的界面和交互改版。",g:"Mahjong roguelike",k:"Team",ch:"case",plat:"Steam",d:"I led a UI/UX redesign for a mahjong roguelike, covering the table HUD and the screens between rounds.",u:"aotenjo",link:"https://store.steampowered.com/app/3066570/",img:"img/aotenjo/cover.jpg",web:0,cs:1},
- {t:"And Then We Go Party At The Shore",tz:"海边终幕旅行",gz:"叙事冒险 · UI/UX",dz:"在一座手工搭建的剧场里，靠猜拳换头，借别人的身份走完四幕故事。我参与了游戏设计、UI/UX、叙事和视觉设计。",g:"Narrative adventure · UI/UX",k:"Team",ch:"case",plat:"Steam",d:"A first-person adventure where winning rock-paper-scissors lets you swap heads and unlock new conversations.",u:"party-at-the-shore",link:"https://store.steampowered.com/app/4461390/",img:"img/party/cover.jpg",web:0,cs:"party"},
- {t:"Circus Mania",tz:"马戏团大师",gz:"轻策略",dz:"把动物排上舞台，让它们接力传球。这是八人团队用两个月做出的策略游戏，我负责交互和演出 HUD。",g:"Light strategy",k:"Team",ch:"case",plat:"itch.io",d:"A ball-passing strategy game. I designed lineup setup, onboarding and feedback during the show.",u:"circus-mania",link:"https://emexo.itch.io/circus-mania-mss-page",img:"img/circus/cover.jpg",web:1,cs:"circus"},
- {t:"Feather Land",tz:"鸟语森林",gz:"治愈放置",dz:"一款可以在工作或学习时挂在桌面上的放置游戏。我负责 UX，也调整了部分 UI。",g:"Cozy idle",k:"Team",ch:"case",plat:"Steam",d:"A desktop bird-collecting game with focus tools. I worked on its navigation, timer, shop and bird information.",u:"feather-land",link:"https://store.steampowered.com/app/3661430/",img:"img/feather/cover.jpg",web:0,cs:"feather"},
- {t:"Riso Aquarium",tz:"Riso Aquarium",gz:"AI 智能体",dz:"和 AI 印刷师聊聊你想要的鱼缸，它会印出一张会动的 Riso 版画。你还可以喂鱼。",g:"AI agent",k:"Solo",ch:"side",plat:"Web",pz:"网页",d:"A browser-based print shop that turns a short brief into a customizable Risograph-style aquarium.",u:"riso-aquarium",link:"https://riso-aquarium.vercel.app/",img:"img/riso/cover.jpg",web:1,cs:"riso"},
- {t:"Feelograph",tz:"Feelograph",gz:"无障碍产品设计",dz:"为盲人和低视力用户设计的相机。拍下的照片可以摸，也可以听。",g:"Accessibility · Hardware",k:"Solo",ch:"side",plat:"Physical prototype",pz:"实体原型",d:"An accessible camera prototype that produces a tactile print and a spoken description of the scene.",u:"feelograph",link:"",img:"img/feelo/cover.jpg",web:0,cs:"feelo"},
- {t:"MOSS",tz:"MOSS",gz:"生态 · 产品设计",dz:"施工围栏上的树皮纹理挂板，让烟斗藤燕尾蝶的毛虫有地方安全化蛹，围栏移动时可以整块取下。",g:"Ecology · Product design",k:"Team",ch:"side",plat:"Physical prototype",pz:"实体原型",d:"Bark-textured panels that clip onto construction fencing, giving pipevine swallowtail caterpillars a place to pupate that can move with the fence.",u:"moss",link:"",img:"img/moss/cover.jpg",web:0,cs:"moss"},
+ {t:"FragPunk",tz:"界外狂潮",gz:"5v5 英雄射击",dz:"在网易实习期间，我为这款 5v5 英雄射击游戏做了七项交互设计，涵盖反作弊、局内 HUD 和运营活动，均已上线。",pz:"PC · 网易",g:"5v5 hero shooter",k:"Team",ch:"game",plat:"PC · NetEase",d:"I designed and implemented interaction flows for seven released features during my NetEase internship.",u:"fragpunk",link:"https://jwkc.163.com/index.html#/",img:"img/frag/card.jpg",web:0,cs:"frag"},
+ {t:"Aotenjo",tz:"青天井",gz:"麻将肉鸽",dz:"用麻将牌组出高分牌型的肉鸽游戏。我主导了 Steam 版的界面和交互改版。",g:"Mahjong roguelike",k:"Team",ch:"game",plat:"Steam",d:"I led a UI/UX redesign for a mahjong roguelike, covering the table HUD and the screens between rounds.",u:"aotenjo",link:"https://store.steampowered.com/app/3066570/",img:"img/aotenjo/card.jpg",web:0,cs:1},
+ {t:"And Then We Go Party At The Shore",tz:"海边终幕旅行",gz:"叙事冒险 · UI/UX",dz:"在一座手工搭建的剧场里，靠猜拳换头，借别人的身份走完四幕故事。我参与了游戏设计、UI/UX、叙事和视觉设计。",g:"Narrative adventure · UI/UX",k:"Team",ch:"game",plat:"Steam",d:"A first-person adventure where winning rock-paper-scissors lets you swap heads and unlock new conversations.",u:"party-at-the-shore",link:"https://store.steampowered.com/app/4461390/",img:"img/party/card.jpg",web:0,cs:"party"},
+ {t:"Circus Mania",tz:"马戏团大师",gz:"轻策略",dz:"把动物排上舞台，让它们接力传球。这是八人团队用两个月做出的策略游戏，我负责交互和演出 HUD。",g:"Light strategy",k:"Team",ch:"game",plat:"itch.io",d:"A ball-passing strategy game. I designed lineup setup, onboarding and feedback during the show.",u:"circus-mania",link:"https://emexo.itch.io/circus-mania-mss-page",img:"img/circus/card.jpg",web:1,cs:"circus"},
+ {t:"Feather Land",tz:"鸟语森林",gz:"治愈放置",dz:"一款可以在工作或学习时挂在桌面上的放置游戏。我负责 UX，也调整了部分 UI。",g:"Cozy idle",k:"Team",ch:"game",plat:"Steam",d:"A desktop bird-collecting game with focus tools. I worked on its navigation, timer, shop and bird information.",u:"feather-land",link:"https://store.steampowered.com/app/3661430/",img:"img/feather/card.jpg",web:0,cs:"feather"},
+ {t:"MOSS",tz:"MOSS",gz:"生态 · 产品设计",dz:"施工围栏上的树皮纹理挂板，让烟斗藤燕尾蝶的毛虫有地方安全化蛹，围栏移动时可以整块取下。",g:"Ecology · Product design",k:"Team",ch:"product",plat:"Physical prototype",pz:"实体原型",d:"Bark-textured panels that clip onto construction fencing, giving pipevine swallowtail caterpillars a place to pupate that can move with the fence.",u:"moss",link:"",img:"img/moss/card.jpg",web:0,cs:"moss"},
+ {t:"Feelograph",tz:"Feelograph",gz:"无障碍产品设计",dz:"为盲人和低视力用户设计的相机。拍下的照片可以摸，也可以听。",g:"Accessibility · Hardware",k:"Solo",ch:"product",plat:"Physical prototype",pz:"实体原型",d:"An accessible camera prototype that produces a tactile print and a spoken description of the scene.",u:"feelograph",link:"",img:"img/feelo/card.jpg",web:0,cs:"feelo"},
+ {t:"Riso Aquarium",tz:"Riso Aquarium",gz:"AI 智能体",dz:"和 AI 印刷师聊聊你想要的鱼缸，它会印出一张会动的 Riso 版画。你还可以喂鱼。",g:"AI agent",k:"Solo",ch:"code",plat:"Web",pz:"网页",d:"A browser-based print shop that turns a short brief into a customizable Risograph-style aquarium.",u:"riso-aquarium",link:"https://riso-aquarium.vercel.app/",img:"img/riso/card.jpg",web:1,cs:"riso"},
 ];
 const L=[["itch.io","https://xinyueren.itch.io/"],["LinkedIn","https://www.linkedin.com/in/xinyue-ren-18325a271/"],["Cosplay","https://rexidnyu.wixsite.com/cosplay-rxy"],["Rexidnyu@gmail.com","mailto:Rexidnyu@gmail.com"]];
 const T=p=>ZH&&p.tz||p.t,G=p=>ZH&&p.gz||p.g,K=p=>ZH?(p.k==="Team"?"团队":"个人"):p.k;
@@ -844,7 +846,7 @@ function art(p){
 /* ---- render D: table of contents + live preview ---- */
 const HL=Array.from({length:16},(_,i)=>`var(--c${i%8})`);
 const toc=document.querySelector(".toc"),card=document.querySelector(".card"),cnt=document.querySelector(".cnt");
-const ch=ZH?[["精选","UI/UX 案例","case"],["游戏之外","创意编程与产品设计","side"]]:[["Featured","UI/UX case studies","case"],["Beyond games","Creative coding and product design","side"]];
+const ch=ZH?[["游戏","游戏设计与 UI/UX","game"],["产品设计","","product"],["创意编程","","code"]]:[["Games","Game design and UI/UX","game"],["Product design","","product"],["Creative coding","","code"]];
 let tstyle="cards";try{tstyle=localStorage.getItem("toc")||"cards"}catch(e){}
 if(!["list","cards","chapters"].includes(tstyle))tstyle="cards";
 const TOCS=[["cards","Cards","卡片"],["list","Contents","目录"],["chapters","Sections","分类"]];
@@ -855,9 +857,9 @@ let rows=[],order=[],dsel=-1;
 function buildTOC(){
  const vm=document.getElementById("v-marker");vm.dataset.toc=tstyle;
  sw.querySelectorAll("button").forEach(b=>{b.classList.toggle("on",b.dataset.toc===tstyle);b.setAttribute("aria-pressed",b.dataset.toc===tstyle)});
- if(tstyle==="cards")toc.innerHTML=ch.map(([a,b,k])=>`<h4><span>${a} · ${b}</span><span>${inCh(k).length}</span></h4><div class="tc-grid">`+inCh(k).map(([p,i])=>`<a class="tc" href="${cs(p)}" data-i="${i}" style="--h:${HL[i]}" data-c="Read"><span class="tc-im">${art(p)}</span><span class="tc-n">p. ${pad(i)}</span><b><span>${T(p)}</span></b><span class="gn">${G(p)} · ${plat(p)}</span></a>`).join("")+`</div>`).join("");
- else if(tstyle==="chapters")toc.innerHTML=ch.map(([a,b,k],ci)=>`<section class="tch"><div class="tch-h"><span class="tch-no">${String(ci+1).padStart(2,"0")}</span><span>${a}</span><b>${b}</b></div><div class="tch-l">`+inCh(k).map(([p,i])=>`<a href="${cs(p)}" data-i="${i}" style="--h:${HL[i]}" data-c="Read"><span class="t">${T(p)}</span><span class="gn">${G(p)}</span><span class="pg">${pad(i)}</span></a>`).join("")+`</div></section>`).join("");
- else toc.innerHTML=ch.map(([a,b,k])=>`<h4><span>${a} · ${b}</span><span>p.</span></h4>`+inCh(k).map(([p,i])=>`<a href="${cs(p)}" data-i="${i}" style="--h:${HL[i]}" data-c="Read">${T(p)}<span class="gn">${G(p)}</span><span class="lead"></span><span class="pg">${pad(i)}</span></a>`).join("")).join("");
+ if(tstyle==="cards")toc.innerHTML=ch.map(([a,b,k])=>`<h4><span>${a}${b?` · ${b}`:""}</span><span>${inCh(k).length}</span></h4><div class="tc-grid">`+inCh(k).map(([p,i])=>`<a class="tc" href="${cs(p)}" data-i="${i}" style="--h:${HL[i]}" data-c="Read"><span class="tc-im">${art(p)}</span><span class="tc-n">p. ${pad(i)}</span><b><span>${T(p)}</span></b><span class="gn">${G(p)} · ${plat(p)}</span></a>`).join("")+`</div>`).join("");
+ else if(tstyle==="chapters")toc.innerHTML=ch.map(([a,b,k],ci)=>`<section class="tch"><div class="tch-h"><span class="tch-no">${String(ci+1).padStart(2,"0")}</span><span>${a}</span><b>${b||a}</b></div><div class="tch-l">`+inCh(k).map(([p,i])=>`<a href="${cs(p)}" data-i="${i}" style="--h:${HL[i]}" data-c="Read"><span class="t">${T(p)}</span><span class="gn">${G(p)}</span><span class="pg">${pad(i)}</span></a>`).join("")+`</div></section>`).join("");
+ else toc.innerHTML=ch.map(([a,b,k])=>`<h4><span>${a}${b?` · ${b}`:""}</span><span>p.</span></h4>`+inCh(k).map(([p,i])=>`<a href="${cs(p)}" data-i="${i}" style="--h:${HL[i]}" data-c="Read">${T(p)}<span class="gn">${G(p)}</span><span class="lead"></span><span class="pg">${pad(i)}</span></a>`).join("")).join("");
  rows=[...toc.querySelectorAll("a")];order=rows.map(r=>+r.dataset.i);
  toc.classList.remove("swap");void toc.offsetWidth;toc.classList.add("swap");
  if(tstyle==="list"){
@@ -1754,6 +1756,10 @@ CASES_ZH.feather=(p,i,n)=>GCASE(p,n,{d:B_,cta:"在 Steam 上打开",endH:"在 St
  ]});
 
 const PT_="party",FG_="feelo",RS_="riso",MS_="moss";
+const gClips=(d,items,cols=3)=>`<div class="g${cols} clips rv">${items.map(([f,cap])=>`<figure><video class="v43" src="img/${d}/${f}.mp4" muted loop playsinline autoplay preload="metadata" aria-label="${cap}"></video><figcaption class="cap">${cap}</figcaption></figure>`).join("")}</div>`;
+const gAnims=(d,items,cols=4,x="")=>`<div class="g${cols} gg rv fit anim ${x}">${items.map(([f,cap])=>`<figure><img src="img/${d}/a-${f}.webp" alt="${cap}" loading="lazy"><figcaption class="cap">${cap}</figcaption></figure>`).join("")}</div>`;
+const gTank=cap=>`<figure class="tankf rv"><iframe class="tank" src="tank/${ZH?"?lang=zh":""}" title="${tr("Interactive riso aquarium","可互动的 Riso 鱼缸")}" loading="lazy"></iframe><figcaption>${cap}</figcaption></figure>`;
+addEventListener("message",e=>{const h=e.data&&e.data.tankH;if(h)document.querySelectorAll("iframe.tank").forEach(f=>{if(f.contentWindow===e.source)f.style.height=h+"px"})});
 CASES.party=(p,i,n)=>GCASE(p,n,{d:PT_,cta:"View on Steam",endH:"And Then We Go Party At The Shore",tag:"Case study · Game design · UI/UX",
  sub:"Win a round of rock-paper-scissors to borrow another character’s head. Who you become determines what you can ask and which clues you can find.",
  meta:[["Role","Game design, UI/UX, narrative and visual design"],["Team","Capstone team"],["Engine and tools","Unity 6, Yarn Spinner"],["Platform","PC · Steam"],["Genre","First-person adventure"]],
@@ -1766,7 +1772,9 @@ CASES.party=(p,i,n)=>GCASE(p,n,{d:PT_,cta:"View on Steam",endH:"And Then We Go P
   gP("Each act lasts about 15–20 minutes. Players explore the set, challenge characters, and use borrowed identities to talk their way to the clues for a Sphinx riddle.")+
   gPh([["Explore","Meet the characters on the set."],["Swap","Win a round of rock-paper-scissors to take a character’s head."],["Investigate","Use the new role to open up conversations."],["Solve","Use the clues to answer a question about O’s forgotten face."]])+
   gP("Some characters accept a challenge only from someone in the right role, so later acts can require several swaps in sequence. A clue might require talking to character A while wearing character D’s head. The matching answer becomes available once the player has found that clue.")+
-  gImg(PT_,"ss5","The rainbow gate to the castle in Act II","The castle stage.")],
+  gImg(PT_,"ss5","The rainbow gate to the castle in Act II","The castle stage.")+
+  gImg(PT_,"sketch","Early layout sketch for Act I: the path from the entrance (MC) past Guildenstar, the fox, the bunny, the rose and the bird to Pumpkinmire’s house and the Sphinx.","Early layout sketch for Act I: the path from the entrance (MC) past Guildenstar, the fox, the bunny, the rose and the bird to Pumpkinmire’s house and the Sphinx.")+
+  gClips(PT_,[["clip-2", "Talking to a character."], ["clip-3", "Challenging a character to rock-paper-scissors."], ["clip-6", "Guildenstar hands over a lucky coin."]])],
  ["dialogue","Dialogue options","UI/UX","Dialogue options",
   gP("A conversation can gain new lines after a role swap or offer the player a chance to challenge the character. The interface needs to make both changes visible while the player is still reading the dialogue.")+
   gTabs(PT_,[["Version 1","opt-v1","A grid below the speech bubble, beside a framed player portrait."],["Version 2","opt-play","A vertical list next to the character introduces the PLAY action and NEW marker."],["Version 3","opt-final","Felt buttons and a pointer show the currently selected line."]])+
@@ -1775,17 +1783,26 @@ CASES.party=(p,i,n)=>GCASE(p,n,{d:PT_,cta:"View on Steam",endH:"And Then We Go P
  ["rps","Rock-paper-scissors","UI/UX","Swapping roles",
   gP("A swap is decided in one round of rock-paper-scissors. The three clay hand icons sit along the bottom. The selected icon grows and gets an outline before the player confirms.")+
   gImg(PT_,"rps","Three clay hand icons below the character","Choosing a hand.")+
-  gImg(PT_,"ui-rps","Clay hand icons for rock, paper and scissors","The team sculpted and photographed the three hand gestures. Default states are on top, selected states below.")],
+  gImg(PT_,"ui-rps","Clay hand icons for rock, paper and scissors","The team sculpted and photographed the three hand gestures. Default states are on top, selected states below.")+
+  gAnims(PT_,[["swap", "Swapping heads: the fox head goes on."], ["googly", "Googly Eyes disappearing."], ["rpsbg", "The stop-motion background behind a round."]],3)],
  ["riddle","Sphinx riddle","UI/UX","Answering the riddle",
   gP("The Sphinx presents the possible answers as portraits of characters the player has met. An answer appears once the player has found the relevant clue. Hovering reveals the label.")+
   gGrid(PT_,[["rps-sel","The Sphinx asks the riddle."],["riddle","Hovering an answer shows its label."]])],
+ ["handmade","Handmade","Visual design","A handmade cast",
+  gP("The characters are collaged from felt, fabric, buttons and paper. Each one has a short loop of a few hand-made frames, and the props are sculpted in clay and photographed.")+
+  gAnims(PT_,[["fox", "Fox"], ["bunny", "Bunny"], ["birdie", "Bird"], ["tbird", "Talkative bird"], ["star", "Guildenstar"], ["rose", "Rose"], ["pumpkin", "Pumpkinmire"], ["walk", "O wearing the fox head"]],4)+
+  gShelf(PT_,[["Pumpkin", "pumpkin", 379], ["Cabbage", "cabbage", 420], ["Carrot", "carrot", 267], ["Ladybug", "ladybug", 310]],"")+
+  gShelf(PT_,[["Diamond", "diamond", 420], ["Key", "key", 293], ["Roses", "roses", 355], ["Wreath", "wreath", 420]],"Clay and felt props. Some have two frames so they wobble in place.")+
+  gP("Playing music (Q) shows the player’s own hands in first person.")+
+  gAnims(PT_,[["clarinet", "Clarinet"], ["flute", "Flute"], ["keys", "Keyboard"]],3,"wide")],
  ["kit","UI kit","Visual design","A handmade UI kit",
   gP("The UI uses photographed felt, clay, fabric and paper to match the physical sets. In play, prompts sit next to the object or character and show the key for the available action.")+
   gImg(PT_,"ui-hints","Interaction hints and on-screen buttons","Hints: inspect (E), talk (E), play music (Q). The script and instrument buttons, each with a pressed state.")+
   gGrid(PT_,[["ui-buttons","Option buttons (default, selected, new), the pointer, the PLAY badge and riddle tiles."],["ui-pause","Pause menu: home, resume, settings."]])+
   gImg(PT_,"ui-dialogue","Dialogue box and portrait frame versions","Dialogue box and portrait frame iterations.")],
  ["shipped","Game screens","Game screens","Scenes from the Steam listing",
-  gGrid(PT_,[["ss1","Theater doors."],["ss4","The witch’s room."],["ss3","A scene seen through a borrowed role."],["ss7","Act III."]])]
+  gGrid(PT_,[["ss1","Theater doors."],["ss4","The witch’s room."],["ss3","A scene seen through a borrowed role."],["ss7","Act III."]])+
+  gClips(PT_,[["clip-1", "Through the theater doors into Nomanland."], ["clip-4", "A mirror on the set."], ["clip-5", "Crossing the felt meadow."]])]
  ]});
 CASES.feelo=(p,i,n)=>GCASE(p,n,{d:FG_,cta:"",endH:"",tag:"Case study · Product design · Accessibility",
  sub:"A camera prototype that lets blind and low-vision users explore a photo as a tactile print and an audio description.",
@@ -1865,7 +1882,7 @@ CASES.riso=(p,i,n)=>GCASE(p,n,{d:RS_,cta:"Open the live site",endH:"Print your o
  ["context","Overview","Overview","An aquarium print shop in the browser",
   gP("The app takes a brief through chat and generates a print preview with live 3D fish. The rendering uses up to three inks, halftone dots and slight offsets between color layers to approximate the look of a Risograph print.")+
   gP("Visitors can choose from seven tank shapes, rotate the aquarium, zoom and click the water to feed the fish. They can revise a proof or export it as a PNG.")+
-  gCut(RS_,"rect","A rectangular riso aquarium in pink, aqua and blue","A sample print: three inks, halftone dots, misregistration.")],
+  gTank("The sample tank, running on the same renderer as the app. Drag to turn it, click the water to feed the fish, and switch tank shapes and inks below. The AI chat is only on the live site.")],
  ["system","How it works","System design","From a brief to a printable scene",
   gP("The model turns the conversation into a JSON scene description. I used application code to check that description and render the print so the same production rules apply to every request.")+
   gPh([["Conversation","The model proposes a tank, title, inks and creatures."],["Validation","The app checks the tank shape, limits inks to three and checks creatures against the catalog. Corrections are logged."],["Rendering","The app builds a three.js scene, calculates per-ink coverage and offsets each halftone layer."]])+
@@ -1889,7 +1906,9 @@ CASES_ZH.party=(p,i,n)=>GCASE(p,n,{d:PT_,cta:"查看 Steam 商店页",endH:"《�
   gP("每一幕约 15–20 分钟，从探索舞台开始。玩家遇到不同角色，猜拳换头，再用新的身份打开原本听不到的对话，最后拿着线索去回答斯芬克斯的谜题。")+
   gPh([["逛舞台","在场景里走走，认识这一幕的角色。"],["换身份","找人猜拳。赢了，就能戴上对方的头。"],["找线索","同一个人会对不同身份的你说不同的话。"],["解谜","斯芬克斯问的总是 O 忘掉的一处长相。"]])+
   gP("有些角色只肯和特定身份的人猜拳。到后面几幕，玩家要连续换几次头，比如先扮成 D 再去找 A。只有问到对应线索，谜题里才会出现那个答案。")+
-  gImg(PT_,"ss5","第二幕城堡的彩虹大门","第二幕的城堡舞台。")],
+  gImg(PT_,"ss5","第二幕城堡的彩虹大门","第二幕的城堡舞台。")+
+  gImg(PT_,"sketch","第一幕的早期布局草图：从入口（MC）出发，经过 Guildenstar、狐狸、兔子、玫瑰和小鸟，走到南瓜屋和斯芬克斯面前。","第一幕的早期布局草图：从入口（MC）出发，经过 Guildenstar、狐狸、兔子、玫瑰和小鸟，走到南瓜屋和斯芬克斯面前。")+
+  gClips(PT_,[["clip-2", "和角色对话。"], ["clip-3", "向角色发起猜拳挑战。"], ["clip-6", "Guildenstar 送出一枚幸运币。"]])],
  ["dialogue","对话选项","UI/UX","让玩家看到换身份后多了什么",
   gP("玩家会花很多时间和角色说话。对话界面需要让人知道现在能说什么、换头后新解锁了哪一句，以及什么时候可以邀请对方猜拳。")+
   gTabs(PT_,[["第一版","opt-v1","选项排成网格，放在气泡下方，旁边配玩家头像。"],["第二版","opt-play","选项改成角色旁的单列，加上 PLAY 和 NEW 标记。"],["第三版","opt-final","用毛毡做按钮，给当前选项加一个指针。"]])+
@@ -1898,17 +1917,26 @@ CASES_ZH.party=(p,i,n)=>GCASE(p,n,{d:PT_,cta:"查看 Steam 商店页",endH:"《�
  ["rps","猜拳","UI/UX","用黏土手势做猜拳按钮",
   gP("猜拳一轮定胜负。三个黏土手势排在画面下方，选中的手势会放大，并加一圈描边，让玩家在确认前看清自己出了什么。")+
   gImg(PT_,"rps","角色下方的三个黏土手势","选择要出的手势。")+
-  gImg(PT_,"ui-rps","用黏土做的石头、剪刀和布","手势先用黏土捏出来，再拍照做成按钮。上排是默认状态，下排是选中状态。")],
+  gImg(PT_,"ui-rps","用黏土做的石头、剪刀和布","手势先用黏土捏出来，再拍照做成按钮。上排是默认状态，下排是选中状态。")+
+  gAnims(PT_,[["swap", "换头：戴上狐狸头。"], ["googly", "Googly Eyes 消失。"], ["rpsbg", "猜拳时的定格动画背景。"]],3)],
  ["riddle","斯芬克斯的谜题","UI/UX","用见过的人物头像作答",
   gP("每一幕的最后，斯芬克斯都会出一道题。玩家从见过的人物头像里选答案。只有找到对应的线索，头像才会出现在选项里。")+
   gGrid(PT_,[["rps-sel","斯芬克斯出题。"],["riddle","鼠标移到头像上，可以看到选项说明。"]])],
+ ["handmade","手作","视觉设计","手工做出来的角色",
+  gP("角色用毛毡、布料、纽扣和纸拼贴而成，每个角色都有几帧手绘的循环动画；道具用黏土捏好后拍摄。")+
+  gAnims(PT_,[["fox", "狐狸"], ["bunny", "兔子"], ["birdie", "小鸟"], ["tbird", "话痨鸟"], ["star", "Guildenstar"], ["rose", "玫瑰"], ["pumpkin", "Pumpkinmire"], ["walk", "戴着狐狸头的 O"]],4)+
+  gShelf(PT_,[["南瓜", "pumpkin", 379], ["卷心菜", "cabbage", 420], ["胡萝卜", "carrot", 267], ["瓢虫", "ladybug", 310]],"")+
+  gShelf(PT_,[["钻石", "diamond", 420], ["钥匙", "key", 293], ["玫瑰", "roses", 355], ["花环", "wreath", 420]],"黏土和毛毡道具，有些有两帧，会在原地轻轻晃动。")+
+  gP("演奏音乐（Q）时，画面里出现的是玩家自己的手。")+
+  gAnims(PT_,[["clarinet", "单簧管"], ["flute", "长笛"], ["keys", "键盘"]],3,"wide")],
  ["kit","手工界面","视觉设计","让界面也像舞台上的道具",
   gP("按钮、边框和提示都是用毛毡、黏土、布料或纸做出来的，拍照后再抠图放进游戏。靠近可以互动的物件时，按键提示会直接出现在它上方。")+
   gImg(PT_,"ui-hints","场景内的按键提示与屏幕按钮","查看和对话用 E，演奏用 Q。剧本和乐器按钮都做了按下状态。")+
   gGrid(PT_,[["ui-buttons","对话选项的几种状态、指针、猜拳标记与谜题选项。"],["ui-pause","暂停菜单：回首页、继续游戏、设置。"]])+
   gImg(PT_,"ui-dialogue","对话框和头像边框的不同版本","试过的对话框和头像边框。")],
  ["shipped","游戏截图","游戏截图","剧场里的几个场景",
-  gGrid(PT_,[["ss1","剧场入口。"],["ss4","女巫的房间。"],["ss3","借来的一双眼睛。"],["ss7","第三幕。"]])]
+  gGrid(PT_,[["ss1","剧场入口。"],["ss4","女巫的房间。"],["ss3","借来的一双眼睛。"],["ss7","第三幕。"]])+
+  gClips(PT_,[["clip-1", "穿过剧场大门进入 Nomanland。"], ["clip-4", "布景里的一面镜子。"], ["clip-5", "走过毛毡草地。"]])]
  ]});
 
 CASES_ZH.feelo=(p,i,n)=>GCASE(p,n,{d:FG_,cta:"",endH:"",tag:"案例 · 无障碍产品设计",
@@ -1989,7 +2017,7 @@ CASES_ZH.riso=(p,i,n)=>GCASE(p,n,{d:RS_,cta:"打开网页",endH:"印一张自己
  ["context","项目介绍","项目介绍","请 AI 印刷师做一个鱼缸",
   gP("打开 Riso Aquarium，你是来印东西的客人，AI 是印刷师。它会问你想要什么样的鱼缸、打算送给谁，然后出一张打样：有游动的鱼、网点和一点套色偏移，最多用三种油墨。")+
   gP("鱼缸有七种形状，可以旋转和缩放，点一下水面就能喂鱼。你也可以继续打样，改到满意后导出 PNG。")+
-  gCut(RS_,"rect","用粉色、青色和蓝色印出的长方形鱼缸","一张用三种油墨做的样张，能看到网点和微微错开的色层。")],
+  gTank("示例鱼缸，和网页版用的是同一套渲染。拖动可以旋转，点击水面可以喂鱼，下方可以切换鱼缸形状和油墨。AI 对话只在线上版本里。")],
  ["system","工作原理","系统设计","模型写出鱼缸配方，程序负责印",
   gP("模型和客人聊天，把鱼缸的样子写成一份 JSON 配方。油墨能用几种、有哪些鱼能选，以及颜色最后怎么印，都交给程序。")+
   gPh([["AI 印刷师","和客人聊天","写下油墨、生物、缸型和标题。"],["校验程序","检查配方","确保最多三种油墨，生物在素材库里，缸型可用，并记下修正。"],["印刷程序","生成画面","根据 three.js 场景算各色油墨的覆盖率，再生成网点和套色偏移。"]])+

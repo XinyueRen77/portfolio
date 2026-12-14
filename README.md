@@ -104,3 +104,9 @@ Launch prep: fonts (Geist, Instrument Serif italic; Latin + Latin Extended only,
 - Team project from the Figma file "Pre MOSS" (view-only for us), section "Final Deck · MOSS". Images were cropped from one 1× render of that section via the Figma connector, using layer positions from its metadata; they live in img/moss/.
 - Card is in `P` with `cs:"moss"`, `ch:"side"`, colour `--c1`. Case is `CASES.moss` / `CASES_ZH.moss` (GCASE, `MS_="moss"`).
 - Role: all four team members were designers with no split roles (confirmed by her, Dec 14).
+
+## Dec 14: groups, covers, live tank, Party extras
+- Home groups are now `ch:"game"` (Games · Game design and UI/UX), `"product"` (MOSS, Feelograph) and `"code"` (Riso Aquarium). P order follows the groups, which also sets page numbers and "Next case".
+- Covers: every case has `card.jpg` (1200×900, used on the home cards, `p.img`) and `cover.jpg` (1600×1000, case hero), composed at those ratios so nothing important is cropped. Feelograph and Riso covers are cutouts on a flat colour.
+- `tank/` is a trimmed copy of the riso-aquarium renderer (`tank3d.js`, `riso.js` from XinyueRen77/riso-aquarium, plus three.js r169 self-hosted in `tank/three/`). It runs the sample scene only, with shape and ink buttons, no zoom (so the page scroll is not captured) and no AI. The Riso case embeds it with `gTank()`; the iframe posts its height to the page.
+- Party: `clip-1…6.mp4` are the Steam description clips (app 4461390). `a-*.webp` are animated loops and `cut-*.webp` props built from frame sequences in the Unity project (`Capstone_theatergame/Assets/Art/Characters`, `Switch_Heads`, `Animation/PlayingInstrument`, `Animation/RPS/BG`, `Billboards/Environmental`). `sketch.jpg` is `Assets/Art/LevelSketch.JPG`.
