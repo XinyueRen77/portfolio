@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Xinyue Ren portfolio</title>
-<meta name="description" content="Xinyue Ren’s game and UX design portfolio, featuring selected work, creative experiments, and an About page.">
+<meta name="description" content="Game and UX designer Xinyue Ren’s selected work in game interfaces, physical products and creative coding.">
 <link rel="preload" href="fonts/Geist-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="fonts/fonts.css">
 <style>
@@ -351,7 +351,7 @@ body:not(.v-marker) .ldpick{display:none}
 
 @media(max-width:760px){.d-main{grid-template-columns:1fr;grid-template-areas:"in" "pv" "toc";padding-top:8vh}.pvw{position:static;margin-top:36px}.toc{margin-top:20px}}
 /* ===== case study ===== */
-body.v-case .sw{opacity:0;pointer-events:none}
+body.v-case .sw{display:none}
 .sw{transition:opacity .4s}
 .cw{position:fixed;inset:0;z-index:70;pointer-events:none;background:var(--h);transform:translateY(100%)}
 .cw.run{animation:wipe 1.1s var(--e) forwards}
@@ -688,6 +688,54 @@ html[lang=zh-CN] .ab h1{line-height:1.35;letter-spacing:-.01em}
 @media(max-width:420px){
  .film-top{font-size:13px}.film-top .dotname{gap:5px}.film-top nav{gap:9px}.film-top .d-ct{padding-inline:7px}
 }
+.d-intro:not(.pre) p.d-tagline{color:#534f58}
+/* Project summaries and case reading layout */
+.tc-focus{display:block;margin:6px 0;font-size:15px;line-height:1.5;color:#37343b;text-wrap:pretty}
+.tc .gn,.ao-meta span,.ao-toc a,.ao-sec .k{color:#645f68}
+.ao-meta div{line-height:1.55;overflow-wrap:anywhere}
+.ao-toc{max-height:calc(100dvh - 116px);overflow:auto;margin-inline:-8px;padding-inline:8px}
+.ao-sec h2,.ab h1{text-wrap:balance}
+.ao-sec>p:not(.k){text-wrap:pretty}
+:lang(zh-CN) .ao-hero h1{line-height:1.15}
+:lang(zh-CN) .ao-hero p{max-width:30em;line-height:1.65}
+:lang(zh-CN) .ao-sec h2{letter-spacing:0;line-height:1.35;max-width:20em}
+:lang(zh-CN) .ao-sec>p:not(.k),:lang(zh-CN) .ao-sec li{max-width:39em}
+:lang(zh-CN) .d-intro p{line-height:1.55}
+.d-intro p.d-tagline{font-size:clamp(16px,1.45vw,20px);line-height:1.55}
+.ph3{grid-template-columns:repeat(var(--steps,3),minmax(0,1fr))}
+.case-jump{display:none}
+.sw{width:max-content;white-space:nowrap}
+@media(max-width:900px){
+ .case-jump{display:block;margin:24px 4vw 0;width:92%;min-height:46px;padding:0 12px;border:1px solid #bbb6be;background-color:transparent;color:inherit;font:inherit}
+ .ao-hero{padding-top:112px;padding-bottom:28px}
+ .ao-sec{padding-top:68px}
+ .ao-hero h1{font-size:clamp(38px,12vw,72px)}
+ .ao-hero p{font-size:18px;text-wrap:pretty}
+ :lang(zh-CN) .d-intro>p:first-child{font-size:18px;text-wrap:pretty}
+ .ao-bar{font-size:14px}
+ .ao-bar a{padding:0 10px}
+}
+@media(max-width:760px){
+ .sw{left:12px;bottom:12px;transform:none;gap:0;padding:3px}
+ .sw button{padding:6px 10px;gap:4px;font-size:13px}
+ .sw button b,.lang button.on{display:none}
+ .lang{right:12px;bottom:12px;padding:3px}
+ .lang button{min-height:40px;padding:0 9px}
+ body.v-case .lang{bottom:12px}
+ .tc-focus{font-size:14px}
+ .toc .tc .gn{font-size:12px}
+ .ao-sec p,.ao-sec li{font-size:16px}
+ .ph3{grid-template-columns:1fr}
+ .ph3 div+div{padding-left:0;border-left:0;border-top:1px solid #e6e6e6}
+}
+@media(max-width:360px){
+ .sw button{padding-inline:6px}
+ .top{font-size:13px}
+ .top nav{gap:7px}
+ .ao-bar{font-size:13px}
+ .ao-bar a{padding-inline:6px}
+}
+
 </style>
 </head>
 <body class="v-marker">
@@ -708,8 +756,8 @@ html[lang=zh-CN] .ab h1{line-height:1.35;letter-spacing:-.01em}
     </header>
     <section class="d-main">
       <div class="d-intro">
-        <p data-zh="你好，我是&lt;span class=&quot;hl&quot; style=&quot;--h:var(--c0)&quot;&gt;任歆玥&lt;/span&gt;，做&lt;span class=&quot;hl&quot; style=&quot;--h:var(--c1)&quot;&gt;游戏&lt;/span&gt;和 &lt;span class=&quot;hl&quot; style=&quot;--h:var(--c2)&quot;&gt;UX&lt;/span&gt; 设计。本科在&lt;span class=&quot;hl&quot; style=&quot;--h:var(--c4)&quot;&gt;纽约大学&lt;/span&gt;学游戏设计，现在在&lt;span class=&quot;hl&quot; style=&quot;--h:var(--c3)&quot;&gt;加州大学伯克利分校&lt;/span&gt;读设计硕士。">I&#39;m <span class="hl" style="--h:var(--c0)">Xinyue Ren</span>, a <span class="hl" style="--h:var(--c1)">game</span> &amp; <span class="hl" style="--h:var(--c2)">UX</span> designer. I studied game design at <span class="hl" style="--h:var(--c4)">NYU</span> and am now pursuing a Master of Design at <span class="hl" style="--h:var(--c3)">UC Berkeley</span>.</p>
-        <p class="d-tagline" data-zh="我做游戏。有时候做着做着，也会做出点别的。">I make games. Sometimes I end up making other things, too.</p>
+        <p data-zh="你好，我叫&lt;span class=&quot;hl&quot; style=&quot;--h:var(--c0)&quot;&gt;任歆玥&lt;/span&gt;，是&lt;span class=&quot;hl&quot; style=&quot;--h:var(--c1)&quot;&gt;游戏&lt;/span&gt;和 &lt;span class=&quot;hl&quot; style=&quot;--h:var(--c2)&quot;&gt;UX&lt;/span&gt; 设计师。本科在&lt;span class=&quot;hl&quot; style=&quot;--h:var(--c4)&quot;&gt;纽约大学&lt;/span&gt;学游戏设计，目前在&lt;span class=&quot;hl&quot; style=&quot;--h:var(--c3)&quot;&gt;加州大学伯克利分校&lt;/span&gt;读设计硕士。">I&#39;m <span class="hl" style="--h:var(--c0)">Xinyue Ren</span>, a <span class="hl" style="--h:var(--c1)">game</span> &amp; <span class="hl" style="--h:var(--c2)">UX</span> designer. I studied game design at <span class="hl" style="--h:var(--c4)">NYU</span> and am now pursuing a Master of Design at <span class="hl" style="--h:var(--c3)">UC Berkeley</span>.</p>
+        <p class="d-tagline" data-zh="我喜欢从玩家的一个动作开始做设计。比如在《青天井》里，玩家选牌时，手边还需要什么？">While designing Aotenjo, I kept coming back to a small question. Where would players notice an item while choosing tiles?</p>
         <ul class="d-skills" aria-label="Skills" data-zh-label="技能">
           <li style="--h:var(--c0);--k:0">UI/UX</li>
           <li style="--h:var(--c5);--k:1" data-zh="动效设计">Motion</li>
@@ -747,8 +795,8 @@ html[lang=zh-CN] .ab h1{line-height:1.35;letter-spacing:-.01em}
       <div class="ab-hero">
         <div class="ab-intro">
           <p class="ab-k"><span data-zh="关于我">About me</span><span class="ab-loc" data-zh="来自中国 · 现居加州伯克利">From China · Based in Berkeley, CA</span></p>
-          <h1 id="about-title" data-zh="我喜欢把设计一路做进游戏里，从第一张线框图，到玩家拿到手的版本。">I like seeing a design all the way into the game, from the first wireframe to the build players get.</h1>
-          <p class="ab-sub" data-zh="在网易实习时，我把《&lt;a href=&quot;#w-fragpunk&quot;&gt;界外狂潮&lt;/a&gt;》的七个功能从需求一路做到了 Unreal Engine 4 里的界面。课上我会做一些小游戏 demo，用来快速试想法。">At NetEase I took seven <a href="#w-fragpunk">FragPunk</a> features from requirements to UI built in Unreal Engine 4. In class I make small game demos to try ideas out quickly.</p>
+          <h1 id="about-title" data-zh="画完线框图，我最想做的事就是进游戏试一试。">My favorite part of design is playing through what I sketched.</h1>
+          <p class="ab-sub" data-zh="在网易实习时，我负责了《&lt;a href=&quot;#w-fragpunk&quot;&gt;界外狂潮&lt;/a&gt;》七项功能的交互设计，从梳理需求、画线框图到在虚幻引擎 4 里搭建界面。做课堂项目时，我也喜欢先做个能玩的原型，看看想法放进游戏里是什么感觉。">At NetEase I took seven <a href="#w-fragpunk">FragPunk</a> features from requirements to UI built in Unreal Engine 4. In class I make small game demos to try ideas out quickly.</p>
         </div>
         <figure class="ab-me"><img src="img/about/me.jpg" width="960" height="1200" alt="Xinyue Ren in a cap and glasses on a trail, red rocks behind her" data-zh-alt="任歆玥戴着帽子和眼镜站在步道上，身后是红色岩壁"></figure>
       </div>
@@ -763,7 +811,7 @@ html[lang=zh-CN] .ab h1{line-height:1.35;letter-spacing:-.01em}
           </ol>
         </div>
         <div>
-          <h2 class="ab-k" data-zh="学习">Education</h2>
+          <h2 class="ab-k" data-zh="教育背景">Education</h2>
           <ol class="ab-list">
             <li style="--h:var(--c4)"><span>2026–2027</span><b class="lg full" aria-hidden="true"><img src="img/about/logo-berkeley.png" alt="" width="40" height="40" loading="lazy"></b><p><span data-zh="设计硕士（在读）">Master of Design (in progress)</span><small data-zh="加州大学伯克利分校">UC Berkeley</small></p></li>
             <li style="--h:var(--c5)"><span>2023–2026</span><b class="lg full" aria-hidden="true"><img src="img/about/logo-nyu.png" alt="" width="40" height="40" loading="lazy"></b><p><span data-zh="本科，游戏设计">Undergraduate, Game Design</span><small data-zh="纽约大学 Tisch 艺术学院">NYU Tisch School of the Arts</small></p></li>
@@ -781,10 +829,10 @@ html[lang=zh-CN] .ab h1{line-height:1.35;letter-spacing:-.01em}
         <h2 id="ab-off" class="ab-k" data-zh="工作之外">Outside of work</h2>
         <div class="ab-bento">
           <figure class="b-toro"><img src="img/about/toro-cutout.png" width="768" height="768" alt="Toro, my silver-beige cat" data-zh-alt="我家的猫 Toro" loading="lazy"><figcaption><b>Toro</b><span data-zh="我家的猫，点一下打个招呼">My cat. Tap to say hi.</span></figcaption><i class="b-pop" aria-hidden="true"></i></figure>
-          <a class="b-cos" href="https://rexidnyu.wixsite.com/cosplay-rxy" target="_blank" rel="noopener"><small>Cosplay</small><b data-zh="我的一个爱好">One of my hobbies</b><span>↗</span></a>
-          <a class="b-itch" href="https://xinyueren.itch.io/" target="_blank" rel="noopener"><small>itch.io</small><b data-zh="课上做的小游戏 demo，都放在 itch 上">Small game demos I made in class</b><span>↗</span></a>
+          <a class="b-cos" href="https://rexidnyu.wixsite.com/cosplay-rxy" target="_blank" rel="noopener"><small>Cosplay</small><b data-zh="看看我的角色扮演作品">One of my hobbies</b><span>↗</span></a>
+          <a class="b-itch" href="https://xinyueren.itch.io/" target="_blank" rel="noopener"><small>itch.io</small><b data-zh="我在课堂上做的游戏原型">Small game demos I made in class</b><span>↗</span></a>
           <div class="b-photo"><small data-zh="拍照">Photos</small><b data-zh="不做设计的时候就在拍照、打游戏。">When I’m not designing, I’m taking photos or playing games.</b></div>
-          <div class="b-links"><small data-zh="其他地方">Elsewhere</small><p><a href="https://www.linkedin.com/in/xinyue-ren-18325a271/" target="_blank" rel="noopener">LinkedIn ↗</a><a href="https://github.com/XinyueRen77" target="_blank" rel="noopener">GitHub ↗</a></p></div>
+          <div class="b-links"><small data-zh="更多链接">Elsewhere</small><p><a href="https://www.linkedin.com/in/xinyue-ren-18325a271/" target="_blank" rel="noopener">LinkedIn ↗</a><a href="https://github.com/XinyueRen77" target="_blank" rel="noopener">GitHub ↗</a></p></div>
         </div>
       </section>
 
@@ -802,14 +850,14 @@ html[lang=zh-CN] .ab h1{line-height:1.35;letter-spacing:-.01em}
 <div class="pw" aria-hidden="true"><i style="--h:var(--c3)"></i></div>
 <div class="fly" aria-hidden="true"></div>
 
-<nav class="sw" aria-label="Contents layout"></nav>
+<nav class="sw" aria-label="Contents layout" data-zh-label="作品浏览方式"></nav>
 
-<div class="lang" role="group" aria-label="Language"><button data-lang="en" data-c="EN">EN</button><button data-lang="zh" data-c="中文">中文</button></div>
+<div class="lang" role="group" aria-label="Language" data-zh-label="切换语言"><button data-lang="en" data-c="EN">EN</button><button data-lang="zh" data-c="中文">中文</button></div>
 
 <script src="js/lenis.min.js"></script>
 <script>
 {
-let LANG="en";try{LANG=localStorage.getItem("lang")||"en"}catch(e){}
+let LANG="en";try{LANG=new URLSearchParams(location.search).get("lang")||localStorage.getItem("lang")||"en"}catch(e){}
 const ZH=LANG==="zh",tr=(e,z)=>ZH?z:e;
 document.documentElement.lang=ZH?"zh-CN":"en";
 if(ZH){
@@ -820,18 +868,24 @@ if(ZH){
 }
 document.querySelectorAll(".lang button").forEach(b=>{b.classList.toggle("on",b.dataset.lang===LANG);b.setAttribute("aria-pressed",b.dataset.lang===LANG);b.addEventListener("click",()=>{
  if(b.dataset.lang===LANG)return;
- try{localStorage.setItem("lang",b.dataset.lang);sessionStorage.setItem("lsw",String(scrollY))}catch(e){}
- document.body.classList.add("lsw");setTimeout(()=>location.reload(),300);
+  const next=new URL(location.href);
+ next.searchParams.set("lang",b.dataset.lang);
+ const section=[...document.querySelectorAll("body.v-case .ao-sec")].filter(s=>s.getBoundingClientRect().top<innerHeight*.5).pop();
+ try{
+  localStorage.setItem("lang",b.dataset.lang);
+  sessionStorage.setItem("lsw",section?section.id:String(scrollY));
+ }catch(e){}
+ document.body.classList.add("lsw");setTimeout(()=>location.replace(next.href),300);
 })});
 const P=[
- {t:"FragPunk",tz:"界外狂潮",gz:"5v5 英雄射击",dz:"在网易实习期间，我为这款 5v5 英雄射击游戏做了七项交互设计，涵盖反作弊、局内 HUD 和运营活动，均已上线。",pz:"PC · 网易",g:"5v5 hero shooter",k:"Team",ch:"game",plat:"PC · NetEase",d:"I designed and implemented interaction flows for seven released features during my NetEase internship.",u:"fragpunk",link:"https://jwkc.163.com/index.html#/",img:"img/frag/card.jpg",web:0,cs:"frag"},
- {t:"Aotenjo",tz:"青天井",gz:"麻将肉鸽",dz:"用麻将牌组出高分牌型的肉鸽游戏。我主导了 Steam 版的界面和交互改版。",g:"Mahjong roguelike",k:"Team",ch:"game",plat:"Steam",d:"I led a UI/UX redesign for a mahjong roguelike, covering the table HUD and the screens between rounds.",u:"aotenjo",link:"https://store.steampowered.com/app/3066570/",img:"img/aotenjo/card.jpg",web:0,cs:1},
- {t:"And Then We Go Party At The Shore",tz:"海边终幕旅行",gz:"叙事冒险 · UI/UX",dz:"在一座手工搭建的剧场里，靠猜拳换头，借别人的身份走完四幕故事。我参与了游戏设计、UI/UX、叙事和视觉设计。",g:"Narrative adventure · UI/UX",k:"Team",ch:"game",plat:"Steam",d:"A first-person adventure where winning rock-paper-scissors lets you swap heads and unlock new conversations.",u:"party-at-the-shore",link:"https://store.steampowered.com/app/4461390/",img:"img/party/card.jpg",web:0,cs:"party"},
- {t:"Circus Mania",tz:"马戏团大师",gz:"轻策略",dz:"把动物排上舞台，让它们接力传球。这是八人团队用两个月做出的策略游戏，我负责交互和演出 HUD。",g:"Light strategy",k:"Team",ch:"game",plat:"itch.io",d:"A ball-passing strategy game. I designed lineup setup, onboarding and feedback during the show.",u:"circus-mania",link:"https://emexo.itch.io/circus-mania-mss-page",img:"img/circus/card.jpg",web:1,cs:"circus"},
- {t:"Feather Land",tz:"鸟语森林",gz:"治愈放置",dz:"一款可以在工作或学习时挂在桌面上的放置游戏。我负责 UX，也调整了部分 UI。",g:"Cozy idle",k:"Team",ch:"game",plat:"Steam",d:"A desktop bird-collecting game with focus tools. I worked on its navigation, timer, shop and bird information.",u:"feather-land",link:"https://store.steampowered.com/app/3661430/",img:"img/feather/card.jpg",web:0,cs:"feather"},
- {t:"MOSS",tz:"MOSS",gz:"生态 · 产品设计",dz:"施工围栏上的树皮纹理挂板，让烟斗藤燕尾蝶的毛虫有地方安全化蛹，围栏移动时可以整块取下。",g:"Ecology · Product design",k:"Team",ch:"product",plat:"Physical prototype",pz:"实体原型",d:"Bark-textured panels that clip onto construction fencing, giving pipevine swallowtail caterpillars a place to pupate that can move with the fence.",u:"moss",link:"",img:"img/moss/card.jpg",web:0,cs:"moss"},
- {t:"Feelograph",tz:"Feelograph",gz:"无障碍产品设计",dz:"为盲人和低视力用户设计的相机。拍下的照片可以摸，也可以听。",g:"Accessibility · Hardware",k:"Solo",ch:"product",plat:"Physical prototype",pz:"实体原型",d:"An accessible camera prototype that produces a tactile print and a spoken description of the scene.",u:"feelograph",link:"",img:"img/feelo/card.jpg",web:0,cs:"feelo"},
- {t:"Riso Aquarium",tz:"Riso Aquarium",gz:"AI 智能体",dz:"和 AI 印刷师聊聊你想要的鱼缸，它会印出一张会动的 Riso 版画。你还可以喂鱼。",g:"AI agent",k:"Solo",ch:"code",plat:"Web",pz:"网页",d:"A browser-based print shop that turns a short brief into a customizable Risograph-style aquarium.",u:"riso-aquarium",link:"https://riso-aquarium.vercel.app/",img:"img/riso/card.jpg",web:1,cs:"riso"},
+ {t:"FragPunk",tz:"界外狂潮",gz:"5v5 英雄射击",focus:tr("Seven shipped features at NetEase","网易实习期间上线的七项交互设计"),dz:"在网易实习期间，我负责了七项已上线功能的交互设计，包括玩家巡查系统、企鹅变身界面和三项限时活动。",pz:"PC · 网易",g:"5v5 hero shooter",k:"Team",ch:"game",plat:"PC · NetEase",d:"I designed and implemented interaction flows for seven released features during my NetEase internship.",u:"fragpunk",link:"https://jwkc.163.com/index.html#/",img:"img/frag/card.jpg",web:0,cs:"frag"},
+ {t:"Aotenjo",tz:"青天井",gz:"麻将肉鸽",focus:tr("A new table layout and a shorter path between rounds","重排牌桌，把局间流程从 7 屏减到 5 屏"),dz:"我主导了这款麻将策略游戏的界面改版，把道具移到手牌旁，并和策划一起把两轮之间的流程从 7 屏减到 5 屏。",g:"Mahjong roguelike",k:"Team",ch:"game",plat:"Steam",d:"I led a UI/UX redesign for a mahjong roguelike, covering the table HUD and the screens between rounds.",u:"aotenjo",link:"https://store.steampowered.com/app/3066570/",img:"img/aotenjo/card.jpg",web:0,cs:1},
+ {t:"And Then We Go Party At The Shore",tz:"海边终幕旅行",gz:"叙事冒险 · UI/UX",focus:tr("Dialogue choices that change with your identity","换个身份，解锁新的对话线索"),dz:"猜拳赢了，就能换上对方的头，以新的身份打听线索。我参与了这款叙事游戏的玩法、交互、剧本和视觉设计。",g:"Narrative adventure · UI/UX",k:"Team",ch:"game",plat:"Steam",d:"A first-person adventure where winning rock-paper-scissors lets you swap heads and unlock new conversations.",u:"party-at-the-shore",link:"https://store.steampowered.com/app/4461390/",img:"img/party/card.jpg",web:0,cs:"party"},
+ {t:"Circus Mania",tz:"马戏团大师",gz:"轻策略",focus:tr("Showing how each pass contributes to the score","让玩家看清每次传球得了什么分"),dz:"一场演出要同时满足观众对乐趣、技巧和新奇的要求。我设计了排阵、传球计分和结算界面。",g:"Light strategy",k:"Team",ch:"game",plat:"itch.io",d:"A ball-passing strategy game. I designed lineup setup, onboarding and feedback during the show.",u:"circus-mania",link:"https://emexo.itch.io/circus-mania-mss-page",img:"img/circus/card.jpg",web:1,cs:"circus"},
+ {t:"Feather Land",tz:"鸟语森林",gz:"治愈放置",focus:tr("A menu that folds into the forest","把八个入口收进一根树枝"),dz:"一款陪玩家工作和学习的桌面养鸟游戏。我把八个常驻入口合成四块可以收起的木牌。",g:"Cozy idle",k:"Team",ch:"game",plat:"Steam",d:"A desktop bird-collecting game with focus tools. I worked on its navigation, timer, shop and bird information.",u:"feather-land",link:"https://store.steampowered.com/app/3661430/",img:"img/feather/card.jpg",web:0,cs:"feather"},
+ {t:"MOSS",tz:"MOSS",gz:"生态 · 产品设计",focus:tr("Removable panels for butterfly chrysalises","给围栏上的蝶蛹做一块可拆的挂板"),dz:"施工围栏要拆了，附在上面的蝶蛹怎么办？我们做了一种可以整块拆下的树皮纹理挂板。",g:"Ecology · Product design",k:"Team",ch:"product",plat:"Physical prototype",pz:"实体原型",d:"We prototyped removable panels for butterfly chrysalises on temporary construction fences.",u:"moss",link:"",img:"img/moss/card.jpg",web:0,cs:"moss"},
+ {t:"Feelograph",tz:"Feelograph",gz:"无障碍产品设计",focus:tr("Reviewing a photo by touch and sound","用触觉和声音了解照片内容"),dz:"我为盲人和低视力摄影者设计了一款相机原型，探索如何通过触觉图卡和语音了解照片内容。",g:"Accessibility · Hardware",k:"Solo",ch:"product",plat:"Physical prototype",pz:"实体原型",d:"A camera prototype exploring how blind and low-vision photographers could review a shot through touch and sound.",u:"feelograph",link:"",img:"img/feelo/card.jpg",web:0,cs:"feelo"},
+ {t:"Riso Aquarium",tz:"Riso Aquarium",gz:"生成式交互",focus:tr("From a chat to an editable aquarium print","用对话生成鱼缸，动手调整配色"),dz:"我做了一间网页印刷店。描述你想要的鱼缸，拿到一张会动的样稿，再自己调配油墨、挑选缸型。",g:"Creative coding",k:"Solo",ch:"code",plat:"Web",pz:"网页",d:"A browser-based print shop that turns a short brief into a customizable Risograph-style aquarium.",u:"riso-aquarium",link:"https://riso-aquarium.vercel.app/",img:"img/riso/card.jpg",web:1,cs:"riso"},
 ];
 const L=[["itch.io","https://xinyueren.itch.io/"],["LinkedIn","https://www.linkedin.com/in/xinyue-ren-18325a271/"],["Cosplay","https://rexidnyu.wixsite.com/cosplay-rxy"],["Rexidnyu@gmail.com","mailto:Rexidnyu@gmail.com"]];
 const T=p=>ZH&&p.tz||p.t,G=p=>ZH&&p.gz||p.g,K=p=>ZH?(p.k==="Team"?"团队":"个人"):p.k;
@@ -840,13 +894,13 @@ const desc=p=>(ZH?p.dz:p.d)||(ZH?G(p)+"游戏"+(p.web?"，可在浏览器中直�
 const pad=i=>String(i+1).padStart(2,"0");
 
 function art(p){
- return `<img src="${p.img}" alt="${p.t} screenshot" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block">`;
+ return `<img src="${p.img}" alt="" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block">`;
 }
 
 /* ---- render D: table of contents + live preview ---- */
 const HL=Array.from({length:16},(_,i)=>`var(--c${i%8})`);
 const toc=document.querySelector(".toc"),card=document.querySelector(".card"),cnt=document.querySelector(".cnt");
-const ch=ZH?[["游戏","游戏设计与 UI/UX","game"],["产品设计","","product"],["创意编程","","code"]]:[["Games","Game design and UI/UX","game"],["Product design","","product"],["Creative coding","","code"]];
+const ch=ZH?[["游戏设计与 UI/UX","","game"],["产品设计","","product"],["创意编程","","code"]]:[["Game design and UI/UX","","game"],["Product design","","product"],["Creative coding","","code"]];
 let tstyle="cards";try{tstyle=localStorage.getItem("toc")||"cards"}catch(e){}
 if(!["list","cards","chapters"].includes(tstyle))tstyle="cards";
 const TOCS=[["cards","Cards","卡片"],["list","Contents","目录"],["chapters","Sections","分类"]];
@@ -857,8 +911,8 @@ let rows=[],order=[],dsel=-1;
 function buildTOC(){
  const vm=document.getElementById("v-marker");vm.dataset.toc=tstyle;
  sw.querySelectorAll("button").forEach(b=>{b.classList.toggle("on",b.dataset.toc===tstyle);b.setAttribute("aria-pressed",b.dataset.toc===tstyle)});
- if(tstyle==="cards")toc.innerHTML=ch.map(([a,b,k])=>`<h4><span>${a}${b?` · ${b}`:""}</span><span>${inCh(k).length}</span></h4><div class="tc-grid">`+inCh(k).map(([p,i])=>`<a class="tc" href="${cs(p)}" data-i="${i}" style="--h:${HL[i]}" data-c="Read"><span class="tc-im">${art(p)}</span><span class="tc-n">p. ${pad(i)}</span><b><span>${T(p)}</span></b><span class="gn">${G(p)} · ${plat(p)}</span></a>`).join("")+`</div>`).join("");
- else if(tstyle==="chapters")toc.innerHTML=ch.map(([a,b,k],ci)=>`<section class="tch"><div class="tch-h"><span class="tch-no">${String(ci+1).padStart(2,"0")}</span><span>${a}</span><b>${b||a}</b></div><div class="tch-l">`+inCh(k).map(([p,i])=>`<a href="${cs(p)}" data-i="${i}" style="--h:${HL[i]}" data-c="Read"><span class="t">${T(p)}</span><span class="gn">${G(p)}</span><span class="pg">${pad(i)}</span></a>`).join("")+`</div></section>`).join("");
+ if(tstyle==="cards")toc.innerHTML=ch.map(([a,b,k])=>`<h4><span>${a}${b?` · ${b}`:""}</span><span>${inCh(k).length}</span></h4><div class="tc-grid">`+inCh(k).map(([p,i])=>`<a class="tc" href="${cs(p)}" data-i="${i}" style="--h:${HL[i]}" data-c="Read"><span class="tc-im">${art(p)}</span><span class="tc-n">p. ${pad(i)}</span><b><span>${T(p)}</span></b><span class="tc-focus">${p.focus}</span><span class="gn">${G(p)} · ${plat(p)}</span></a>`).join("")+`</div>`).join("");
+ else if(tstyle==="chapters")toc.innerHTML=ch.map(([a,b,k],ci)=>`<section class="tch"><div class="tch-h"><span class="tch-no">${String(ci+1).padStart(2,"0")}</span><b>${b||a}</b></div><div class="tch-l">`+inCh(k).map(([p,i])=>`<a href="${cs(p)}" data-i="${i}" style="--h:${HL[i]}" data-c="Read"><span class="t">${T(p)}</span><span class="gn">${G(p)}</span><span class="pg">${pad(i)}</span></a>`).join("")+`</div></section>`).join("");
  else toc.innerHTML=ch.map(([a,b,k])=>`<h4><span>${a}${b?` · ${b}`:""}</span><span>p.</span></h4>`+inCh(k).map(([p,i])=>`<a href="${cs(p)}" data-i="${i}" style="--h:${HL[i]}" data-c="Read">${T(p)}<span class="gn">${G(p)}</span><span class="lead"></span><span class="pg">${pad(i)}</span></a>`).join("")).join("");
  rows=[...toc.querySelectorAll("a")];order=rows.map(r=>+r.dataset.i);
  toc.classList.remove("swap");void toc.offsetWidth;toc.classList.add("swap");
@@ -1164,7 +1218,7 @@ const HS_E=[
  ["Stage and score","top-left",12,14,"The current stage and its target score stay visible while players build a hand."],
  ["Score preview","top-centre",49,12,"Selecting tiles updates the hand pattern and estimated score before the player commits."],
  ["Reference panel","top-right",88,12,"Coins, Settings and the shortcuts to Patterns and Wall sit together, away from the main controls."],
- ["Consumables","bottom-left",16,91,"I moved single-use items next to the hand. In playtests, players used them more often in this position."],
+ ["Consumables","bottom-left",16,91,"I moved single-use items next to the hand. Players can see the available items while choosing tiles."],
  ["Play and discard","bottom-centre",66,91,"Play is the most prominent button. Discard and the mode control sit to its right."]];
 const TABS_E=[["Level overview","hub-level","Shows the current stage, target score and upcoming bosses.",1],["Patterns","hub-pattern","Lists the hands that score.",0],["Wall","hub-wall","Shows the tiles still available to draw.",0],["River","hub-river","Records the tiles discarded in the current round.",1]];
 const OLDF_E=[[10,"Item reward"],[11,"Settlement"],[12,"Pattern pack"],[13,"Pack upgrade"],[14,"Shop"],[15,"Choose path"],[17,"Path reward"]];
@@ -1175,7 +1229,7 @@ const HS_Z=[
  ["状态区","左上",12,14,"把关卡进度和目标分数放在一起，方便玩家随时确认还差多少分。"],
  ["决策辅助","顶部居中",49,12,"选牌时，画面上方会实时显示当前番型和预计得分。"],
  ["资料面板","右上",88,12,"金币、设置和资料入口集中在右上角，想查番型或牌山时点一下就能打开。"],
- ["消耗品","左下",16,91,"我把一次性道具移到手牌旁。试玩时，玩家明显更常用到它们。"],
+ ["消耗品","左下",16,91,"一次性道具和手牌摆在一起，选牌时也能看到还有哪些道具可用。"],
  ["核心操作","底部居中",66,91,"最常用的「出牌」放在正中，弃牌和模式切换排在右边，方便区分。"]];
 const TABS_Z=[["关卡概览","hub-level","新增页。可以查看当前关卡、目标分数和接下来要打的 Boss。",1],["番型","hub-pattern","所有计分番型集中在一个列表里，组牌时方便对比。",0],["牌山","hub-wall","查看还剩哪些牌，切到牌河就能对照已打出的牌。",0],["牌河","hub-river","新增页。记录本轮打出的每一张牌。",1]];
 const OLDF_Z=[[10,"道具奖励"],[11,"结算"],[12,"番型包"],[13,"番型包升级"],[14,"商店"],[15,"选择路线"],[17,"路线奖励"]];
@@ -1187,7 +1241,7 @@ function AOT_ZH(p,i,n){
  <div class="ao-bar"><button class="k-back" data-c="Back">← 目录</button><a href="${url(p)}" data-c="Play">在 Steam 上游玩 ↗</a><i class="ao-prog"></i></div>
  <header class="ao-hero">
   <div><span class="tag rv">案例 · UI/UX 改版</span><h1 class="sp">${T(p)}</h1>
-  <p class="rv">《青天井》用麻将牌做肉鸽构筑。我负责重做视觉风格、牌桌上的界面，以及每轮结束后从结算到开打下一轮的流程。</p></div>
+  <p class="rv">玩家选牌时，要同时考虑手里的牌、可用的道具和这一手能得多少分。我重新安排了牌桌布局，也和策划一起把局间流程从 7 个界面精简到 5 个。</p></div>
   <div class="ao-key rv"><img src="${A}keyart.jpg" alt="《青天井》主视觉"></div>
  </header>
  <div class="ao-meta rv"><div><span>角色</span>UI/UX 设计师，主导视觉与交互改版</div><div><span>团队</span>5 人独立团队</div><div><span>周期</span>2024–2025</div><div><span>工具</span>Adobe XD、Photoshop、Unity</div><div><span>状态</span>已在 Steam 发售</div></div>
@@ -1196,14 +1250,14 @@ function AOT_ZH(p,i,n){
  <div class="ao-body">
  <nav class="ao-toc" aria-label="章节">${SECS.map(([id,t])=>`<a href="#s-${id}" data-go="${id}">${t}</a>`).join("")}</nav>
  <article>
- ${sec("context","项目背景","我加入时，玩法已经成形")}
+ ${sec("context","项目背景","为什么要改牌桌？")}
   <p class="rv">在《青天井》里，玩家一边收集和升级麻将牌，一边搭配道具、遗物，想办法打出更高的分数，闯过 Boss 关。</p>
   <p class="rv">我加入这个五人团队时，核心玩法已经完成。试玩下来，我发现界面有三个地方尤其需要改。</p>
   <ul class="rv"><li><b>风格。</b>这套扁平界面放到别的游戏里也能用，看不出和麻将题材有什么联系。</li><li><b>层级。</b>按钮和状态信息长得很像，出牌前得先在底栏里找一遍。</li><li><b>流程。</b>结算、领奖和选路线各有页面，打一轮就要连续点过好几屏。</li></ul>
-  <p class="rv">我的工作是重建整套 UI/UX：视觉方向、局内布局，以及局内与局间的流程。</p>
+  <p class="rv">我先从玩家每回合都要做的事入手，看看选牌、出牌和计分各需要哪些信息。</p>
  </section>
- ${sec("audit","现状梳理","梳理现有版本")}
-  <p class="rv">改版前，我把菜单、收藏、牌桌和每一步局间流程都截下来对照。放在一起看，几乎每个画面都挤着同一条底栏，却又要打开不同窗口，才能看齐做决定需要的信息。</p>
+ ${sec("audit","现状梳理","哪些信息需要放在一起看？")}
+  <p class="rv">我把主菜单、收藏、牌桌和局间各步骤的截图排在一起。底栏已经塞满了按钮和数字，但玩家想确认手里的牌能凑成哪些番型、牌山里还剩什么，仍得分别打开两个窗口。</p>
   <figure class="rv"><div class="g6">${[0,1,2,3,4,7,8,9,10,11,12,13,14,15,17,18,19,22].map(k=>`<img src="${A}audit-${k}.jpg" alt="原版界面" loading="lazy">`).join("")}</div><figcaption class="cap">原版界面清单（部分）。</figcaption></figure>
   <p class="rv" style="margin-top:28px">根据这份清单，我画出了界面层级，再用它决定哪些界面合并、新增的界面放在哪一层。</p>
   ${aoMap(1)}
@@ -1217,10 +1271,10 @@ function AOT_ZH(p,i,n){
   <h3 class="rv">番型和牌山分散在两个窗口</h3>
   <p class="rv">番型（计分牌型）和牌山（剩余牌张）是玩家规划手牌时需要对照的两份信息，原版却把它们分别放在两个覆盖牌桌的窗口里。</p>
   <div class="loop rv"><span>打开番型</span><i>→</i><span>阅读</span><i>→</i><span>关闭</span><i>→</i><span>打开牌山</span><i>→</i><span>阅读</span><i>→</i><span>关闭</span><i>→</i><span class="x">靠记忆对照</span></div>
-  <p class="rv">玩家要点六次才能把两个窗口各看一遍。切到牌山时，还得记着刚才看过的番型。</p>
+  <p class="rv">比如，玩家想知道某个番型还差的那张牌能不能摸到，就得先记住缺哪张牌，关掉番型窗口，再去牌山里找。</p>
   <figure class="rv"><div class="g2"><img src="${A}old-patterns.jpg" alt="原版番型窗口" loading="lazy"><img src="${A}old-wall.jpg" alt="原版牌山窗口" loading="lazy"></div><figcaption class="cap">原版的番型与牌山窗口，一次只能打开一个。</figcaption></figure>
  </section>
- ${sec("loop","回合拆解","拆解一个回合")}
+ ${sec("loop","回合拆解","选牌、出牌和计分时，玩家各看哪里？")}
   <p class="rv">我顺着一轮游戏画出流程。玩家先选牌，再决定出牌、弃牌还是跳过。出牌后，游戏核对牌型，按「符 × 番」计分，直到四次出牌用完。这个过程中，玩家需要在三个时机看到不同的信息。</p>
   <div class="ph3 rv"><div><b>决策</b><p>读手牌，规划组合。</p><em>选牌时能看到番型和预计得分</em></div><div><b>行动</b><p>出牌、弃牌或跳过。</p><em>一眼区分出牌、弃牌和跳过</em></div><div><b>计分</b><p>看这一手打出了多少分。</p><em>立刻看到分数是怎么加上去的</em></div></div>
   <h3 class="rv">设计原则</h3>
@@ -1229,31 +1283,31 @@ function AOT_ZH(p,i,n){
  ${sec("research","竞品分析","同类构筑游戏怎么做")}
   <p class="rv">我试玩了两款构筑游戏，重点看它们怎么显示道具和增益，以及哪些东西容易被玩家漏掉。</p>
   <div class="cards">
-   <div class="rv"><h4>杀戮尖塔</h4><p><b>痛点。</b>药水在左上角，和被动效果放在一起，打起来很容易忘了用。</p><p><b>对本项目的启发。</b>我把消耗品挪到手牌旁边，让玩家在选牌时就能想起还有道具可用。</p></div>
-   <div class="rv"><h4>Balatro</h4><p><b>值得借鉴。</b>不同类型的增益通过位置和尺寸清楚地区分开。</p><p><b>对本项目的启发。</b>我也分开摆放长期被动和临时加成，方便玩家确认哪些效果还在生效。</p></div>
+   <div class="rv"><h4>杀戮尖塔</h4><p>我试玩时常常忘了用药水。药水在左上角，和被动效果放在一起，离手牌较远。</p><p>所以在《青天井》里，我把消耗品挪到手牌旁边，让玩家在选牌时就能想起还有道具可用。</p></div>
+   <div class="rv"><h4>Balatro</h4><p>不同类型的加成放在不同区域，图标大小也有区别。</p><p>我也分开摆放长期被动和临时加成，方便玩家确认哪些效果还在生效。</p></div>
   </div>
  </section>
- ${sec("visual","视觉方向","视觉方向")}
+ ${sec("visual","视觉方向","用牌桌颜色区分普通关和 Boss 关")}
   <p class="rv">原版的扁平界面还看不出麻将游戏的特色。我从水墨山水、宣纸纹理和晕染色彩入手做了情绪板，团队最后把水墨定为整套界面的视觉方向。</p>
   <div class="rv">${fig("moodboard","水墨山水、纸张质感与渐变的情绪板","情绪板：渐变、纸张质感与山水研究。")}</div>
   <div class="g2 rv" style="margin-top:14px">${fig("final-hud","青绿色关卡背景","普通关卡使用沉静的青绿色牌桌。")}${fig("bg-boss","赭红色 Boss 背景","Boss 关切换为赭红色，玩家只看牌桌颜色就能分辨。")}</div>
  </section>
- ${sec("wireframes","线框方案","线框：两种布局方案")}
+ ${sec("wireframes","线框方案","出牌按钮放在手牌上方还是下方？")}
   <p class="rv">在线框阶段，我先试按钮和信息放在哪里。两版都把需要点击的按钮和只需要看的信息分开，也都把出牌操作挪近了手牌。</p>
   <div class="g2 opt">
    <div class="rv"><img src="${A}wf-a.jpg" alt="方案 A 线框" loading="lazy"><img src="${A}wf-a-c.jpg" alt="方案 A 上色稿" loading="lazy" style="margin-top:8px"><h4>方案 A · 状态在上，操作在下</h4><p>操作沿底部排开，紧贴手牌；消耗品移到手牌上方；金币、番型、牌山收拢到右上角，远离操作区。</p></div>
    <div class="rv"><img src="${A}wf-b.jpg" alt="方案 B 线框" loading="lazy"><img src="${A}wf-b-c.jpg" alt="方案 B 上色稿" loading="lazy" style="margin-top:8px"><h4>方案 B · 出牌紧贴手牌</h4><p>出牌按钮直接放在手牌上方，其他操作放在次级一行；消耗品移到右侧竖栏，预览信息移到左下。</p></div>
   </div>
-  <div class="note rv"><b>决策。</b>评审后我们选了方案 A。状态放在上方，常用操作都在手牌附近，这个布局也沿用到了正式版。</div>
+  <div class="note rv">评审时，我们选了方案 A。状态放在上方，常用操作都在手牌附近，这个布局也沿用到了正式版。</div>
  </section>
  ${sec("hifi","高保真测试","把两种视觉方案放进游戏里试")}
   <p class="rv">我在方案 A 的基础上做了两种视觉方向，并都放进引擎，看它们在真实游玩中的表现。</p>
   <div class="g2 opt">
-   <div class="rv"><img src="${A}hifi-a.jpg" alt="质感方向" loading="lazy"><h4>A · 质感</h4><p>宣纸质感的表面，古典而雅致。氛围和题材契合度明显更强，但信息面板更难读。</p></div>
-   <div class="rv"><img src="${A}hifi-b.jpg" alt="扁平方向" loading="lazy"><h4>B · 扁平</h4><p>用色块区分信息层级。玩家普遍更快找到主操作，道具靠近手牌也减少了视线移动。</p></div>
+   <div class="rv"><img src="${A}hifi-a.jpg" alt="质感方向" loading="lazy"><h4>A · 质感</h4><p>宣纸纹理和水墨背景很搭，但铺到信息面板上，小字就很难看清。</p></div>
+   <div class="rv"><img src="${A}hifi-b.jpg" alt="扁平方向" loading="lazy"><h4>B · 扁平</h4><p>我用纯色衬底，把按钮和状态信息分开。和纸纹版相比，出牌按钮更醒目。</p></div>
   </div>
   <div class="rv" style="margin-top:22px">${fig("hifi-ab","融合方向","保留 A 的纸张质感，信息区沿用 B 的布局。")}</div>
-  <p class="rv" style="margin-top:18px">最终方向保留 A 的质感，让界面贴合题材；同时借用 B 的干净面板，保证信息的可读性。</p>
+  <p class="rv" style="margin-top:18px">最后，我把纸纹留在装饰区域，数字和文字下方改用纯色。</p>
  </section>
  ${sec("hud","最终界面","最终的局内界面")}
   <p class="rv">点击数字，查看每个区域的作用。</p>
@@ -1265,29 +1319,29 @@ function AOT_ZH(p,i,n){
   <div class="tabs rv" role="tablist">${TABS.map((t,j)=>`<button role="tab" data-t="${j}">${t[0]}${t[3]?"<small>新</small>":""}</button>`).join("")}</div>
   <div class="tabv rv"><img src="${A}${TABS[0][1]}.jpg" alt="牌桌资料面板" loading="lazy"><p class="cap"></p></div>
  </section>
- ${sec("between","局间流程","局间：从 7 个界面到 5 个")}
-  <p class="rv">原版每轮结束后有七个独立页面。光是看结算和拿奖励，就得分别点两次。</p>
+ ${sec("between","局间流程","结算时直接领奖，局间少走两屏")}
+  <p class="rv">原版每轮结束后有七个独立页面。拿道具和看结算各占一屏，选番型包和升级也分开显示。</p>
   <div class="flow rv"><div class="lab"><span>改版前 · 7 个界面</span></div><div class="row" style="grid-template-columns:repeat(7,minmax(0,1fr))">${OLDF.map(([k,t])=>`<figure><img src="${A}audit-${k}.jpg" alt="${t}" loading="lazy"><figcaption>${t}</figcaption></figure>`).join("")}</div>
   <div class="lab"><span>改版后 · 5 个界面</span></div><div class="row" style="grid-template-columns:repeat(5,minmax(0,1fr))">${NEWF.map((t,j)=>`<figure><img src="${A}flow-new-${j+1}.jpg" alt="${t}" loading="lazy"><figcaption>${t}</figcaption></figure>`).join("")}</div></div>
-  <p class="rv" style="margin-top:22px">我和策划一起把领奖并进结算页，整理了挑番型包、逛商店和选路线的顺序。玩家少过两屏，就能接着打下一轮。</p>
+  <p class="rv" style="margin-top:22px">我和策划把道具奖励放进结算页。改版后，玩家领完奖励就可以选番型包、逛商店，再决定下一关走哪条路线。</p>
  </section>
  ${sec("collections","收藏系统","收藏：三个入口合为一个")}
   <p class="rv">番型、牌组和道具原先各有一个入口。想看完自己收集了什么，就得退出一个，再打开下一个。</p>
   <div class="flow rv"><div class="lab"><span>改版前 · 三个独立界面</span></div><div class="row" style="grid-template-columns:repeat(3,minmax(0,1fr))">${[3,2,1].map(k=>`<img src="${A}coll-old-${k}.jpg" alt="原版收藏界面" loading="lazy">`).join("")}</div>
   <div class="lab"><span>改版后 · 一个中心，左侧分栏</span></div><div class="row" style="grid-template-columns:repeat(3,minmax(0,1fr))">${[1,3,2].map(k=>`<img src="${A}coll-new-${k}.jpg" alt="改版后的收藏中心" loading="lazy">`).join("")}</div></div>
-  <ul class="rv" style="margin-top:22px"><li><b>一个入口，分类清晰。</b>切换迅速，无需返回再重新进入。</li><li><b>统一的视觉系统。</b>三类收藏都用同一套布局，切过去就知道往哪看。</li><li><b>可扩展。</b>新增一个类别，只需在左侧加一个标签页，框架无需改动。</li></ul>
+  <p class="rv">现在，玩家在收藏页左侧切换分类，右侧始终用同一套布局展示内容。以后增加收藏类别，也可以直接在左侧加一项。</p>
  </section>
  <section class="ao-sec" id="s-shipped" data-s="shipped"><p class="k rv">上线截图</p><h2 class="rv">Steam 正式版</h2>
-  <p class="rv">以下画面来自 Steam 正式版。</p>
+
   <div class="g2 rv">${["shot-1","shot-5","shot-2","shot-3","shot-6","shot-4"].map(k=>`<img src="${A}${k}.jpg" alt="Aotenjo Steam 截图" loading="lazy">`).join("")}</div>
   <div class="g3 clips rv" style="margin-top:14px"><figure><video src="${A}clip-fan.mp4" muted loop playsinline autoplay preload="metadata" aria-label="牌张效果在手牌上方弹出 +5 番"></video><figcaption class="cap">牌张效果在手牌上方弹出 +5 番</figcaption></figure><figure><video src="${A}clip-dye.mp4" muted loop playsinline autoplay preload="metadata" aria-label="染色：牌张的变化在原位播放动画"></video><figcaption class="cap">染色：牌张的变化在原位播放动画</figcaption></figure><figure><video src="${A}clip-boss.mp4" muted loop playsinline autoplay preload="metadata" aria-label="Boss 关：计分时符数逐步累加"></video><figcaption class="cap">Boss 关：计分时符数逐步累加</figcaption></figure></div>
   <div class="g2 rv" style="margin-top:14px"><figure><video src="${A}clip-deck.mp4" muted loop playsinline autoplay preload="metadata" aria-label="开局前选择牌组"></video><figcaption class="cap">开局前选择牌组</figcaption></figure><figure><img src="${A}cover.jpg" alt="Aotenjo: Infinite Hands 标志" loading="lazy"><figcaption class="cap">商店宣传图。</figcaption></figure></div>
  </section>
- ${sec("reflection","复盘","复盘")}
+ ${sec("reflection","复盘","这次改版让我重新考虑的三个细节")}
   <div class="refl rv"><div><b>把道具放到玩家正在看的地方</b><p>手牌旁多了一个道具区，玩家在想怎么出牌时就能把道具一起考虑进去。</p></div><div><b>在真实游玩中测试</b><p>效果图上好看的纸纹，在实际出牌时可能让字更难读。两版都放进引擎后，我才看清哪些地方适合保留纸张质感。</p></div><div><b>给之后的内容留位置</b><p>资料和收藏面板都可以加标签。以后多一种资料或收藏，玩家还是从熟悉的入口进去。</p></div></div>
  </section>
  </article></div>
- <div class="ao-end"><div class="k-play rv"><h3>来玩${T(p)}</h3><a href="${url(p)}" data-c="Play">在 Steam 上打开 ↗</a></div>
+ <div class="ao-end"><div class="k-play rv"><h3>《${T(p)}》</h3><a href="${url(p)}" data-c="Play">在 Steam 上打开 ↗</a></div>
  <a class="k-next" href="${cs(n)}" data-c="Next"><span>下一个案例</span><b>${T(n)} →</b></a></div>
  </div>`;
 }
@@ -1299,7 +1353,7 @@ function AOT(p,i,n){
  <div class="ao-bar"><button class="k-back" data-c="Back">← Index</button><a href="${url(p)}" data-c="Play">Play on Steam ↗</a><i class="ao-prog"></i></div>
  <header class="ao-hero">
   <div><span class="tag rv">Case study · UI/UX redesign</span><h1 class="sp">Aotenjo</h1>
-  <p class="rv">I led the UI/UX redesign of a mahjong roguelike, including the table layout, the screens between rounds, and the visual style.</p></div>
+  <p class="rv">I led the redesign of this mahjong roguelike. I moved items and score previews closer to the action and worked with the game designer to trim the flow between rounds from seven screens to five.</p></div>
   <div class="ao-key rv"><img src="${A}keyart.jpg" alt="Aotenjo key art: mahjong tiles rising from a misty landscape"></div>
  </header>
  <div class="ao-meta rv"><div><span>Role</span>UI/UX designer</div><div><span>Team</span>Indie team</div><div><span>Timeline</span>April 2024 – January 2025</div><div><span>Tools</span>Adobe XD, Photoshop, Unity</div><div><span>Status</span>Released on Steam</div></div>
@@ -1329,7 +1383,7 @@ function AOT(p,i,n){
   <h3 class="rv">Patterns and Wall in separate windows</h3>
   <p class="rv">Players use Patterns to look up scoring hands and Wall to check the remaining tiles. The original build opened them in separate overlays, so a player could see only one list at a time.</p>
   <div class="loop rv"><span>Open Patterns</span><i>→</i><span>Read</span><i>→</i><span>Close</span><i>→</i><span>Open Wall</span><i>→</i><span>Read</span><i>→</i><span>Close</span><i>→</i><span class="x">Remember both</span></div>
-  <p class="rv">The old flow had six steps before players could compare the lists from memory.</p>
+  <p class="rv">To check whether a missing tile was still available, players had to remember it, close Patterns and look it up in the Wall.</p>
   <figure class="rv"><div class="g2"><img src="${A}old-patterns.jpg" alt="Original Patterns window" loading="lazy"><img src="${A}old-wall.jpg" alt="Original Wall window" loading="lazy"></div><figcaption class="cap">The original Patterns and Wall windows could only be opened one at a time.</figcaption></figure>
  </section>
  ${sec("loop","Turn loop","Turn loop analysis")}
@@ -1362,7 +1416,7 @@ function AOT(p,i,n){
   <p class="rv">I built a textured treatment and a flat treatment for the selected layout, then tested them in the engine during play.</p>
   <div class="g2 opt">
    <div class="rv"><img src="${A}hifi-a.jpg" alt="Textured direction" loading="lazy"><h4>A · Textured panels</h4><p>The paper texture fit the table art, but some information was harder to read in play.</p></div>
-   <div class="rv"><img src="${A}hifi-b.jpg" alt="Flat direction" loading="lazy"><h4>B · Flat panels</h4><p>Solid color blocks separated the controls from the rest of the display. In testing, players generally located the main controls more quickly in this version.</p></div>
+   <div class="rv"><img src="${A}hifi-b.jpg" alt="Flat direction" loading="lazy"><h4>B · Flat panels</h4><p>Solid color blocks separated the controls from the rest of the display. The Play button stood out against the plain background.</p></div>
   </div>
   <div class="rv" style="margin-top:22px">${fig("hifi-ab","Final combined treatment","The final version uses texture around the table and flatter backgrounds behind dense information.")}</div>
   <p class="rv" style="margin-top:18px">The in-engine comparison showed where texture interfered with reading. I kept it on the surrounding surfaces and used the flat panels for information.</p>
@@ -1396,7 +1450,7 @@ function AOT(p,i,n){
   <div class="g2 rv" style="margin-top:14px"><figure><video src="${A}clip-deck.mp4" muted loop playsinline autoplay preload="metadata" aria-label="Choosing a deck before a run"></video><figcaption class="cap">Choosing a deck before a run</figcaption></figure><figure><img src="${A}cover.jpg" alt="Aotenjo: Infinite Hands logo" loading="lazy"><figcaption class="cap">Store art.</figcaption></figure></div>
  </section>
  ${sec("reflection","Reflection","Reflection")}
-  <div class="refl rv"><div><b>Look where players already look</b><p>Moving consumables beside the hand changed how often they were used in playtests. The items became part of deciding what to play.</p></div><div><b>Test legibility during play</b><p>Paper texture was easier to judge in the engine, where players were reading scores and selecting tiles at the same time.</p></div><div><b>Group related information early</b><p>Patterns and Wall belong to the same decision, even though they were separate screens in the first build.</p></div></div>
+  <div class="refl rv"><div><b>Look where players already look</b><p>Placing items beside the hand lets players consider both options while choosing tiles.</p></div><div><b>Test legibility during play</b><p>Paper texture was easier to judge in the engine, where players were reading scores and selecting tiles at the same time.</p></div><div><b>Group related information early</b><p>Patterns and Wall belong to the same decision, even though they were separate screens in the first build.</p></div></div>
  </section>
  </article></div>
  <div class="ao-end"><div class="k-play rv"><h3>Play Aotenjo</h3><a href="${url(p)}" data-c="Play">Open on Steam ↗</a></div>
@@ -1438,7 +1492,7 @@ const gCards=a=>`<div class="cards">${a.map(([h,t])=>`<div class="rv"><h4>${h}</
 const gOpts=(d,a,cols=2)=>`<div class="g${cols} opt">${a.map(([f,h,t])=>`<div class="rv"><img src="${gSrc(d,f)}" alt="${h}" loading="lazy"><h4>${h}</h4><p>${t}</p></div>`).join("")}</div>`;
 const gNote=t=>`<div class="note rv">${t}</div>`;
 const gLoop=a=>`<div class="loop rv">${a.map((x,j)=>(j?"<i>→</i>":"")+`<span${j===a.length-1?' class="x"':""}>${x}</span>`).join("")}</div>`;
-const gPh=a=>`<div class="ph3 rv" style="grid-template-columns:repeat(${a.length},minmax(0,1fr))">${a.map(([b,t,e])=>`<div><b>${b}</b><p>${t}</p>${e?`<em>${e}</em>`:""}</div>`).join("")}</div>`;
+const gPh=a=>`<div class="ph3 rv" style="--steps:${a.length}">${a.map(([b,t,e])=>`<div><b>${b}</b><p>${t}</p>${e?`<em>${e}</em>`:""}</div>`).join("")}</div>`;
 function GCASE(p,n,o){
  return `<div class="ao">
  <div class="ao-bar"><button class="k-back" data-c="Back">${tr("← Index","← 目录")}</button>${o.cta?`<a href="${url(p)}" target="_blank" rel="noopener" data-c="Open">${o.cta} ↗</a>`:""}<i class="ao-prog"></i></div>
@@ -1456,7 +1510,7 @@ function GCASE(p,n,o){
 const C_="circus",F_="frag";
 const CASES={
 circus:(p,i,n)=>GCASE(p,n,{d:C_,cta:"Play on itch.io",endH:"Play Circus Mania",tag:"Case study · Interaction design",
- sub:"Players send a troupe of animals on stage to keep a ball in the air. I designed the route from backstage setup to the score and results screens.",
+ sub:"A single score hid which animals contributed to the show. I redesigned the lineup and scoring screens so players could follow each pass and compare three scores with the audience’s goals.",
  meta:[["Role","Interaction designer"],["Team","8 people"],["Timeline","2 months"],["Tools","Figma, Photoshop"],["Genre","Light strategy, management"]],
  secs:[
  ["context","Context","Context","The decisions behind the show",
@@ -1494,7 +1548,7 @@ circus:(p,i,n)=>GCASE(p,n,{d:C_,cta:"Play on itch.io",endH:"Play Circus Mania",t
  ]}),
 frag:(p,i,n)=>GCASE(p,n,{d:F_,cta:"Official site",endH:"FragPunk",tag:"Case study · Game UX",
  ov:{n:"7",h:"Shipped features",s:"Pick one to jump to it",img:{inspect:"intro",custom:"cust-sleeve",penguin:"peng-final",return:"ret-1",toy:"toy-live",sticker:"stk-final-1",collab:"dog-final"},col:{"System design":"var(--c1)","In-game interaction":"var(--c5)","Live event":"var(--c3)"}},
- sub:"I designed seven features for NetEase’s 5v5 hero shooter, including player-led anti-cheat reviews, an alternate combat HUD, and live events.",
+ sub:"As a UX intern at NetEase, I designed seven shipped features for FragPunk, from reviewing a reported match to showing players what they can do after transforming into a penguin.",
  meta:[["Role","UX design intern"],["Company","NetEase Games"],["Scope","7 shipped features"],["Tools","Figma, Photoshop, Unreal Engine 4"]],
  secs:[
  ["context","Context","Context","My role at NetEase",
@@ -1503,8 +1557,8 @@ frag:(p,i,n)=>GCASE(p,n,{d:F_,cta:"Official site",endH:"FragPunk",tag:"Case stud
   gCards([["Systems","Anti-cheat inspections and Shard Card customization"],["In-game and returning players","Penguin Card HUD and return-to-game prompts"],["Live events","Toy Festival, Sticker Fusion and the collaboration event"]])],
  ["inspect","Inspection system","System design · 1","Reviewing cheating reports",
   gP("The team wanted help processing cheating reports and invited eligible players to review anonymized match replays. Reviewers watch the replay and vote on whether they saw cheating. I designed the player-facing flow from the introduction to the verdict and reward.")+
-  gH3("What players need to do")+
-  gUL(["See what happens after submitting a report.","Find out how to qualify as an inspector.","Review a replay and submit a verdict without leaving the viewer."])+
+
+
   gCards([["Players","Read the live ban list, see the requirements for joining, and check the outcome of their reports."],["Inspectors","Start a review, check verdict history and see progress toward rewards."]])+
   gH3("Intro page")+
   gP("I looked at Perfect World’s player jury while designing the introduction. I gave the live ban list the wider column, where players can see recent bans, and put the explanation and eligibility requirements on the left.")+
@@ -1562,59 +1616,59 @@ frag:(p,i,n)=>GCASE(p,n,{d:F_,cta:"Official site",endH:"FragPunk",tag:"Case stud
  ]})
 };
 const CASES_ZH={
-circus:(p,i,n)=>GCASE(p,n,{d:C_,cta:"在 itch.io 上游玩",endH:"来玩马戏团大师",tag:"案例 · 交互设计",
- sub:"玩家给动物排好阵容，再看它们在舞台上接力传球。我负责从上手教学到演出计分、结算的交互设计。",
+circus:(p,i,n)=>GCASE(p,n,{d:C_,cta:"在 itch.io 上游玩",endH:"《马戏团大师》",tag:"案例 · 交互设计",
+ sub:"只看总分，玩家很难判断下一轮该换哪只动物。我把观众的三项评分标准从排阵界面沿用到演出和结算，让玩家能对照目标调整阵容。",
  meta:[["角色","交互设计师"],["团队","8 人"],["周期","2 个月"],["工具","Figma、Photoshop"],["类型","轻策略、经营"]],
  secs:[
- ["context","项目背景","项目背景","让策略游戏一眼看得懂",
-  gP("《马戏团大师》是我们八个人用两个月做出的策略游戏。玩家给动物排阵容，让它们在舞台上传球。我负责梳理从后台准备到演出结算的流程，也做了新手引导和演出 HUD。")+
-  gP("阵容可以慢慢研究，但开演前该做什么、上台后为什么得分，玩家应该马上能看懂。动物商店由队友负责，这里主要讲我做的关卡流程。")+
+ ["context","项目背景","项目背景","玩家怎么判断阵容好不好？",
+  gP("《马戏团大师》是八人团队用两个月完成的策略游戏。玩家在开演前安排动物上场，开演后就只能看它们接力传球。")+
+  gP("我负责从后台准备到演出结算的交互设计和新手引导，动物商店由队友负责。设计时，我最关心的是玩家看完一场演出后，能不能说出下一轮想换哪只动物、为什么。")+
   gImg(C_,"title","马戏团大师标题界面","标题界面。")],
- ["loop","核心循环","核心循环","一关是怎么玩的",
+ ["loop","核心循环","核心循环","选动物时要考虑什么？",
   gP("玩家在后台买动物，把它们拖到舞台上排好阵容，然后开演。不同的动物擅长在<b>乐趣</b>、<b>技巧</b>和<b>新奇</b>上得分，每场观众的要求也不一样。玩家要选对动物，还要让球尽可能久地传下去。")+
-  gPh([["后台准备","制定策略：购买和升级动物，安排阵容。","需要清晰的目标"],["舞台表演","验证策略：观看动物表演。","需要可读的反馈"],["获得反馈","复盘结果，为下一轮获取资源。","需要快速的总结"]])+
+  gPh([["排阵","根据观众的要求挑选动物。","这场需要什么？"],["演出","看动物传球，留意每次得分。","谁贡献了分数？"],["结算","对照目标，决定下一轮的阵容。","还差哪一项？"]])+
   gH3("界面流程")+gLoop(["主菜单","后台","关卡预览","安排动物","演出","单轮结算 × 3","最终结算"])+
   gP("每关包含三轮。任意一轮失败则本次游戏结束；成功则带着收获回到动物安排环节。")],
- ["backstage","后台","后台","后台是所有决策的起点",
+ ["backstage","后台","后台","从后台进入教学、商店或演出",
   gP("游戏从后台开始。第一次来可以先学规则，想换阵容就去商店买动物或升级，准备好了就直接开演。")+
   gImg(C_,"backstage","后台界面","后台：三个最常用的入口按优先级排布。")+
   gUL(["<b>开始演出</b>是主操作，所以按钮最大，放在最容易触达的右下角。","<b>动物团</b>（商店）位于左侧，是演出前组建阵容的地方。","<b>教程</b>紧挨开始演出：新玩家容易找到，也不会妨碍其他玩家。"])],
  ["preview","关卡预览","关卡预览","先看目标，再排阵容",
   gP("点「开始演出」后，玩家先看到<b>观众期待</b>，也就是本场要拿到的分数，再决定派哪些动物上台。")+
-  gP("先知道这场观众想看什么，玩家手里的动物才有了取舍。上一场好用的阵容，这一场未必合适。")+
+  gP("比如，这一场观众更看重技巧，上一场靠新奇拿高分的阵容就未必合适。")+
   gImg(C_,"preview","关卡预览界面","关卡预览：轮次与观众的期待分数。")],
  ["onboarding","新手引导","新手引导","不打断游戏的教程",
   gP("第一次玩时，左上角会提示接下来要做什么，比如<i>购买动物 → 拖到舞台 → 开始演出</i>。需要点哪里、拖到哪里，提示就出现在哪里。")+
   gP("新玩家可以跟着提示完成第一场演出。跳过引导也没关系，准备界面的教程按钮随时可以打开。")+
   gGrid(C_,[["tut-1","在原位介绍动物。"],["tut-4","指出舞台的位置。"],["tut-3","解释动物的作用。"],["tut-2","随时可打开的帮助菜单。"]])],
- ["prep","准备界面","准备界面","从一个总分到三个彩色目标",
+ ["prep","准备界面","准备界面","排阵时就能对照三项得分目标",
   gP("排阵容时，玩家可以一边看本关的分数目标，一边把合适的动物拖上舞台。")+
   gBA(C_,"prep-old","prep-new","初版","终版","拖动对比。初版只给出一个需要达到的总分。")+
   gUL(["<b>三色数值目标。</b>初版只有一个总分。终版把乐趣（粉）、技巧（黄）和新奇（蓝）的目标放到顶部，玩家一眼就能看出这场要补哪一项。","<b>拖拽放置。</b>动物通过拖拽上台，被拖动的动物会高亮。","<b>悬停查看详情。</b>鼠标悬停在动物上即显示属性卡，无需打开任何界面就能比较。"])],
  ["hud","演出 HUD","演出 HUD","告诉玩家每一分从哪里来",
-  gP("演出时，玩家最需要知道球传到哪儿、得了多少分，以及离目标还有多远。")+
+  gP("初版里，球每传一次，总分就往上涨。只看这个数字，很难分辨刚才是哪只动物得了分，又是哪一项离目标还差得远。")+
   gBA(C_,"hud-old","hud-new","初版","终版","拖动对比。初版 HUD 只显示一个总分。")+
-  gUL(["<b>信息层级。</b>三项分数置于顶部，各自对照目标；加速提示和香蕉等次级信息分置角落；舞台中央保持干净，把视线留给球。","<b>即时反馈。</b>每次传球成功，分数会以对应特质的颜色在球附近弹出，玩家能把每一次传球和它带来的分数对应起来。","<b>为什么要改。</b>只有总分时，玩家能看到分数在涨，却分不清是哪只动物、哪种特质贡献的。"])],
- ["results","结算","结算","两层结算",
+  gUL(["三项得分和目标并排放在顶部，加速提示和香蕉数量放在角落，把舞台中央留给传球路线。","传球成功时，得分直接从球旁弹出。粉色代表乐趣，黄色代表技巧，蓝色代表新奇，和排阵时看到的颜色一致。"])],
+ ["results","结算","结算","单场看得分，巡演结束看表现",
   gP("每关结束先看阵容有没有达标，巡演结束再回顾整趟演出。")+
-  gOpts(C_,[["res-level","每关结算","对照三项得分和目标，下次排阵容时就知道哪里需要补。"],["res-final","巡演总结算","回看走过的路线、最受欢迎的 5 只动物和最高连击，也给下次尝试别的阵容留个念头。"]])]
+  gOpts(C_,[["res-level","每关结算","对照三项得分和目标，下次排阵容时就知道哪里需要补。"],["res-final","巡演总结算","汇总巡演路线、最受欢迎的 5 只动物和最高连击。"]])]
  ]}),
 frag:(p,i,n)=>GCASE(p,n,{d:F_,cta:"官方网站",endH:"界外狂潮",tag:"案例 · UX 设计实习",
- ov:{n:"7",h:"个已上线功能",s:"点一张卡片直接跳到那一节",img:{inspect:"intro",custom:"cust-sleeve",penguin:"peng-final",return:"ret-1",toy:"toy-live",sticker:"stk-final-1",collab:"dog-final"},col:{"系统设计":"var(--c1)","局内交互":"var(--c5)","运营活动":"var(--c3)"}},
- sub:"在网易做 UX 实习时，我为《界外狂潮》设计了七项已上线功能，从梳理需求一直做到在引擎里搭建界面。",
+ ov:{n:"7",h:"个已上线功能",s:"选择功能，查看设计过程",img:{inspect:"intro",custom:"cust-sleeve",penguin:"peng-final",return:"ret-1",toy:"toy-live",sticker:"stk-final-1",collab:"dog-final"},col:{"系统设计":"var(--c1)","局内交互":"var(--c5)","运营活动":"var(--c3)"}},
+ sub:"在网易实习期间，我为七项功能设计交互，并在虚幻引擎里搭建界面。以企鹅变身为例，血条需要常驻，滑翔提示则等到玩家跳起来再显示。",
  meta:[["角色","UX 设计实习生"],["公司","网易游戏"],["范围","7 个已上线功能"],["工具","Figma、Photoshop、Unreal Engine 4"]],
  secs:[
- ["context","项目背景","项目背景","实习期间上线的七项设计",
+ ["context","项目背景","项目背景","我在项目中负责什么？",
   gP("《界外狂潮》是网易自研的 5v5 英雄射击游戏。玩家每回合会抽到随机的碎片卡，改变对局规则或英雄技能。")+
-  gP("实习期间，我负责七项已上线功能的交互设计。我先梳理需求、画线框并写交互说明，再出高保真稿，在引擎里搭建 UI。运营活动的最终视觉由 UI 团队接着完成。")+
+  gP("我从梳理需求开始，画线框图、写交互说明，再做高保真稿，在虚幻引擎 4 里搭建界面。三项运营活动的最终视觉由 UI 团队完成。")+
   gCards([["系统设计","反作弊巡查系统 · 碎片卡自定义装配"],["局内交互","企鹅卡 HUD · 回归玩家弹窗"],["运营活动","玩具节 · 贴纸聚变 · 小狗蛇联动"]])],
- ["inspect","巡查系统","系统设计 · 1","由玩家参与的反作弊系统",
-  gP("为了更快处理作弊举报，团队邀请符合条件的玩家一起参与。巡查员可以看匿名回放，投票判断是否作弊。我从头设计了这套巡查流程，之后的反作弊功能也可以接在这里。")+
-  gH3("三个挑战")+
-  gUL(["<b>两类用户。</b>普通玩家要知道怎么加入，巡查员一进来就要能开始看回放。","<b>高效的循环。</b>从看回放到提交判定、领奖，操作越顺手，巡查员越愿意继续看下一场。","<b>信任感。</b>举报过的玩家也需要知道自己的举报有没有被处理。"])+
+ ["inspect","巡查系统","系统设计 · 1","从提交举报到查看判定结果",
+  gP("团队邀请符合条件的玩家担任巡查员，观看匿名回放，判断被举报的玩家是否作弊。我负责设计从申请资格、查看回放到提交判定和领奖的流程。")+
+
+
   gCards([["针对普通玩家","用实时封禁名单告诉玩家举报有结果，同时说明怎样取得巡查资格、参与后有什么奖励。"],["针对巡查员","把「开始巡查」放在最醒目的位置，旁边就能查看个人数据、判定记录和等级奖励。"]])+
-  gH3("介绍页：先展示成果，再给出入口")+
-  gP("我参考了《完美世界》的玩家评审团。还没解锁巡查的玩家，可以先在介绍页看到举报处理的结果，再了解自己怎么加入。<b>实时封禁名单</b>是重点，因此放在右侧更大的区域滚动播放，一眼传达“作弊者会受到惩罚”。系统说明和加入条件放在左侧，作为入口。")+
+  gH3("申请巡查前，玩家能看到什么？")+
+  gP("我参考了《完美世界》的玩家评审团。介绍页左侧说明巡查规则和加入条件，右侧留出更大的区域，滚动展示最近的封禁记录。还没取得巡查资格的玩家也能看到处理情况。")+
   gGrid(F_,[["intro","带实时封禁名单的介绍页。"],["ref-pw","参考：《完美世界》玩家评审团。"]])+
   gH3("我的巡查：一个页面，两种状态")+
   gBA(F_,"mine-locked","mine-open","未解锁","已解锁","拖动对比玩家获得资格前后的页面。")+
@@ -1622,15 +1676,15 @@ frag:(p,i,n)=>GCASE(p,n,{d:F_,cta:"官方网站",endH:"界外狂潮",tag:"案例
   gH3("判定流程")+
   gOpts(F_,[["v-replay","1 · 观看并开始","判定复用游戏现有的回放查看器，只在右上角增加一个判定按钮。巡查员边看边判，无需切换页面。"],["v-modal","2 · 做出判定","规则说明下方，“作弊”和“未作弊”并排居中；“证据不足”需要谨慎选择，因此放在右下方。"]])+
   gTabs(F_,[["作弊","v-cheat","选择作弊后，至少勾选一种作弊类型才能提交，让判定记录里有明确的作弊类型。"],["未作弊","v-clean","未作弊可以直接提交，备注为选填。"],["证据不足","v-insuff","证据不足同样可以直接提交。"],["奖励","v-reward","每次判定后立即弹出奖励。判完这一场，就能看到自己拿到了什么。"]])+
-  gH3("举报记录：回答“我的举报有用吗？”")+
-  gP("玩家提交举报后，最想知道的是后续有没有处理。我把处理结果放在举报记录里。顶部横幅复用了“你遇到的作弊者已被处理”弹窗的美术，让成功的瞬间和记录页产生关联。每条举报是表格中的一行，重点是<b>处理结果</b>一列：处理中、永久封禁、未作弊等状态各有颜色，清晰可辨。")+
+  gH3("举报之后，去哪儿查结果？")+
+  gP("玩家要查的是自己那条举报。我把每次举报单独列成一行，用颜色区分「处理中」「永久封禁」「未作弊」等结果。页面顶部沿用了游戏内处理通知的插图，方便玩家把通知和记录对应起来。")+
   gGrid(F_,[["history","举报记录。"],["caught","被举报的作弊者被处理时，局内弹出的提示。"]])],
- ["custom","卡牌自定义","系统设计 · 2","所有卡牌装饰，集中到一个地方",
+ ["custom","卡牌自定义","系统设计 · 2","更换一套卡牌装饰，原来要去好几个页面",
   gP("游戏中已有卡套、快捷气泡等碎片卡个性化装饰，又即将新增桌布。原先得从不同界面进入，入口也不好找。想把一套装饰换齐，玩家要来回跳好几次。")+
   gImg(F_,"cards-old","原版卡牌收藏界面","改版前：卡套和气泡要在收藏界面角落的图鉴里装配，桌布则完全没有入口。")+
-  gUL(["<b>统一入口。</b>在碎片卡下新增<i>自定义</i>标签页，与收藏、神器并列，集中管理卡套、气泡和桌布。","<b>缩短路径。</b>更换装饰只需在一个界面内完成 2 步，原来要跨多个界面 4 步以上。","<b>保持一致。</b>布局复用军械库界面的框架和组件，玩家熟悉，也节省了开发成本。"])+
+  gUL(["<b>统一入口。</b>在碎片卡下新增<i>自定义</i>标签页，与收藏、神器并列，集中管理卡套、气泡和桌布。","<b>缩短路径。</b>更换装饰只需在一个界面内完成 2 步，原来要跨多个界面 4 步以上。","<b>保持一致。</b>沿用军械库的布局和组件，包括已装备和未解锁的标记。"])+
   gH3("线框")+
-  gP("我用线框试了几种列表和预览的摆法。图标横着排，物品一多就要来回横滑，也和游戏里已有的物品列表不一致。最终采用经典的“左列表、右预览”，预览模式以标签页形式放在上方。")+
+  gP("我试过把装饰横向排开。物品一多，玩家就得反复左右滚动。最后我沿用了军械库的竖向列表，把中间最宽的区域留给预览，在上方切换预览模式。")+
   gGrid(F_,[["wf-1","横向物品列表。"],["wf-2","左列表，右预览。"],["wf-3","分类标签与预览标签。"]],3)+
   gH3("最终界面")+
   gP("<b>左侧：</b>卡套、气泡、桌布的竖向标签，沿用游戏标准的物品状态（已装备、未解锁）。<b>中间：</b>最大的区域用于预览，桌布可分别预览普通与排位布局，检视模式会隐藏所有 UI。<b>右侧：</b>物品名称、稀有度和装备按钮，位置始终固定。")+
@@ -1639,39 +1693,39 @@ frag:(p,i,n)=>GCASE(p,n,{d:F_,cta:"官方网站",endH:"界外狂潮",tag:"案例
   gP("【企鹅卡】是一种特殊的变身碎片卡，玩家可以从第一人称射击切换为第三人称的企鹅形态。企鹅可以滑翔（空中长按空格）、蓄力跳跃和投掷雪球。玩家可以随时变回人形，但需要满足特定条件，例如必须站在地面上。")+
   gP("<b>挑战：</b>从第一人称突然切到第三人称，玩家得马上知道自己变成了什么、有哪些新招，还要看得清战场。")+
   gOpts(F_,[["peng-a","方案 A · 分置","生命值在左下、弹药在右下，和标准射击游戏一致。容易上手，但读取完整状态时视线移动更远。"],["peng-b","方案 B · 合并","生命值和雪球都放在左下。信息集中，但层层叠放更难读，画面也显得失衡。"]])+
-  gNote("<b>决策。</b>我们在方案 A 的基础上推进。这样要多看一眼屏幕另一侧，但玩家刚变身时，仍然能按原来的习惯找血条和弹药。")+
+  gNote("我们选了方案 A。虽然要分两处看状态，但刚变身时，玩家还能在熟悉的位置找到血条和弹药。")+
   gH3("终版：常驻信息与情境信息")+
-  gP("终版 HUD 把信息分成两层。<b>常驻信息</b>（生命值、雪球）固定在角落；<b>情境信息</b>只在需要时出现，出现在准星附近：只有企鹅在空中时，准星旁才会出现“长按空格滑翔”；空间不足无法变身时，会有清楚的文字说明原因。")+
+  gP("血条和雪球数量一直留在屏幕两角。操作提示则跟着角色状态变化。比如企鹅跳起来后，准星旁才出现「长按空格滑翔」。如果周围空间太小，提示会解释为什么暂时不能变身。")+
   gImg(F_,"peng-final","局内企鹅形态 HUD","企鹅形态：左下为头像与分段血条，右下为无限弹药的雪球。")+
   gGrid(F_,[["peng-space-p","空间不足，无法变回人形。"],["peng-space-h","人形态下，空间不足无法变身。"],["peng-hp","血条状态：受击变红，回血变绿。"],["peng-aim","下一颗雪球装填时，准星显示一圈进度。"]])],
- ["return","回流玩家","局内交互 · 4","先玩一局，再给奖励",
+ ["return","回归玩家","局内交互 · 4","先玩一局，再给奖励",
   gP("玩家隔了一阵回来，可能要先打几分钟才找回手感。我把活动入口和奖励留到第一局之后，登录时只请玩家先打一局。")+
   gLoop(["登录","邀请弹窗：先打一局","温暖局","发放奖励","结算后弹窗：奖励与活动"])+
   gP("符合回归条件的玩家登录后，会先看到「温暖局」邀请，其他活动弹窗暂时收起。打完发放奖励，再打开回归活动介绍。")+
   gOpts(F_,[["ret-1","登录邀请","「PLAY」是页面上最大的按钮，首局奖励只占一行。"],["ret-2","首局奖励","打完一局后集中展示回归奖励，点「ENTER EVENT」可以接着参加活动。"]])],
- ["toy","玩具节","运营活动 · 5","一周活动，一个面板",
-  gP("玩具节是为期一周、按天解锁的五个子活动。预热页需要展示每个子活动的标题、说明、任务和奖励；标出每个活动是未开始、进行中还是已结束；并在开放后跳转到对应模式。")+
-  gP("玩家打开活动页，应该马上知道今天能玩什么、明天开什么，以及任务和奖励去哪儿领。")+
-  gOpts(F_,[["toy-a","方案 A · 主题优先","导航、主视觉和按钮散布在整个屏幕。视线和点击在左、中、右之间跳跃，装饰性的电视占据中央，操作被挤到边缘。"],["toy-pre","方案 B · 合并导航（采用）","五个子活动收进底部的一条标签栏。页面从上到下阅读，装饰不再和内容争夺注意力。"]])+
+ ["toy","玩具节","运营活动 · 5","哪些活动今天能玩？",
+  gP("玩具节持续一周，五个子活动分批开放。同一个页面既要让玩家提前查看任务和奖励，也要在活动开放后引导他们进入对应模式。")+
+  gP("我用「今天能玩什么」和「下一项什么时候开」这两个问题来比较布局。")+
+  gOpts(F_,[["toy-a","方案 A · 主题优先","导航、主视觉和按钮散布在整个屏幕。玩家得在屏幕两侧来回找按钮，装饰性的电视占据中央，操作被挤到边缘。"],["toy-pre","方案 B · 合并导航（采用）","五个子活动收进底部的一条标签栏。页面从上到下阅读，装饰不再和内容争夺注意力。"]])+
   gTabs(F_,[["预热期","toy-pre","预热期：“X 天后开始”提示开放时间；任务置灰，跳转按钮隐藏。"],["进行中","toy-live","进行中：计时切换为“X 天后结束”提醒活动还剩多久；任务激活，按钮可直接跳转到模式。"]])],
  ["sticker","贴纸聚变","运营活动 · 6","让更多玩家试一次贴纸聚变",
   gP("贴纸聚变一直在游戏里，但入口藏得深。这次活动把买贴纸和聚变放到一起，让没试过的玩家走完一遍，也让攒了金币的玩家有地方花。")+
-  gUL(["<b>每天 10 次免费聚变</b>，让玩家先免费试一次。","<b>半价 10 连贴纸包</b>，限购 10 次，保证玩家有材料可以聚变。"])+
+  gUL(["<b>每天 10 次免费聚变</b>，已有贴纸就能直接尝试。","<b>半价 10 连贴纸包</b>，限购 10 次，缺少贴纸时可以在这里补充。"])+
   gOpts(F_,[["stk-a","方案 A","撕纸效果把购买和聚变分成上下两半，两个关键操作相距很远。"],["stk-b","方案 B","整齐的纸片面板让购买和聚变左右并列。更整洁，但两个操作仍显得割裂。"],["stk-c","方案 C（采用）","购买和聚变从左到右紧挨着。从左往右就能看懂：先买卡包，再用里面的贴纸聚变。"]],3)+
-  gNote("<b>决策。</b>采用方案 C。把相关操作放在一起，并以每日免费聚变为界面中心，让玩家从购买到聚变的路径最短。剩余免费次数也会显示在所有与贴纸聚变相关的界面上。")+
+  gNote("我们采用了方案 C。玩家买完贴纸包就能在旁边试用免费聚变。进入聚变界面后，剩余的免费次数仍然可见。")+
   gGrid(F_,[["stk-final-1","上线的活动页。"],["stk-final-2","活动跳转进入的贴纸聚变界面。"]])],
  ["collab","小狗蛇联动","运营活动 · 7","联动活动的免费和付费路径",
   gP("小狗蛇的联动活动持续几周。玩家可以每周做任务、转转盘攒积分，也可以买礼包或做收集任务来加快进度。我要把这几件事安排在同一个页面上。")+
   gLoop(["周常任务","转盘次数","随机积分","联动奖励"])+
   gOpts(F_,[["dog-1","方案 1","转盘居中，付费任务在左，周常任务在右。免费路径从右往左，违背阅读习惯；转盘也把两条路径完全隔开。"],["dog-2","方案 2","转盘在左，所有任务在右。转盘和驱动它的任务相距太远。"],["dog-3","方案 3","转盘在右，周常任务居中。更流畅，但作为起点的周常任务被挤在中间。"]],3)+
   gImg(F_,"dog-final","联动活动终版界面","终版从左侧周常任务开始，经中间转盘和下方奖励进度，再到右侧礼包与收集任务。")+
-  gUL(["<b>周常任务</b>是每周的起点，用来获得转盘次数。","<b>转盘</b>把任务进度转化为随机积分，让活动中段的几周依然有趣。","<b>奖励进度条</b>可翻页查看，长期目标始终可见。","<b>付费礼包与收集任务</b>为付费和收集型玩家提供一条独立、更快的路径，与免费路径并行。"])]
+  gUL(["<b>周常任务</b>是每周的起点，用来获得转盘次数。","<b>转盘</b>每次抽取都会给出随机积分。","<b>奖励进度条</b>可翻页查看，长期目标始终可见。","<b>付费礼包与收集任务</b>放在右侧，想加快进度的玩家可以在这里查看。"])]
  ]})
 };
 
 const B_="feather";
 CASES.feather=(p,i,n)=>GCASE(p,n,{d:B_,cta:"Open on Steam",endH:"Feather Land on Steam",tag:"Case study · UX design",
- sub:"I designed the navigation and key panels for a desktop game that stays open while players work or study.",
+ sub:"Eight icons stayed on screen even when players just wanted to watch the birds. I grouped them into four wooden signs on a branch that folds away.",
  meta:[["Role","UX designer, revised part of the UI"],["Studio","Peep Nest"],["Platform","PC · Steam"],["Tools","Figma"],["Status","Released July 2026"]],
  secs:[
  ["context","Context","Context","A game that stays on the desktop",
@@ -1712,45 +1766,45 @@ CASES.feather=(p,i,n)=>GCASE(p,n,{d:B_,cta:"Open on Steam",endH:"Feather Land on
   gP("The Steam release kept the clustered signs, the three-tab shop and all three timer modes. The team completed the final art and polish.")+
   gGrid(B_,[["ss5","Focus timer with Timer, Stopwatch and Pomodoro modes."],["ss10","The shop: Eggs, Decor and Tools."],["ss3","The collection as a field guide."],["ss1","The map as an unrolled scroll."],["ss7","To-do list and music player at night."],["ss12","Running on the desktop."]])]
  ]});
-CASES_ZH.feather=(p,i,n)=>GCASE(p,n,{d:B_,cta:"在 Steam 上打开",endH:"在 Steam 上看鸟语森林",tag:"案例 · UX 设计",
- sub:"《鸟语森林》会在玩家工作或学习时挂在桌面上。我负责 UX，要让计时器、商店和图鉴随手可用，平时又不会盖住森林。",
- meta:[["角色","UX 设计，修改了部分 UI"],["工作室","Peep Nest"],["平台","PC · Steam"],["工具","Figma"],["状态","2026 年 7 月发售"]],
+CASES_ZH.feather=(p,i,n)=>GCASE(p,n,{d:B_,cta:"在 Steam 上打开",endH:"《鸟语森林》",tag:"案例 · UX 设计",
+ sub:"玩家可能一下午都开着游戏，却只在休息时看上几眼。我把散在森林四周的八个按钮合并成四块小木牌，挂在一根可以收起的树枝上。",
+ meta:[["角色","交互设计、部分界面调整"],["工作室","Peep Nest"],["平台","PC · Steam"],["工具","Figma"],["状态","2026 年 7 月发售"]],
  secs:[
- ["context","项目背景","项目背景","工作时，桌面上有一片森林",
+ ["context","项目背景","项目背景","游戏开着的时候，玩家往往在忙别的",
   gP("玩家学习或工作时，可以把《鸟语森林》开在桌面上，用番茄钟计时、记待办。专注时间会换成金币，可以用来孵蛋、收集小鸟或装饰森林。")+
-  gP("我负责 UX，也改了一部分 UI。玩家可能把游戏开上几个小时，只在工作间隙看一眼。我希望这时候他们先看到小鸟和森林，想计时或买东西时也能找到入口。")+
+  gP("我负责导航、计时器、商店和小鸟信息卡的交互，也调整了部分界面。这里最难取舍的是菜单的位置。玩家想计时时得找得到它，专心工作时又希望它尽量少占地方。")+
   gImg(B_,"ss6","雪谷中停着一只小鸟的鸟语森林场景","一只小鸟停在雪谷里，这是游戏平时挂在桌面上的样子。")],
  ["problem","问题定义","问题定义","原版有八个独立入口",
   gP("原版给闹钟、商店、图鉴、地图、天气、设置、音乐和记事本各放了一个图标。入口散在场景四周，即使玩家只想看鸟，画面上也一直留着八个按钮。")+
   gCards([["视觉噪音","散落在四周的图标，和玩家想看的场景争夺注意力。"],["缺少分组","商店和图鉴这类相关功能被放在不同位置，玩家需要记住每个入口在哪。"]])+
-  gNote("<b>目标。</b>让森林多留一点空出来，同时保证常用功能点一两下就能打开。")],
+  gNote("我给自己定了一个目标：平时尽量少遮挡森林，常用功能点一两下就能打开。")],
  ["options","两个方向","方案探索","把入口藏进森林，还是集中到一角？",
-  gH3("方案 1 · 全面“场景化”UI")+
-  gP("把闹钟、商店、图鉴和地图的图标，换成森林里本来就会有的物件。树上的咕咕钟负责报时，计时结束时弹出小鸟提示动画；小鸟商人以随机刷新的形式出现，类似游走商贩，摊位样式随季节变化；图鉴变成地上的笔记本或背包；地图变成卷轴、木牌或指南针。")+
+  gH3("方案一：把按钮变成森林里的物件")+
+  gP("我试着把计时器做成树上的咕咕钟，让小鸟商人带着摊位来访。图鉴可以是地上的笔记本，地图可以是一张卷轴。这样一来，几个常驻图标就能从画面里拿掉。")+
   gGrid(B_,[["opt1-items","闹钟、商店、图鉴、地图对应的场景物件。"],["opt1-layout","标注版布局：剩余 UI 集中在右上角。"]])+
-  gUL(["<b>优点：</b>入口看起来就是森林里的一部分，常驻图标也会少一些。","<b>缺点：</b>物件比图标更难被找到，新手阶段需要额外的引导和教学。"])+
-  gH3("方案 2 · 功能整合 + UI 最小化")+
+  gP("问题是，第一次来的玩家怎么知道地上的书可以点？如果商人还没出现，想买东西的人还得等。")+
+  gH3("方案二：把八个入口合并成四组")+
   gP("把相关功能两两合并，点标签切换。四个入口集中放在画面一角，可以一键收起或展开。")+
-  gUL(["<b>图鉴 + 商店。</b>同属“鸟类互动”，都是收集与获取系统的核心，合并为一个入口，用标签页切换。","<b>番茄钟 + 记事本。</b>都面向用户的行为管理（定时提醒 + 待办记录），合并为“效率工具”。","<b>地图 + 天气。</b>都与场景切换、探索路线相关，合并为“环境系统”。","<b>设置 + 音乐。</b>常规通用功能，统一收纳进一个齿轮图标。"])+
+  gUL(["图鉴和商店放在一起，方便对照已有的小鸟挑选鸟蛋。","番茄钟和记事本放在一起，写完待办就可以开始计时。","地图和天气都用来调整森林场景。","音乐和其他设置共用一个齿轮图标。"])+
   gGrid(B_,[["opt2-items","合并后的四个模块，各有自己的面板。"],["opt2-layout","示例排版：所有入口集中在一处。"]])+
-  gUL(["<b>优点：</b>实现起来更快，熟悉常规菜单的玩家也更容易找到入口。","<b>缺点：</b>一排常规按钮放在森林里，仍然有点突兀。"])+
-  gNote("<b>第三个想法，暂缓。</b>我也想过让玩家像整理桌面一样拖动图标。游戏内图标容易和系统快捷方式混淆，所以先搁置了。")],
- ["layout","入口布局","布局","收进一个角落，挂在树枝上",
-  gP("最后我把四个入口做成小木牌，集中挂在画面右侧的树枝上。树枝能整个收起，想安静看鸟时就把它藏起来。金币余额单独放在右上角。")+
+  gP("四组功能都有固定的位置，也容易实现。但一排普通图标和森林的画风不太搭。")+
+  gNote("我还试着画过可以自由拖动的图标。考虑到玩家容易把它们当成电脑桌面上的快捷方式，我没有继续这个方案。")],
+ ["layout","入口布局","布局","保留固定位置，把菜单挂到树枝上",
+  gP("场景里的物件很自然，却不容易找。固定菜单好找，又像是浮在森林上面。最后我把四组功能做成木牌，挂在画面右侧的树枝上。整根树枝可以收起，只留下右上角的金币余额。")+
   gTabs(B_,[["场景物件","layout-v1","早期布局：咕咕钟、地上的地图和背包都在场景里。"],["树枝 A","design-1","木牌集中挂在右侧的一根树枝上。"],["树枝 B","design-2","同一根树枝，图鉴变成地上的一本书。"],["终版","final-scene","木牌在右侧竖向排列，金币余额在右上角。"]])],
- ["hatch","孵化","关键时刻","孵出来的小鸟，从气泡里亮相",
+ ["hatch","孵化","关键时刻","孵化动画只占一个小气泡",
   gP("孵蛋时，玩家可能还在做手上的事。我让动画在场景上方的小气泡里播放，只显示孵出了哪只鸟、叫什么、有多稀有。")+
   gGrid(B_,[["hatch-1","鸟蛋出现在气泡中。"],["hatch-3","蛋壳碎开。"],["hatch-2","小鸟出现，附名字与稀有度。"]],3)],
- ["shop","商店","面板","一个商店，三个标签页",
-  gP("所有可以购买的东西都在一个面板里，分为三个标签页：鸟蛋、装饰和道具。每个物品都使用同一种卡片：图片、名称、简短描述和价格。鸟蛋按稀有度选择；道具包括喂鸟的食物和自定义鼠标指针，已装备的物品会被标出。")+
+ ["shop","商店","面板","用同一套卡片展示不同商品",
+  gP("鸟蛋、装饰和道具分成三个标签页，商品图、名称、说明和价格在卡片上的位置保持一致。选鸟蛋时可以比较稀有度，挑鼠标指针时则能看到当前正在用哪一款。")+
   gTabs(B_,[["鸟蛋","shop-eggs","按稀有度选择鸟蛋。"],["装饰","shop-decor","装饰卡片：图片、名称、描述、价格。"],["道具","shop-tools","食物与鼠标指针，标出已装备项。"]])],
  ["timer","专注计时","面板","三种计时方式",
-  gP("同一个面板里可以用倒计时、秒表或番茄钟，点上方图标就能切换。我把数字做得最大，玩家坐远一点也能看清还剩多久。")+
+  gP("倒计时、秒表和番茄钟共用一个面板。切换模式时，开始按钮留在原位，时间始终用最大的字号显示，方便玩家从工作窗口移开视线时扫一眼。")+
   gTabs(B_,[["计时","timer-clock","计时：设定时长，倒计时。"],["秒表","timer-count","秒表：从零开始正计时。"],["番茄钟","timer-pomo","番茄钟：专注时长、休息时长和轮数。"]])],
- ["bird","小鸟卡片","面板","一只小鸟值多少",
-  gP("点一下小鸟，旁边就会展开卡片。名字、稀有度、每分钟收入和售价都在这张卡上，看完就能继续留在森林里。")+
+ ["bird","小鸟卡片","面板","点一下小鸟，查看稀有度和收益",
+  gP("点一下小鸟，旁边就会展开卡片。名字、稀有度、每分钟收入和售价都在这张卡上，不用再打开图鉴查找。")+
   gImg(B_,"bird-card","玄凤鹦鹉的小鸟卡片","小鸟卡片：名字、稀有度、每分钟收益、售价。")],
- ["shipped","上线成果","上线成果","Steam 正式版",
+ ["shipped","正式版","Steam 正式版","哪些设计保留到了上线？",
   gP("以下画面来自 Steam 正式版，最终美术与打磨由团队完成。集中的入口木牌、三个标签页的商店和三种计时模式都保留到了上线版本。")+
   gGrid(B_,[["ss5","专注计时：计时、秒表、番茄钟三种模式。"],["ss10","商店：鸟蛋、装饰、道具。"],["ss3","图鉴是一本观鸟手册。"],["ss1","地图是一张展开的卷轴。"],["ss7","夜晚的待办清单与音乐播放器。"],["ss12","在桌面上运行。"]])]
  ]});
@@ -1761,7 +1815,7 @@ const gAnims=(d,items,cols=4,x="")=>`<div class="g${cols} gg rv fit anim ${x}">$
 const gTank=cap=>`<figure class="tankf rv"><iframe class="tank" src="tank/${ZH?"?lang=zh":""}" title="${tr("Interactive riso aquarium","可互动的 Riso 鱼缸")}" loading="lazy"></iframe><figcaption>${cap}</figcaption></figure>`;
 addEventListener("message",e=>{const h=e.data&&e.data.tankH;if(h)document.querySelectorAll("iframe.tank").forEach(f=>{if(f.contentWindow===e.source)f.style.height=h+"px"})});
 CASES.party=(p,i,n)=>GCASE(p,n,{d:PT_,cta:"View on Steam",endH:"And Then We Go Party At The Shore",tag:"Case study · Game design · UI/UX",
- sub:"Win a round of rock-paper-scissors to borrow another character’s head. Who you become determines what you can ask and which clues you can find.",
+ sub:"In our capstone game, winning at rock-paper-scissors lets you borrow a character’s head. I worked on the dialogue choices that show which clues a new identity unlocks.",
  meta:[["Role","Game design, UI/UX, narrative and visual design"],["Team","Capstone team"],["Engine and tools","Unity 6, Yarn Spinner"],["Platform","PC · Steam"],["Genre","First-person adventure"]],
  secs:[
  ["context","Overview","Overview","A game about borrowing identities",
@@ -1805,18 +1859,18 @@ CASES.party=(p,i,n)=>GCASE(p,n,{d:PT_,cta:"View on Steam",endH:"And Then We Go P
   gClips(PT_,[["clip-1", "Through the theater doors into Nomanland."], ["clip-4", "A mirror on the set."], ["clip-5", "Crossing the felt meadow."]])]
  ]});
 CASES.feelo=(p,i,n)=>GCASE(p,n,{d:FG_,cta:"",endH:"",tag:"Case study · Product design · Accessibility",
- sub:"A camera prototype that lets blind and low-vision users explore a photo as a tactile print and an audio description.",
- meta:[["Type","Individual project"],["Timeline","Aug – Oct 2025"],["Focus","Accessibility design"],["Methods","Physical prototyping, user testing"],["Tech","ESP32, SAM, LLM, ElevenLabs"]],
+ sub:"I explored how blind and low-vision photographers could review a shot on the spot. The camera concept pairs a raised outline of the subject with a spoken description of the scene.",
+ meta:[["Type","Individual project"],["Timeline","Aug – Oct 2025"],["Focus","Accessibility design"],["Methods","Physical prototyping and tactile print studies"],["Tech","ESP32, SAM, LLM, ElevenLabs"]],
  secs:[
  ["context","Background","Background","Knowing what you just photographed",
   gP("Taking a picture and checking what it captured are separate tasks. For a blind or low-vision photographer, framing a shot or reviewing it can mean asking someone else to describe it. I wanted to explore what a camera could return directly to the person taking the picture.")+
-  gCards([["Isolation","Blind and low-vision people are often the subject of a photo but rarely the one taking it. They cannot look back at a moment they captured, or share it right away."],["Disconnection","Assistive tools such as AI image descriptions give information about a picture, but not the feeling of holding one."]])+
+  gCards([["Locate the subject","Trace the raised outline to check its shape and position in the frame."],["Hear the context","Listen for details such as color and background that an outline leaves out."]])+
   gGrid(FG_,[["mb-map","Tactile map"],["mb-relief","Relief model"],["mb-braille","Braille over a portrait"]],3,"fit cv")],
  ["research","Research","Research","Camera precedents and a design persona",
   gP("I reviewed Touch Sight, 2C3D and Blind Camera. They offered ways to hear or feel aspects of an image. That review led me to explore pairing a print that users can keep with a spoken description of the same scene.")+
   gShelf(FG_,[["Touch Sight · Chueh Lee","ts",1217],["2C3D · Diego Trujillo Pisanty","c3d",731],["Blind Camera · Oren Geva","bc",1245]],"Touch Sight shows the photo on a flexible embossed display. 2C3D turns it into a pin array. Blind Camera generates images from sound.")+
-  gCards([["The Independent Documenter","Uses the camera to check surroundings and log daily life."],["The Memory Keeper","Wants to hold on to personal milestones as physical objects."],["The Haptic Explorer","Likes new gadgets and reading the world through touch."]])+
-  gNote("Persona: Leo, 21, a student with total blindness. “Posting a photo I haven’t ‘seen’ feels like I’m lying to my followers. I want to feel the memory before I share it.”")+
+  gCards([["Daily use","Check what the camera captured on the spot."],["Keepsakes","Keep a physical record of a milestone."],["Composition","Trace the subject’s outline and position in the frame."]])+
+  gNote("Design persona (illustrative): Leo is a 21-year-old blind student who wants to check where the subject falls in a photo before sharing it.")+
   gNote("In the Leo scenario, he relies on a friend to frame or check a shot. By the time he gets a description, the moment he wanted to share may have passed.")],
  ["concept","Concept","Concept","An instant print you can read by touch",
   gP("The prototype takes its cue from instant cameras. After taking the photo, the user can handle the print and listen to a description while still at the scene.")+
@@ -1824,17 +1878,17 @@ CASES.feelo=(p,i,n)=>GCASE(p,n,{d:FG_,cta:"",endH:"",tag:"Case study · Product 
   gGrid(FG_,[["j1","1. Take the photo with tactile and audio cues."],["j2","2. A tactile card prints out."],["j3","3. Trace the raised lines and read the Braille."],["j4","4. Build a picture of the scene in your mind."]],4)],
  ["tech","How it works","System design","From photo to touch and sound",
   gP("Directly tracing every edge in the photograph produces too many lines for a small tactile card. I used Meta’s Segment Anything Model (SAM) to separate the subject from the background and turn its outline into a simpler relief.")+
-  gGrid(FG_,[["memhand","Without sight, the brain shifts from eye-hand to memory-hand coordination."],["edges","A: the photo. B: direct edge mapping. C: semantic simplification."]],2,"fit")+
+  gGrid(FG_,[["memhand","A diagram of hand movement and spatial memory during tactile exploration."],["edges","A: the photo. B: direct edge mapping. C: semantic simplification."]],2,"fit")+
   gGrid(FG_,[["raw","Raw capture from the ESP32 camera."],["sam","SAM separates the buildings and the sky."],["tprint","The segmented image, mapped for printing."]],3,"fit")+
   gGrid(FG_,[["esp32","ESP32-CAM module."],["rig","Test rig: the ESP32 sends each shot to the laptop."]],2,"fit cv")+
   gP("The shutter sends the image for segmentation. A language model writes a scene description, such as “a picture of buildings under a bright blue sky with white clouds”, and ElevenLabs reads it aloud.")],
  ["ideation","Form studies","Form studies","Modular and integrated camera designs",
   gP("I drew one concept with a camera and printer that dock magnetically and can be used separately. The second puts both components in a single body. I developed the final concept from the integrated design.")+
   gGrid(FG_,[["sk-a","Concept A: camera and printer dock magnetically."],["sk-b","Concept B: one integrated body."]],2,"fit")],
- ["testing","Testing","Testing","Prototype testing",
+ ["testing","Print samples","Tactile prototype","Comparing two print layouts",
   gP("I made two early print samples, one with a Braille dot grid across the landscape and one with raised contours derived from the subject.")+
   gGrid(FG_,[["print-land","A landscape print from the prototype."],["print-braille","Braille dots following the subject on instant film."]],2,"fit")+
-  gNote("One observation from testing: readable Braille gave users a way to tell which side of the card was facing up. On a reversed card the Braille can’t be read.")],
+  gNote("The dot pattern reverses when the card is turned over. That difference could help a reader identify the front of the print.")],
  ["final","Final design","Final design","Feelograph",
   gCut(FG_,"hero","Feelograph camera render","")+
   gImg(FG_,"hold","Hands holding the camera","Capture and processing buttons sit under the thumbs. Braille guidance and the print slot are placed to be found by touch.")+
@@ -1842,8 +1896,8 @@ CASES.feelo=(p,i,n)=>GCASE(p,n,{d:FG_,cta:"",endH:"",tag:"Case study · Product 
   gCut(FG_,"out","A tactile card coming out of the print slot","The card comes out of the slot at the bottom.")]
  ]});
 CASES.moss=(p,i,n)=>GCASE(p,n,{d:MS_,cta:"",endH:"",tag:"Case study · Product design · Ecology",
- sub:"Bark-textured panels that clip onto temporary construction fencing, so pipevine swallowtail caterpillars can pupate on a surface that moves with the fence.",
- meta:[["Role","Designer"],["Team","4 designers, work shared across the project"],["Date","Fall 2026"],["Site","Strawberry Creek, UC Berkeley"],["Methods","Desk and field research, interviews, systems mapping, material prototyping"]],
+ sub:"Butterfly chrysalises can stay on a construction fence for months. Our team prototyped a textured panel that volunteers could remove before the fence comes down.",
+ meta:[["Team","Four designers sharing the work"],["Date","Fall 2026"],["Site","Strawberry Creek, UC Berkeley"],["Methods","Desk and field research, interviews, systems mapping, material prototyping"]],
  secs:[
  ["context","Background","Background","Chrysalises on a construction site",
   gP("Strawberry Creek on the UC Berkeley campus is home to a population of pipevine swallowtails, which depend on the California pipevine to reproduce. Campus construction has disrupted their habitat, and chrysalises attached to trees, fences and other structures are at risk.")+
@@ -1857,9 +1911,9 @@ CASES.moss=(p,i,n)=>GCASE(p,n,{d:MS_,cta:"",endH:"",tag:"Case study · Product d
   gImg(MS_,"lifecycle","Ecosystem map of the pipevine swallowtail","Our first ecosystem map: the life cycle, the plants it depends on and the people whose work touches it.")],
  ["define","Define","Problem framing","Protect the pupa without moving the work",
   gNote("Design goal: minimize human-caused risks without interfering with the butterflies’ natural pupation, overwintering and emergence.")+
-  gCards([["Plan ahead","How might we coordinate with construction plans to put suitable pupation habitat in place early, so butterflies avoid construction zones while work continues as planned?"],["Spot them","How might we help construction workers identify pupation sites, so accidental damage to chrysalises is minimized?"],["Fit the workflow","How might we build chrysalis protection into construction workflows, so action is taken in time when fencing is relocated or temporary structures are removed?"]])],
- ["concept","Concept","Concept","Three directions, one surface",
-  gCards([["Modular pupation surface","Attaches to construction fences or scaffolding, provides a safe surface for pupation and can be relocated without disturbing attached chrysalises."],["Chrysalis detection tool","Scans surfaces before construction work to find camouflaged chrysalises and reduce accidental damage."],["Visual tagging system","Marks protected areas so anyone can recognise them and know what precautions to take."]])+
+  gCards([["Installation","Could crews add a surface for caterpillars when they put up the fence?"],["During construction","How could workers spot a camouflaged chrysalis?"],["Before removal","Who could check the fence and move an occupied panel?"]])],
+ ["concept","Concept","Concept","Why we chose a removable panel",
+  gCards([["Modular pupation surface","A panel that could be detached from fencing or scaffolding with the chrysalis still attached."],["Chrysalis detection tool","Scans surfaces before construction work to find camouflaged chrysalises and reduce accidental damage."],["Visual tagging system","Marks protected areas so anyone can recognise them and know what precautions to take."]])+
   gP("We developed the modular surface. Caterpillars already pupate on artificial structures such as construction fencing. Chrysalises can stay attached for months, so they are vulnerable when those structures move. And our interviews suggested more could have been saved if protection had started earlier.")+
   gImg(MS_,"journey","How the pupation surface fits into campus work","How we imagine it working on campus: crews mount the tiles when they put up a fence and notify volunteers before moving it, and volunteers check the tiles and can move a tile with the chrysalis still attached.")+
   gImg(MS_,"proto","Early concept: textured panels hung on a temporary fence","Early concept: textured panels that hang from a temporary fence.")],
@@ -1872,11 +1926,11 @@ CASES.moss=(p,i,n)=>GCASE(p,n,{d:MS_,cta:"",endH:"",tag:"Case study · Product d
   gCards([["Fence mesh","The existing chain-link construction fence. Nothing on it needs to change."],["Clip plate and bolt","Clamps onto the mesh from both sides and holds the backing board."],["Backing board","A wooden board that carries the tiles and can be detached as one piece."],["Bark tile","Hand-made from casein binder and wood powder, pressed into a bark-texture mold."]])+
   gGrid(MS_,[["d-clip","Clip plate on the mesh."],["d-corner","Corner fixing at the fence post."],["d-board","Backing board bolted to the plates."],["d-back","Tile back with central fixing."],["d-edge","Tile top edge."],["d-base","Fence base, unchanged."]],3,"fit")+
   gGrid(MS_,[["m1","1. Clip plates go onto the existing fence mesh."],["m2","2. The backing board bolts onto the plates and the bark tiles attach to its front."],["m3","3. The panels form a continuous bark-like surface and unclip as a whole when the fence moves."]],3,"fit")],
- ["final","Outcome","Final prototype","Bark back on the fence",
+ ["final","Outcome","Final prototype","Prototype tiles and installation render",
   gGrid(MS_,[["tiles","Baked bark tiles: casein binder and wood powder."],["render","Rendering: a panel installed on the construction fence."]],2,"fit cv")]
  ]});
 CASES.riso=(p,i,n)=>GCASE(p,n,{d:RS_,cta:"Open the live site",endH:"Print your own aquarium",tag:"Case study · Creative coding",
- sub:"I built a web print shop where you can describe an aquarium, adjust the design and export a Risograph-style print.",
+ sub:"I built a browser-based print shop where you describe an aquarium in a chat, then adjust its shape and inks directly on the animated proof.",
  meta:[["Role","Solo: design and code"],["Built with","three.js, Vercel"],["Model","Claude Haiku 5.5 via OpenRouter"],["Date","Nov 2026"],["Links","<a href=\"https://github.com/XinyueRen77/riso-aquarium\" target=\"_blank\" rel=\"noopener\">GitHub ↗</a>"]],
  secs:[
  ["context","Overview","Overview","An aquarium print shop in the browser",
@@ -1895,24 +1949,24 @@ CASES.riso=(p,i,n)=>GCASE(p,n,{d:RS_,cta:"Open the live site",endH:"Print your o
   gCards([["Response time","The first models sometimes stalled or took over 90 seconds. After switching to Claude Haiku 5.5 via OpenRouter, responses in these tests took 2–7 seconds."],["Tank changes","The fishbowl request exposed a problem with editing an existing proof. Direct controls made the change immediate, and a new chat rule clarified how to handle the same request in conversation."],["Dots in empty areas","The renderer was placing halftone dots in areas with almost no ink. I set coverage under 3% to print no dots."]])]
  ]});
 CASES_ZH.party=(p,i,n)=>GCASE(p,n,{d:PT_,cta:"查看 Steam 商店页",endH:"《海边终幕旅行》",tag:"案例 · 游戏设计与 UI/UX",
- sub:"一座手工搭建的剧场，四幕有点荒诞的故事。猜拳赢了就能换头，借别人的身份去打听线索。",
- meta:[["我的工作","游戏设计、UI/UX、叙事、视觉设计"],["团队","毕业项目团队 · Margo"],["引擎与工具","Unity 6、Yarn Spinner"],["平台","PC · Steam（即将推出）"],["类型","第一人称叙事冒险"]],
+ sub:"在这款毕业作品里，玩家靠猜拳借来别人的头。同一个角色，面对不同的你，愿意说的话也会变。我们在对话选项里标出了换头后才能问的问题。",
+ meta:[["我的工作","游戏设计、UI/UX、叙事、视觉设计"],["团队","毕业设计团队"],["引擎与工具","Unity 6、Yarn Spinner"],["平台","PC · Steam（即将推出）"],["类型","第一人称叙事冒险"]],
  secs:[
  ["context","项目背景","项目背景","头不见了，只好借别人的用",
   gP("《海边终幕旅行》是一款第一人称冒险游戏。故事从藏在森林里的流动剧场 Nomanland 开始。主角 O 在猜拳时输给吹笛人，被夺走了头和身份。为了找回它们，O 要借用其他角色的身份，走过森林、城堡、马戏团和餐馆四幕。")+
-  gP("这是我们的毕业项目，已经有了 Steam 商店页。我在团队里做游戏设计、UI/UX、叙事和视觉设计。")+
+  gP("我参与了玩法、交互、叙事和视觉设计。我在设计对话和解谜界面时，最关心的是玩家怎么发现换头带来的变化。")+
   gImg(PT_,"ss2","第一幕森林里的南瓜屋","第一幕的森林是用毛毡和布料一针一线缝出来的。")],
- ["loop","换头与解谜","游戏设计","换了头，才问得到新的线索",
-  gP("每一幕约 15–20 分钟，从探索舞台开始。玩家遇到不同角色，猜拳换头，再用新的身份打开原本听不到的对话，最后拿着线索去回答斯芬克斯的谜题。")+
-  gPh([["逛舞台","在场景里走走，认识这一幕的角色。"],["换身份","找人猜拳。赢了，就能戴上对方的头。"],["找线索","同一个人会对不同身份的你说不同的话。"],["解谜","斯芬克斯问的总是 O 忘掉的一处长相。"]])+
-  gP("有些角色只肯和特定身份的人猜拳。到后面几幕，玩家要连续换几次头，比如先扮成 D 再去找 A。只有问到对应线索，谜题里才会出现那个答案。")+
+ ["loop","换头与解谜","游戏设计","谁愿意和现在的你说话？",
+  gP("每一幕约 15–20 分钟。玩家探索舞台，找角色猜拳，赢了就能换上对方的头。再去找刚才聊过的人，可能就会听到新的线索。")+
+  gPh([["逛舞台","在场景里走走，认识这一幕的角色。"],["换身份","找人猜拳。赢了，就能戴上对方的头。"],["找线索","同一个人会对不同身份的你说不同的话。"],["解谜","回答斯芬克斯的问题，找回 O 对自己长相的记忆。"]])+
+  gP("有些角色只肯和特定的人猜拳。玩家有时要先赢过一个角色，戴上对方的头，才能向下一个角色发起挑战。找到的线索决定了幕末有哪些答案可选。")+
   gImg(PT_,"ss5","第二幕城堡的彩虹大门","第二幕的城堡舞台。")+
   gImg(PT_,"sketch","第一幕的早期布局草图：从入口（MC）出发，经过 Guildenstar、狐狸、兔子、玫瑰和小鸟，走到南瓜屋和斯芬克斯面前。","第一幕的早期布局草图：从入口（MC）出发，经过 Guildenstar、狐狸、兔子、玫瑰和小鸟，走到南瓜屋和斯芬克斯面前。")+
   gClips(PT_,[["clip-2", "和角色对话。"], ["clip-3", "向角色发起猜拳挑战。"], ["clip-6", "Guildenstar 送出一枚幸运币。"]])],
- ["dialogue","对话选项","UI/UX","让玩家看到换身份后多了什么",
+ ["dialogue","对话选项","UI/UX","换头之后，哪句话是新线索？",
   gP("玩家会花很多时间和角色说话。对话界面需要让人知道现在能说什么、换头后新解锁了哪一句，以及什么时候可以邀请对方猜拳。")+
   gTabs(PT_,[["第一版","opt-v1","选项排成网格，放在气泡下方，旁边配玩家头像。"],["第二版","opt-play","选项改成角色旁的单列，加上 PLAY 和 NEW 标记。"],["第三版","opt-final","用毛毡做按钮，给当前选项加一个指针。"]])+
-  gUL(["选项在角色旁竖着排，眼睛顺着往下看就能读完，角色也不会被挡住。","刚解锁的台词旁加 NEW，以便玩家发现换身份之后的变化。","猜拳入口用 PLAY 单独标出来，让玩家清楚自己是在发起挑战。"])+
+  gUL(["把选项竖排在角色旁边，给人物表情留出空间。","刚解锁的台词旁加 NEW，以便玩家发现换身份之后的变化。","猜拳入口用 PLAY 单独标出来，让玩家清楚自己是在发起挑战。"])+
   gImg(PT_,"ss6","在餐馆与 Lady Velvet 对话","实机里的气泡、玩家头像和台词，以及当前身份的名牌。")],
  ["rps","猜拳","UI/UX","用黏土手势做猜拳按钮",
   gP("猜拳一轮定胜负。三个黏土手势排在画面下方，选中的手势会放大，并加一圈描边，让玩家在确认前看清自己出了什么。")+
@@ -1922,7 +1976,7 @@ CASES_ZH.party=(p,i,n)=>GCASE(p,n,{d:PT_,cta:"查看 Steam 商店页",endH:"《�
  ["riddle","斯芬克斯的谜题","UI/UX","用见过的人物头像作答",
   gP("每一幕的最后，斯芬克斯都会出一道题。玩家从见过的人物头像里选答案。只有找到对应的线索，头像才会出现在选项里。")+
   gGrid(PT_,[["rps-sel","斯芬克斯出题。"],["riddle","鼠标移到头像上，可以看到选项说明。"]])],
- ["handmade","手作","视觉设计","手工做出来的角色",
+ ["handmade","手作","视觉设计","毛毡角色和黏土道具",
   gP("角色用毛毡、布料、纽扣和纸拼贴而成，每个角色都有几帧手绘的循环动画；道具用黏土捏好后拍摄。")+
   gAnims(PT_,[["fox", "狐狸"], ["bunny", "兔子"], ["birdie", "小鸟"], ["tbird", "话痨鸟"], ["star", "Guildenstar"], ["rose", "玫瑰"], ["pumpkin", "Pumpkinmire"], ["walk", "戴着狐狸头的 O"]],4)+
   gShelf(PT_,[["南瓜", "pumpkin", 379], ["卷心菜", "cabbage", 420], ["胡萝卜", "carrot", 267], ["瓢虫", "ladybug", 310]],"")+
@@ -1940,36 +1994,36 @@ CASES_ZH.party=(p,i,n)=>GCASE(p,n,{d:PT_,cta:"查看 Steam 商店页",endH:"《�
  ]});
 
 CASES_ZH.feelo=(p,i,n)=>GCASE(p,n,{d:FG_,cta:"",endH:"",tag:"案例 · 无障碍产品设计",
- sub:"一台为盲人和低视力用户设计的相机。按下快门，就能拿到一张可触摸的照片，也能听到画面描述。",
- meta:[["类型","个人项目"],["时间","2025 年 8–10 月"],["方向","无障碍设计"],["方法","实体原型、用户测试"],["技术","ESP32、SAM、大语言模型、ElevenLabs"]],
+ sub:"拍完照，怎样立即知道画面里有什么？我为盲人和低视力摄影者设计了一款相机原型，用凸起的线条呈现主体轮廓，用语音补充场景细节。",
+ meta:[["类型","个人项目"],["时间","2025 年 8–10 月"],["方向","无障碍设计"],["方法","硬件原型、触觉图卡打样"],["技术","ESP32、SAM、大语言模型、ElevenLabs"]],
  secs:[
- ["context","项目背景","项目背景","拍完照片，怎么知道自己拍到了什么？",
-  gP("我们常用照片记录和分享日常。对盲人和低视力用户来说，拍下来只是第一步。想知道自己拍到了什么，往往还得请别人描述。")+
-  gCards([["孤立","视障用户常常是被拍的人，很少是拍照的人。拍下的瞬间，他们没法回看，也没法马上分享。"],["隔阂","AI 图像描述这类辅助工具给的是信息，给不了手里拿着一张照片的感觉。"]])+
+ ["context","项目背景","项目背景","离开现场前，要不要再拍一张？",
+  gP("拍下一张照片后，我们常会立刻检查主体有没有入镜，再决定要不要重拍。我想探索盲人和低视力摄影者在拍摄现场，可以怎样自己确认这件事。")+
+  gCards([["用手确认位置","沿着凸线摸出主体的形状，判断它在画面里的位置。"],["用耳朵补充细节","听一段场景描述，了解轮廓很难表达的颜色和背景。"]])+
   gGrid(FG_,[["mb-map","触觉地图"],["mb-relief","地形浮雕"],["mb-braille","覆在人像上的盲文"]],3,"fit cv")],
  ["research","调研","调研","现有相机能提供什么？",
-  gP("我看了三款支持触觉或听觉的相机。它们各自能把图像做成可以摸或听的内容。我想试试把两件事放在一起：拍完当场拿到一张能带走的图卡，同时听到场景描述。")+
+  gP("我比较了三款相机，重点看它们如何在声音、触感和图像之间转换。我想把能带走的实体图卡和拍摄当下就能听到的描述结合起来。")+
   gShelf(FG_,[["Touch Sight · Chueh Lee","ts",1217],["2C3D · Diego Trujillo Pisanty","c3d",731],["Blind Camera · Oren Geva","bc",1245]],"Touch Sight 把照片显示在柔性凸点屏上，2C3D 把它变成针阵，Blind Camera 用声音生成图像。")+
-  gCards([["独立记录者","用相机确认周围环境、记录日常。"],["回忆收藏者","想把人生里的重要时刻留成实物。"],["触觉探索者","喜欢新设备，习惯用手去读世界。"]])+
-  gNote("用户画像：Leo，21 岁，学生，全盲。“发一张我没‘看过’的照片，感觉像在骗关注我的人。分享之前，我想先摸到这段回忆。”")+
-  gNote("对 Leo 来说，等朋友解释照片时，当下那一刻已经过去了。构图和检查照片都得找人帮忙，分享一张自己没有感受过的照片也让他觉得别扭。")],
+  gCards([["记录日常","拍完能马上确认拍到了什么。"],["留作纪念","把重要时刻保存成一张实体照片。"],["触摸画面","用指尖沿着主体轮廓探索构图。"]])+
+  gNote("假设场景：Leo 是一名 21 岁的盲人学生。他拍了一张照片，想在发给朋友前确认主体的位置。")+
+  gNote("如果要等别人描述照片，Leo 可能已经离开了拍摄地点。这个情境让我把重点放在按下快门之后、决定是否重拍之前的这段时间。")],
  ["concept","设计构想","设计构想","一张拍完就能摸的照片",
   gP("我从即时成像相机得到启发：按下快门后，设备马上印出图卡。用户还在现场时，就可以沿着凸起的轮廓摸一遍，听听自己刚才拍到了什么。")+
   gGrid(FG_,[["j1","1. 借助触觉和声音提示拍照。"],["j2","2. 相机印出一张触觉图卡。"],["j3","3. 摸凸起的线条，读盲文。"],["j4","4. 在脑中拼出眼前的画面。"]],4)],
  ["tech","工作原理","系统设计","从一张照片到轮廓和声音",
-  gP("调研发现，触摸时，人可以借助记忆和手部动作理解空间结构。但照片里的所有边缘都印出来，手指很难分辨哪里是主体。我用 Meta 的 SAM 从背景中分出主体，再把它简化成容易摸懂的凸起轮廓。")+
-  gGrid(FG_,[["memhand","失去视觉后，大脑从“眼手协调”转向“记忆手协调”。"],["edges","A：原图。B：直接提取边缘。C：语义简化。"]],2,"fit")+
+  gP("如果把照片里每一条边缘都印成凸线，背景的细节很容易和主体混在一起。我用 Meta 的图像分割模型 SAM 分离主体，再简化轮廓。下图比较了直接提取边缘和先分割再提取的区别。")+
+  gGrid(FG_,[["memhand","触摸时，手部动作和空间记忆如何配合。"],["edges","A：原图。B：直接提取边缘。C：语义简化。"]],2,"fit")+
   gGrid(FG_,[["raw","ESP32 摄像头拍到的原图。"],["sam","SAM 把建筑和天空分开。"],["tprint","分割后的图像，准备打印。"]],3,"fit")+
   gGrid(FG_,[["esp32","ESP32-CAM 模块。"],["rig","测试装置：ESP32 把每张照片发到电脑。"]],2,"fit cv")+
   gP("按下快门后，图像被送去分割。大语言模型写出场景描述，比如“蓝天白云下的一片建筑”，再由 ElevenLabs 读出来。")],
  ["ideation","机身方案","方案探索","相机和打印机要不要拆开？",
   gP("A 方案用磁吸连接相机和打印机，两部分可以拆开用。B 方案把所有组件装进同一个机身。终版采用了一体式的 B 方案。")+
   gGrid(FG_,[["sk-a","A 方案：相机和打印机磁吸连接。"],["sk-b","B 方案：一体式机身。"]],2,"fit")],
- ["testing","原型测试","原型测试","试着用手指读照片",
+ ["testing","图卡打样","触觉原型","盲文和轮廓怎么排在同一张图卡上？",
   gP("早期图卡试了两种排法。一种把盲文点阵铺在风景图上，另一种根据照片里的主体做出凸起轮廓。")+
   gGrid(FG_,[["print-land","原型印出的风景图卡。"],["print-braille","沿主体排布的盲文点，印在拍立得相纸上。"]],2,"fit")+
-  gNote("测试时，用户用盲文能不能读来判断正反面。卡片翻过来，盲文读不通。")],
- ["final","最终设计","最终设计","Feelograph",
+  gNote("图卡还有一个方向问题。正反面摸起来都有纹理，翻到背面时，盲文的点位会反过来。这个差别可以作为辨别正反面的线索。")],
+ ["final","机身设计","设计效果图","Feelograph",
   gCut(FG_,"hero","Feelograph 相机效果图","")+
   gImg(FG_,"hold","双手握住相机","拍摄键和处理键在拇指下方，盲文提示和出卡口都能用手摸到。")+
   gShelf(FG_,[["正面","front",1],["侧面","side",1],["背面","rear",1]],"三视图。哑光白色注塑外壳、钢化玻璃镜头盖，重 0.6 kg。")+
@@ -1977,55 +2031,55 @@ CASES_ZH.feelo=(p,i,n)=>GCASE(p,n,{d:FG_,cta:"",endH:"",tag:"案例 · 无障碍
  ]});
 
 CASES_ZH.moss=(p,i,n)=>GCASE(p,n,{d:MS_,cta:"",endH:"",tag:"案例 · 生态产品设计",
- sub:"夹在施工临时围栏上的树皮纹理挂板。烟斗藤燕尾蝶的毛虫可以在上面化蛹，围栏移动时挂板跟着一起走。",
- meta:[["角色","设计"],["团队","4 名设计师，不细分分工"],["时间","2026 年秋"],["地点","加州大学伯克利分校 Strawberry Creek"],["方法","文献与实地调研、访谈、系统图、材料原型"]],
+ sub:"施工围栏随时可能拆走，附在上面的蝶蛹却可能要在原地过冬。我们尝试给围栏加一层可拆卸的挂板，让志愿者有机会在拆围栏前连板带蛹一起转移。",
+ meta:[["团队","4 人共同设计"],["时间","2026 年秋"],["地点","加州大学伯克利分校 Strawberry Creek"],["方法","文献与实地调研、访谈、系统图、材料原型"]],
  secs:[
  ["context","项目背景","项目背景","施工围栏上的蛹",
   gP("伯克利校园里的 Strawberry Creek 生活着一群烟斗藤燕尾蝶，它们靠加州烟斗藤繁殖。校园施工破坏了它们的栖息地，挂在树干、围栏和其他构筑物上的蛹都面临风险。")+
-  gP("我们四个人都做设计，没有细分角色。课题是：设计怎样减少施工带来的风险，同时不打扰蝴蝶自然地化蛹、越冬和羽化。")+
+  gP("我们四人共同完成了调研和设计。项目从一个具体的问题开始：如果工人要拆掉一段围栏，怎样才能及时发现并保护上面的蛹？")+
   gGrid(MS_,[["butterfly","烟斗藤燕尾蝶。"],["fieldvisit","实地走访。"]],2,"fit cv")+
   gImg(MS_,"cycle","烟斗藤燕尾蝶的生命周期","生命周期。毛虫离开烟斗藤，到附近的表面上化蛹，蛹可以附着整个冬天。")],
- ["research","调研","调研","蛹都去哪儿了",
-  gP("我们读了关于烟斗藤燕尾蝶化蛹地点和季节规律的研究（Sims 与 Shapiro，1983），校园的烟斗藤保护方案，以及 Strawberry Creek 烟斗藤被砍的报道。之后我们去现场走了一圈，并访谈了参与救护的人。")+
+ ["research","调研","调研","为什么拆围栏时容易漏掉蝶蛹？",
+  gP("我们先查阅了 Sims 和 Shapiro 在 1983 年发表的研究，了解幼虫通常在哪里化蛹、何时羽化。结合校园保护方案和溪边烟斗藤被砍的报道，我们去施工围栏附近寻找蝶蛹，并访谈了参与救护的人。")+
   gGrid(MS_,[["fr-fence","溪边的施工围栏。"],["fr-mesh","蛹挂在网布上很难看出来。"],["fr-search","在围栏附近的地面上找蛹。"],["fr-bark","现场收集的树皮。"]],2,"fit cv")+
   gCards([["位置","在施工现场，蛹更常出现在临时施工围栏上。"],["辨认","绿色和棕色的蛹和环境混在一起，非专业人士很难认出来。"],["时长","有的蛹要越冬好几个月，期间不能移动，临时构筑物一拆就会受损。"],["羽化","羽化时间不固定，保护需要跨季节，羽化后也要给蝴蝶留出空间。"]])+
   gImg(MS_,"lifecycle","烟斗藤燕尾蝶的生态关系图","最早的生态关系图：生命周期、它依赖的植物，以及会影响它的人。")],
  ["define","问题定义","问题定义","保护蛹，也不耽误施工",
-  gNote("设计目标：在不干扰蝴蝶自然化蛹、越冬和羽化的前提下，尽量减少人为风险。")+
-  gCards([["提前布置","怎样配合施工计划，提前布置合适的化蛹环境，让蝴蝶避开施工区，施工也能照常进行？"],["认出来","怎样帮施工人员认出化蛹位置，减少对蛹的误伤？"],["放进流程","怎样把护蛹放进施工流程，让围栏挪动或临时结构拆除时能及时采取措施？"]])],
- ["concept","设计构想","设计构想","三个方向，选了一个表面",
-  gCards([["模块化化蛹面","挂在施工围栏或脚手架上，提供安全的化蛹表面，搬动时不会惊扰已经附着的蛹。"],["寻蛹工具","施工前扫描表面，找出伪装的蛹，减少误伤。"],["视觉标记","标出受保护的区域，不需要专业知识也能看懂该注意什么。"]])+
-  gP("我们继续做了模块化化蛹面。毛虫本来就会在施工围栏这类人造结构上化蛹；蛹会附着好几个月，结构一动就危险；访谈里也提到，如果保护工作早点开始，能救下更多的蛹。")+
-  gImg(MS_,"journey","化蛹面在校园里如何运作","设想中的校园运作方式：施工队搭围栏时装上挂板，挪动围栏前通知志愿者；志愿者检查挂板，可以连同附着的蛹一起移走整块砖。")+
+  gNote("围栏按施工进度拆装，蝶蛹却可能留在同一个地方好几个月。我们把这两条时间线放在一起，考虑在哪一步介入。")+
+  gCards([["搭建围栏时","能否提前留出适合幼虫附着的表面？"],["日常施工时","怎样提醒工人留意伪装在环境里的蛹？"],["移动围栏前","谁来检查围栏？发现蛹之后，能否连同附着物一起转移？"]])],
+ ["concept","设计构想","设计构想","为什么选择可拆卸的挂板？",
+  gCards([["可拆卸挂板","把挂板固定在围栏或脚手架上，设想幼虫能在板上化蛹，转移时连板一起取下。"],["寻蛹工具","施工前扫描表面，找出伪装的蛹，减少误伤。"],["视觉标记","标出受保护的区域，不需要专业知识也能看懂该注意什么。"]])+
+  gP("寻蛹和标记都得先找到蛹。访谈中，救护人员提到越早介入越有利。既然幼虫本来就会爬上围栏，我们决定从搭围栏这一步入手，尝试让它们附着的那一小块表面可以单独拆下。")+
+  gImg(MS_,"journey","化蛹面在校园里如何运作","设想中的校园运作方式：施工队搭围栏时装上挂板，挪动围栏前通知志愿者；志愿者检查挂板，可以连同附着的蛹一起移走整块挂板。")+
   gImg(MS_,"proto","早期概念：挂在临时围栏上的纹理挂板","早期概念：挂在临时围栏上的纹理挂板。")],
- ["prototype","原型迭代","原型迭代","从打印纹理到烤出来的树皮",
+ ["prototype","原型迭代","原型迭代","从 3D 打印样块到木粉压制的树皮砖",
   gGrid(MS_,[["v1","V1 · 3D 打印不同纹理的小块，测试哪种纹理毛虫抓得住。"],["v2","V2 · 模仿树皮的表面。"],["v3","V3 · 用牛奶和醋做的酪蛋白胶混合磨碎的树枝，压进 3D 打印的模具再烤干。"]],3,"fit cv")+
-  gP("最终的树皮砖用捡来的树枝烘干磨粉，再用牛奶和醋做出的酪蛋白胶粘合。")+
+  gP("第三版用捡来的树枝做原料。我们把树枝烘干磨粉，和酪蛋白胶混合后压进模具，试着还原树皮的起伏。")+
   gGrid(MS_,[["p01",""],["p04",""],["p07",""],["p10",""],["p13",""],["p14",""],["p15",""],["p16",""]],4)],
  ["design","结构设计","结构设计","围栏本身不用改",
   gImg(MS_,"exploded","挂板爆炸图","爆炸图。")+
   gCards([["围栏网","现有的施工铁丝网围栏，不需要任何改动。"],["夹板和螺栓","从两侧夹住铁丝网，固定背板。"],["背板","承载树皮砖的木板，可以整块取下。"],["树皮砖","酪蛋白胶加木粉手工制作，压进树皮纹理的模具成型。"]])+
   gGrid(MS_,[["d-clip","铁丝网上的夹板。"],["d-corner","围栏立柱处的转角固定。"],["d-board","背板用螺栓固定在夹板上。"],["d-back","树皮砖背面的中心固定点。"],["d-edge","树皮砖顶边。"],["d-base","围栏底座，保持不变。"]],3,"fit")+
   gGrid(MS_,[["m1","1. 把夹板装到现有的围栏网上。"],["m2","2. 背板用螺栓固定在夹板上，树皮砖贴在背板正面。"],["m3","3. 挂板连成一整片树皮般的表面，围栏移动时整块取下。"]],3,"fit")],
- ["final","最终成果","最终原型","让树皮回到围栏上",
+ ["final","最终成果","最终原型","树皮砖样品与安装效果图",
   gGrid(MS_,[["tiles","烤好的树皮砖：酪蛋白胶和木粉。"],["render","效果图：挂板装在施工围栏上。"]],2,"fit cv")]
  ]});
-CASES_ZH.riso=(p,i,n)=>GCASE(p,n,{d:RS_,cta:"打开网页",endH:"印一张自己的鱼缸",tag:"实验 · AI 智能体",
- sub:"和 AI 印刷师聊聊你想要的鱼缸，它会给你印一张会动的 Riso 版画。",
+CASES_ZH.riso=(p,i,n)=>GCASE(p,n,{d:RS_,cta:"打开网页",endH:"试试在线打样",tag:"创意编程 · AI 交互",
+ sub:"我把 Riso 孔版印刷的打样过程做成了一个互动网页。你可以和 AI 聊出第一版鱼缸，再直接换缸型、调油墨，看鱼儿在网点间游动。",
  meta:[["我的工作","独立设计与开发"],["技术","three.js、Vercel"],["模型","Claude Haiku 5.5（通过 OpenRouter）"],["时间","2026 年 11 月"],["代码","<a href=\"https://github.com/XinyueRen77/riso-aquarium\" target=\"_blank\" rel=\"noopener\">GitHub ↗</a>"]],
  secs:[
- ["context","项目介绍","项目介绍","请 AI 印刷师做一个鱼缸",
-  gP("打开 Riso Aquarium，你是来印东西的客人，AI 是印刷师。它会问你想要什么样的鱼缸、打算送给谁，然后出一张打样：有游动的鱼、网点和一点套色偏移，最多用三种油墨。")+
-  gP("鱼缸有七种形状，可以旋转和缩放，点一下水面就能喂鱼。你也可以继续打样，改到满意后导出 PNG。")+
-  gTank("示例鱼缸，和网页版用的是同一套渲染。拖动可以旋转，点击水面可以喂鱼，下方可以切换鱼缸形状和油墨。AI 对话只在线上版本里。")],
- ["system","工作原理","系统设计","模型写出鱼缸配方，程序负责印",
-  gP("模型和客人聊天，把鱼缸的样子写成一份 JSON 配方。油墨能用几种、有哪些鱼能选，以及颜色最后怎么印，都交给程序。")+
+ ["context","项目介绍","项目介绍","从描述想法到拿到样稿",
+  gP("我把对话设计成印刷店接单的过程。AI 会问你喜欢什么样的鱼缸、想送给谁，再给出一张动态样稿。画面最多用三种油墨，保留了孔版印刷的网点和轻微的套色偏移。")+
+  gP("鱼缸有七种形状，可以旋转和缩放，点一下水面就能喂鱼。你也可以继续调整，改到满意后导出 PNG。")+
+  gTank("示例鱼缸，和网页版用的是同一套渲染。拖动可以旋转，点击水面可以喂鱼，下方可以切换鱼缸形状和油墨。想用对话生成鱼缸，可以打开完整网站。")],
+ ["system","工作原理","系统设计","AI 负责听懂需求，程序负责配色和渲染",
+  gP("对话结束后，模型把缸型、油墨、生物和标题写进一份 JSON 文件。程序会检查这些选择能否实现，再按这份配置生成画面。")+
   gPh([["AI 印刷师","和客人聊天","写下油墨、生物、缸型和标题。"],["校验程序","检查配方","确保最多三种油墨，生物在素材库里，缸型可用，并记下修正。"],["印刷程序","生成画面","根据 three.js 场景算各色油墨的覆盖率，再生成网点和套色偏移。"]])+
-  gNote("三色上限之类的规则由程序执行。印刷记录留在程序里，模型收到的是接下来对话需要的配方。")],
+  gNote("比如，客人想用六种油墨，程序仍会把数量限制在三种以内。下一轮对话会带上修正后的配置。")],
  ["edits","手动修改","迭代","想换成圆鱼缸，点一下就行",
-  gP("第一版什么都要靠聊天改。用户说「换个圆鱼缸」，模型不知道已经出过一张图，又从头问起。第二版把缸型和油墨做成按钮，点一下当场生效。下一次继续聊天时，模型也能收到改过的配方。")+
+  gP("第一版只能靠聊天改图。测试时，我说「换个圆鱼缸」，模型却又从头问了一遍需求。于是我给缸型和油墨加了按钮，点一下就能看到变化。继续聊天时，模型也会收到刚改好的版本。")+
   gShelf(RS_,[["长方缸","rect",1596],["圆柱缸","cylinder",1107],["六角缸","hexagon",1188],["圆鱼缸","fishbowl",874],["高缸","tall",823]],"七种鱼缸里的五种，都是网页实际渲染出来的样子。")],
- ["evals","测试","测试","用十组对话看问题有没有修好",
+ ["evals","测试","测试","每次修改后，重跑同样的十组对话",
   gP("我写了十组带通过条件的对话。有的需求很模糊，比如「想在桌上放一个看着安静的鱼缸」，有的超出系统能力，比如「要六种颜色」或「加一条鲨鱼和一个美人鱼」。每次只改一个地方，然后把十组对话都跑一遍。")+
   gCards([["回复太慢","早期模型有时没有回复，有时要等 90 多秒。经 OpenRouter 换成 Claude Haiku 5.5 后，测试中的回复用时为 2–7 秒。"],["想换缸型却被反问","加上可直接修改的按钮，并补充了处理此类请求的规则。"],["留白处也出现网点","原先几乎没有油墨的地方仍会打网点。现在覆盖率低于 3% 就留白。"]])]
  ]});
@@ -2046,6 +2100,18 @@ function renderCase(i){
  kw.innerHTML=p.cs===1?(ZH?AOT_ZH:AOT)(p,i,n):(ZH?CASES_ZH:CASES)[p.cs](p,i,n);
  document.documentElement.style.setProperty("--h",p.cs===1?"var(--c6)":({circus:"var(--c5)",frag:"var(--c1)",feather:"var(--c2)",party:"var(--c3)",feelo:"var(--c0)",riso:"var(--c7)",moss:"var(--c1)"})[p.cs]);
  p.cs===1?wireAOT():wireGen();
+ const jump=document.createElement("select");
+ jump.className="case-jump";
+ const label=tr("Jump to section","跳转到章节");
+ jump.setAttribute("aria-label",label);
+ jump.add(new Option(label,""));
+ kw.querySelectorAll(".ao-toc a").forEach(link=>jump.add(new Option(link.textContent,link.dataset.go)));
+ jump.addEventListener("change",()=>{
+  if(!jump.value)return;
+  aoGo(kw.querySelector("#s-"+jump.value));
+  jump.selectedIndex=0;
+ });
+ kw.querySelector(".ao-meta").after(jump);
  kw.querySelectorAll(".k-back").forEach(b=>{
   if(lastView==="about")b.textContent=tr("← About me","← 关于我");
   b.addEventListener("click",()=>{location.hash=lastView});
@@ -2083,12 +2149,18 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.targ
 const portfolioTitle=document.title;
 let lastView="marker",loaded=false,cur_v=null,viewTimer;
 /* Jump to a case section. Screenshots above it are lazy and unsized, so load them now and keep correcting until the section stays put. */
-function aoGo(t,n=0){
- if(!t)return;
+let jumpId=0;
+function aoGo(t,n=0,token=++jumpId){
+ if(!t?.isConnected||token!==jumpId)return;
  if(!n)t.closest("#v-case")?.querySelectorAll("img").forEach(i=>{if(i.compareDocumentPosition(t)&Node.DOCUMENT_POSITION_FOLLOWING)i.loading="eager"});
- const again=()=>{const d=t.getBoundingClientRect().top-70;if(Math.abs(d)>24&&n<5)setTimeout(()=>aoGo(t,n+1),120)};
+ const again=()=>{const d=t.getBoundingClientRect().top-70;if(Math.abs(d)>24&&n<5)setTimeout(()=>aoGo(t,n+1,token),120)};
+ if(still){
+  scrollBy(0,t.getBoundingClientRect().top-70);
+  if(!n)Promise.all([...kw.querySelectorAll('img[loading="eager"]')].map(img=>img.decode().catch(()=>{}))).then(again);
+  return;
+ }
  if(lenis)lenis.scrollTo(t,{offset:-70,duration:n?.6:1.15,onComplete:again});
- else{t.scrollIntoView({behavior:"smooth"});setTimeout(again,900)}
+ else{scrollBy({top:t.getBoundingClientRect().top-70,behavior:"smooth"});setTimeout(again,900)}
 }
 const pw=document.querySelector(".pw");
 function show(){
@@ -2111,7 +2183,7 @@ function show(){
 }
 function apply(v,ci){
  if(v==="case")renderCase(ci);
- document.title=v==="about"?tr("About me · Xinyue Ren","关于我 · 任歆玥"):portfolioTitle;
+ document.title=v==="case"?T(P[ci])+" · "+tr("Xinyue Ren","任歆玥"):v==="about"?tr("About me · Xinyue Ren","关于我 · 任歆玥"):portfolioTitle;
  document.body.className="v-"+v;
  document.querySelectorAll(".view").forEach(el=>el.classList.toggle("on",el.id==="v-"+v));
  lenis?lenis.scrollTo(0,{immediate:true}):scrollTo(0,0);
@@ -2126,7 +2198,7 @@ let lsw=null;try{lsw=sessionStorage.getItem("lsw");sessionStorage.removeItem("ls
 if(lsw!==null){loaded=true;ld.classList.add("done")}
 buildTOC();
 addEventListener("hashchange",show);show();
-if(lsw!==null){const y=+lsw||0;setTimeout(()=>{lenis?lenis.scrollTo(y,{immediate:true}):scrollTo(0,y)},60)}
+if(lsw!==null){const section=document.getElementById(lsw);if(section)aoGo(section);else{const y=+lsw||0;setTimeout(()=>{lenis?lenis.scrollTo(y,{immediate:true}):scrollTo(0,y)},60)}}
 addEventListener("keydown",e=>{
  if(document.body.className==="v-case"){if(e.key==="Escape")location.hash=lastView;return}
  if(document.body.className==="v-about"){if(e.key==="Escape")location.hash="marker";return}

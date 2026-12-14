@@ -34,9 +34,9 @@ const zh = new URLSearchParams(location.search).get('lang') === 'zh';
 if (zh) {
   document.documentElement.lang = 'zh-CN';
   document.querySelectorAll('[data-zh]').forEach((e) => (e.textContent = e.dataset.zh));
-  document.getElementById('hint').textContent = '拖动旋转鱼缸 · 点击水面投放鱼食';
+  document.getElementById('hint').textContent = '拖动旋转鱼缸 · 点击水面喂鱼';
 }
-const SHAPES = [['rectangle', 'Rectangle', '长方'], ['tall', 'Tall', '高缸'], ['wide', 'Wide', '宽缸'], ['cube', 'Cube', '方缸'], ['cylinder', 'Cylinder', '圆柱'], ['hexagon', 'Hexagon', '六角'], ['bowl', 'Fishbowl', '鱼缸球']];
+const SHAPES = [['rectangle', 'Rectangle', '长方缸'], ['tall', 'Tall', '高缸'], ['wide', 'Wide', '宽缸'], ['cube', 'Cube', '方缸'], ['cylinder', 'Cylinder', '圆柱缸'], ['hexagon', 'Hexagon', '六角缸'], ['bowl', 'Fishbowl', '圆鱼缸']];
 const PALETTES = [SAMPLE.inks, ['sunflower', 'teal', 'bright_red'], ['mint', 'purple', 'fluorescent_orange'], ['yellow', 'green', 'federal_blue']];
 const tank = createTank(document.getElementById('tank'), { zoom: false });
 let scene = sanitize(structuredClone(SAMPLE)).scene || SAMPLE;
